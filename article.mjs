@@ -491,6 +491,12 @@ function buildHTML(data, cidMap) {
 <div style="border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(159,108,255,.12);border:2px solid #f3d9ff;margin:0 0 34px">
 <p style="margin:0;padding:14px 16px 0;font-size:28px;font-weight:900;color:#c77dff">🌸 热榜总览表</p>
 <table style="width:100%;border-collapse:collapse;font-size:9px;background-color:#fff;table-layout:fixed">
+  <colgroup>
+    <col style="width:16px">
+    <col style="width:22%">
+    <col style="width:auto">
+    <col style="width:58px">
+  </colgroup>
   <tr>
     <th align="left" style="${ths};background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff;width:16px">#</th>
     <th align="left" style="${ths};background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff;width:22%">仓库</th>
