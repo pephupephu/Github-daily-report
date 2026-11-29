@@ -81,3 +81,4 @@
 - [daily-2026-11-26](./daily-2026-11-26.md) — 榜首 cathrynlavery/diagram-design (+1141)
 - [daily-2026-11-27](./daily-2026-11-27.md) — 榜首 erkamyaman/rust-anything (+0)
 - [daily-2026-11-28](./daily-2026-11-28.md) — 榜首 trustno1-coder/VIctory-NVIDIA (+0)
+- [daily-2026-11-29](./daily-2026-11-29.md) — 榜首 erkamyaman/rust-anything (+0)
