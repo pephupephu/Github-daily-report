@@ -489,17 +489,17 @@ function buildHTML(data, cidMap) {
   }).join("");
   const overview = repos.length ? `
 <div style="border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(159,108,255,.12);border:2px solid #f3d9ff;margin:0 0 34px">
-<p style="margin:0;padding:14px 16px 0;font-size:28px;font-weight:900;color:#c77dff">🌸 热榜总览表</p>
+<p style="margin:0;padding:14px 16px 0;font-size:14px;font-weight:900;color:#c77dff">🌸 热榜总览表</p>
 <table style="width:100%;border-collapse:collapse;font-size:9px;background-color:#fff;table-layout:fixed">
   <colgroup>
     <col style="width:16px">
-    <col style="width:22%">
+    <col style="width:18%">
     <col style="width:auto">
     <col style="width:58px">
   </colgroup>
   <tr>
     <th align="left" style="${ths};background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff;width:16px">#</th>
-    <th align="left" style="${ths};background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff;width:22%">仓库</th>
+    <th align="left" style="${ths};background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff;width:18%">仓库</th>
     <th align="left" style="${ths};padding-left:12px;background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff">一眼看懂</th>
     <th align="right" style="${ths};background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff;width:58px">今日</th>
   </tr>
