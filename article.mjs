@@ -381,7 +381,7 @@ const md = (s) => esc(deAI(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 // 中文哨兵：兜底数据里宁可不显示，也不放英文让读者出戏
 const CN = (s) => (/[\u4e00-\u9fa5]/.test(s) ? s : "");
 const CN_DATE = (d) => `${d.slice(0, 4)}年${d.slice(5, 7)}月${d.slice(8)}日`;
-const fmtStars = (n) => "+" + String(n || 0).replace(/,/g, "");
+const fmtStars = (n) => { const v = "+" + String(n || 0).replace(/,/g, ""); return v === "+0" ? "⭐" : v; };
 const repoShort = (repo) => repo.split("/")[1];
 
 // 无 LLM 时的最后保障：用 topics 词表拼一句中文，绝不让表格/正文出现"详情见下"这种空壳
@@ -527,7 +527,7 @@ ${top ? `<div data-block="top" style="background-color:#e07ad8;background-image:
   <p style="margin:0 0 10px;font-size:23px;font-weight:800;letter-spacing:2px;opacity:.95">🌟 今日最闪耀</p>
   <p style="margin:0 0 10px;font-size:37px;font-weight:900;line-height:1.35">${esc(repoShort(top.repo))}</p>
   <p style="margin:0 0 14px;font-size:26px;line-height:1.8;opacity:.97">${esc(String(top.ai?.what || CN(top.summary) || CN(top.desc) || metaLine(top)).slice(0, 130))}</p>
-  <div style="display:inline-block;background-color:rgba(255,255,255,.2);border-radius:20px;padding:5px 16px;font-size:23px;font-weight:700">今日 ${fmtStars(top.today)} ★ · 总 ${(top.stars || 0).toLocaleString()} ★</div>
+  <div style="display:inline-block;background-color:rgba(255,255,255,.2);border-radius:20px;padding:5px 16px;font-size:23px;font-weight:700">今日 ${fmtStars(top.today)} · 总 ${(top.stars || 0).toLocaleString()} ★</div>
 </div>` : ""}
 
 ${sections}
