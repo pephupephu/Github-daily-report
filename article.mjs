@@ -842,13 +842,8 @@ const attachments = Object.entries(cidMap)
   .map(([k, v]) => ({ filename: `${k}.${(v.path.split(".").pop() || "png").toLowerCase()}`, path: v.path, cid: k }));
 attachments.push({ filename: `GitHub日报-${data.day}.docx`, content: docxBuf });
 attachments.push({ filename: `公众号直发-${data.day}.html`, content: readFileSync(file) });
-// 小红书发布附件：标题+图文块（标题/字体/图片/正文），可直接复制到小红书发布
-const xhsDay = String(data.day || "");
-const xhsImgFor = (i) => { const m = wechatHtml.match(new RegExp(`src="https://cdn\\.jsdelivr\\.net[^"]*${xhsDay}-block-card-lead-${i}-[^"]*"`)); return m ? m[0].replace(/^src="|"$/g, "") : ""; };
-const xhsTitle = String(repoShort(data.repos[0]?.repo || "GitHub热榜")).slice(0, 20);
-const xhsBody = data.repos.slice(0, 10).map((r, i) => { const name = repoShort(r.repo); const img = xhsImgFor(i); const ol = (r.ai?.oneliner || r.summary || "").slice(0, 90); const st = (r.stars || 0).toLocaleString(); const td = r.today || "0"; return `<div style="margin:0 0 18px"><img src="${img}" alt="${esc(name)}" style="width:100%;border-radius:10px;display:block;box-shadow:0 4px 16px rgba(16,24,40,.08)"/><h2 style="margin:10px 0 6px;font-size:16px;line-height:1.4;font-weight:800;color:#3a3a3a">${esc(name)}</h2><p style="margin:0 0 6px;font-size:14px;line-height:1.8;color:#3a3a3a">${String(i + 1).padStart(2, "0")} ${esc(name)}｜${esc(ol)}</p><p style="margin:0;font-size:12px;color:#9a9a9a">总星 ${esc(st)} · 今日 ${esc(td)}</p></div>`; }).join("\n");
-const xhsDoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;background-color:#fff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">${xhsBody}</body></html>`;
-attachments.push({ filename: `小红书直发-${data.day}.html`, content: Buffer.from(xhsDoc, "utf8") });
+// 小红书发布附件：与公众号同款富内容（字体/表格/图片），可直接复制到小红书发布
+attachments.push({ filename: `小红书直发-${data.day}.html`, content: Buffer.from(wechatHtml, "utf8") });
 
 try {
   await transport.sendMail({
