@@ -842,6 +842,10 @@ const attachments = Object.entries(cidMap)
   .map(([k, v]) => ({ filename: `${k}.${(v.path.split(".").pop() || "png").toLowerCase()}`, path: v.path, cid: k }));
 attachments.push({ filename: `GitHub日报-${data.day}.docx`, content: docxBuf });
 attachments.push({ filename: `公众号直发-${data.day}.html`, content: readFileSync(file) });
+// 小红书发布附件：标题+正文文本（图文笔记标题≤20字、正文≤1000字，复制到手机端发布）
+const xhsTitle = String(repoShort(data.repos[0]?.repo || "GitHub热榜")).slice(0, 20);
+const xhsBody = data.repos.slice(0, 10).map((r, i) => `${String(i + 1).padStart(2, "0")} ${repoShort(r.repo)}｜${(r.ai?.oneliner || r.summary || "").slice(0, 90)}`).join("\n");
+attachments.push({ filename: `小红书直发-${data.day}.html`, content: Buffer.from(`<!DOCTYPE html><html><body style="margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif"><h1 style="font-size:18px;line-height:1.5;font-weight:800;color:#3a3a3a">${esc(xhsTitle)}</h1><pre style="white-space:pre-wrap;font-size:14px;line-height:1.8;color:#3a3a3a">${esc(xhsBody)}</pre></body></html>`) });
 
 try {
   await transport.sendMail({
