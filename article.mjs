@@ -858,6 +858,31 @@ const imgEntries = attachments
 attachments.push({ filename: xhsTxtName, content: Buffer.from(xhsTxt, "utf8") });
 attachments.push({ filename: `小红书-${xhsDay}.zip`, content: makeZip([{ name: "小红书-正文.txt", data: Buffer.from(xhsTxt, "utf8") }, ...imgEntries]) });
 
+// 小红书图版：整页渲染成一张 PNG，小红书里直接插入图片即可（独立链路，不动公众号；失败跳过）
+const xhsImgPath = await xhsScreenshot(html, xhsDay, cidMap);
+if (xhsImgPath) attachments.push({ filename: `小红书-全图-${xhsDay}.png`, path: xhsImgPath });
+
+async function xhsScreenshot(htmlSrc, day, map) {
+  let browser;
+  try {
+    let src = String(htmlSrc || "");
+    src = src.replace(/src="cid:([^"]+)"/g, (m, cid) => { const v = map?.[cid]; const p = v?.path ? String(v.path).replace(/\\/g, "/") : ""; return p ? `src="file://${p}"` : m; });
+    const { chromium } = await import("playwright-core");
+    browser = await chromium.launch({ args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu"] });
+    const ctx = await browser.newContext({ viewport: { width: 720, height: 1000 }, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    try { await page.setContent(src, { waitUntil: "domcontentloaded", timeout: 15000 }); } catch {}
+    const fontTag = await page.addStyleTag({ content: `body,body *{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Zen Hei","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif !important}` });
+    await page.waitForTimeout(500);
+    const buf = await page.screenshot({ type: "png", fullPage: true });
+    await fontTag.evaluate((e) => e.remove()).catch(() => {});
+    const rel = `shots/${day}-xhs-full.png`;
+    writeFileSync(join(ROOT, rel), buf);
+    return join(ROOT, rel);
+  } catch (e) { process.stderr.write(`[小红书图] 失败（${String(e.message || e).slice(0, 60)}）→ 跳过\n`); return null; }
+  finally { if (browser) await browser.close(); }
+}
+
 function makeZip(entries) {
   const chunks = []; const central = []; let offset = 0;
   const crc32 = (buf) => { let c = ~0; for (let i = 0; i < buf.length; i++) { c ^= buf[i]; for (let k = 0; k < 8; k++) c = (c & 1) ? (c >>> 1) ^ 0xEDB88320 : (c >>> 1); } return (~c) >>> 0; };
