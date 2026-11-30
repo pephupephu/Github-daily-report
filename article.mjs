@@ -845,6 +845,38 @@ attachments.push({ filename: `公众号直发-${data.day}.html`, content: readFi
 // 小红书发布附件：与公众号同款富内容（字体/表格/图片），可直接复制到小红书发布
 attachments.push({ filename: `小红书直发-${data.day}.html`, content: Buffer.from(wechatHtml, "utf8") });
 
+// 小红书「省时间」包：纯文本 + 图文打包 zip（不加依赖，纯存储 zip + CRC32）
+const xhsDay = String(data.day || "");
+const xhsTitle = String(repoShort(data.repos[0]?.repo || "GitHub热榜")).slice(0, 20);
+const xhsText = data.repos.slice(0, 10).map((r, i) => `${String(i + 1).padStart(2, "0")} ${repoShort(r.repo)}｜${(r.ai?.oneliner || r.summary || "").slice(0, 90)}`).join("\n");
+const xhsTxt = `${xhsTitle}\n\n${xhsText}`;
+const xhsTxtName = `小红书-正文-${xhsDay}.txt`;
+const imgEntries = attachments
+  .filter((a) => a.cid)
+  .map((a) => { try { return { name: `images/${a.filename}`, data: readFileSync(a.path) }; } catch { return null; } })
+  .filter(Boolean);
+attachments.push({ filename: xhsTxtName, content: Buffer.from(xhsTxt, "utf8") });
+attachments.push({ filename: `小红书-${xhsDay}.zip`, content: makeZip([{ name: "小红书-正文.txt", data: Buffer.from(xhsTxt, "utf8") }, ...imgEntries]) });
+
+function makeZip(entries) {
+  const chunks = []; const central = []; let offset = 0;
+  const crc32 = (buf) => { let c = ~0; for (let i = 0; i < buf.length; i++) { c ^= buf[i]; for (let k = 0; k < 8; k++) c = (c & 1) ? (c >>> 1) ^ 0xEDB88320 : (c >>> 1); } return (~c) >>> 0; };
+  for (const e of entries) {
+    const name = Buffer.from(e.name, "utf8"); const data = e.data; const crc = crc32(data);
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(20, 4); local.writeUInt16LE(0x0800, 6); local.writeUInt16LE(0, 8);
+    local.writeUInt16LE(0, 10); local.writeUInt16LE(0, 12); local.writeUInt32LE(crc, 14); local.writeUInt32LE(data.length, 18); local.writeUInt32LE(data.length, 22); local.writeUInt16LE(name.length, 26); local.writeUInt16LE(0, 28);
+    chunks.push(local, name, data);
+    const cd = Buffer.alloc(46);
+    cd.writeUInt32LE(0x02014b50, 0); cd.writeUInt16LE(20, 4); cd.writeUInt16LE(20, 6); cd.writeUInt16LE(0x0800, 8); cd.writeUInt16LE(0, 10); cd.writeUInt16LE(0, 12); cd.writeUInt16LE(0, 14); cd.writeUInt32LE(crc, 16); cd.writeUInt32LE(data.length, 20); cd.writeUInt32LE(data.length, 24); cd.writeUInt16LE(name.length, 28); cd.writeUInt16LE(0, 30); cd.writeUInt16LE(0, 32); cd.writeUInt16LE(0, 34); cd.writeUInt16LE(0, 36); cd.writeUInt32LE(0, 38); cd.writeUInt32LE(offset, 42);
+    central.push(Buffer.concat([cd, name]));
+    offset += local.length + name.length + data.length;
+  }
+  const cdBuf = Buffer.concat(central); const out = Buffer.concat(chunks.concat([cdBuf]));
+  const eocd = Buffer.alloc(22); eocd.writeUInt32LE(0x06054b50, 0); eocd.writeUInt16LE(entries.length, 8); eocd.writeUInt16LE(entries.length, 10); eocd.writeUInt32LE(cdBuf.length, 12); eocd.writeUInt32LE(offset, 16); eocd.writeUInt16LE(0, 20);
+  return Buffer.concat([out, eocd]);
+}
+
 try {
   await transport.sendMail({
     from: `"GitHub 日报" <${user}>`,
