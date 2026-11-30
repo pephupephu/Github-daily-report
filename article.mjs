@@ -858,11 +858,12 @@ const imgEntries = attachments
 attachments.push({ filename: xhsTxtName, content: Buffer.from(xhsTxt, "utf8") });
 attachments.push({ filename: `小红书-${xhsDay}.zip`, content: makeZip([{ name: "小红书-正文.txt", data: Buffer.from(xhsTxt, "utf8") }, ...imgEntries]) });
 
-// 小红书图版：整页渲染成一张 PNG，小红书里直接插入图片即可（独立链路，不动公众号；失败跳过）
-const xhsImgPath = await xhsScreenshot(html, xhsDay, cidMap);
-if (xhsImgPath) attachments.push({ filename: `小红书-全图-${xhsDay}.png`, path: xhsImgPath });
+// 小红书图版：分析内容，逐页渲染成 N 张 PNG，小红书每一页一张图、按顺序插入（独立链路，不动公众号；失败跳过）
+const xhsPagePaths = await xhsPages(html, xhsDay, cidMap);
+xhsPagePaths.forEach((p, idx) => attachments.push({ filename: `小红书-第${String(idx + 1).padStart(2, "0")}页-${xhsDay}.png`, path: p }));
 
-async function xhsScreenshot(htmlSrc, day, map) {
+async function xhsPages(htmlSrc, day, map) {
+  const out = [];
   let browser;
   try {
     let src = String(htmlSrc || "");
@@ -874,13 +875,22 @@ async function xhsScreenshot(htmlSrc, day, map) {
     try { await page.setContent(src, { waitUntil: "domcontentloaded", timeout: 15000 }); } catch {}
     const fontTag = await page.addStyleTag({ content: `body,body *{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Zen Hei","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif !important}` });
     await page.waitForTimeout(500);
-    const buf = await page.screenshot({ type: "png", fullPage: true });
+    let handles = await page.$$("body > div > *");
+    if (!handles.length) handles = await page.$$("body > *");
+    let i = 0;
+    for (const el of handles) {
+      const box = await el.boundingBox();
+      if (!box || box.width < 4 || box.height < 4) continue;
+      i++;
+      const buf = await el.screenshot({ type: "png" });
+      const rel = `shots/${day}-xhs-page-${String(i).padStart(2, "0")}.png`;
+      writeFileSync(join(ROOT, rel), buf);
+      out.push(join(ROOT, rel));
+    }
     await fontTag.evaluate((e) => e.remove()).catch(() => {});
-    const rel = `shots/${day}-xhs-full.png`;
-    writeFileSync(join(ROOT, rel), buf);
-    return join(ROOT, rel);
-  } catch (e) { process.stderr.write(`[小红书图] 失败（${String(e.message || e).slice(0, 60)}）→ 跳过\n`); return null; }
+  } catch (e) { process.stderr.write(`[小红书图] 失败（${String(e.message || e).slice(0, 60)}）→ 跳过\n`); }
   finally { if (browser) await browser.close(); }
+  return out;
 }
 
 function makeZip(entries) {
