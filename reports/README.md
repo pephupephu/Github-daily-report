@@ -82,3 +82,4 @@
 - [daily-2026-11-27](./daily-2026-11-27.md) — 榜首 erkamyaman/rust-anything (+0)
 - [daily-2026-11-28](./daily-2026-11-28.md) — 榜首 trustno1-coder/VIctory-NVIDIA (+0)
 - [daily-2026-11-29](./daily-2026-11-29.md) — 榜首 erkamyaman/rust-anything (+0)
+- [daily-2026-11-30](./daily-2026-11-30.md) — 榜首 trustno1-coder/VIctory-NVIDIA (+0)
