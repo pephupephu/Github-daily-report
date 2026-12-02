@@ -85,3 +85,4 @@
 - [daily-2026-11-30](./daily-2026-11-30.md) — 榜首 trustno1-coder/VIctory-NVIDIA (+0)
 - [daily-2026-12-01](./daily-2026-12-01.md) — 榜首 xcl-dev/xcl (+0)
 - [daily-2026-12-01](./daily-2026-12-01.md) — 榜首 Reukix/Reloc (+0)
+- [daily-2026-12-02](./daily-2026-12-02.md) — 榜首 xcl-dev/xcl (+0)
