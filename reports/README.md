@@ -87,3 +87,4 @@
 - [daily-2026-12-01](./daily-2026-12-01.md) — 榜首 Reukix/Reloc (+0)
 - [daily-2026-12-02](./daily-2026-12-02.md) — 榜首 xcl-dev/xcl (+0)
 - [daily-2026-12-04](./daily-2026-12-04.md) — 榜首 wrong-nebula/forma (+0)
+- [daily-2026-12-04](./daily-2026-12-04.md) — 榜首 bitcoin/bitcoin (+47)
