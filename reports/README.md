@@ -89,3 +89,4 @@
 - [daily-2026-12-04](./daily-2026-12-04.md) — 榜首 wrong-nebula/forma (+0)
 - [daily-2026-12-04](./daily-2026-12-04.md) — 榜首 bitcoin/bitcoin (+47)
 - [daily-2026-12-04](./daily-2026-12-04.md) — 榜首 bitcoin/bitcoin (+47)
+- [daily-2026-12-04](./daily-2026-12-04.md) — 榜首 mattpocock/skills (+743)
