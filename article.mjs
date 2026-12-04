@@ -482,9 +482,7 @@ function buildHTML(data, cidMap) {
     if (ol && seenOl.has(ol)) ol = "";
     if (ol) seenOl.add(ol);
     const line = String(ol || CN(r.judgment) || CN(r.summary) || CN(r.desc) || metaLine(r)).replace(/\*\*/g, "").replace(/\s+/g, " ");
-    // 智能截断：到最近标点/空格，避免把词截一半
-    const cut = (s, n) => { if (s.length <= n) return s; const t = s.slice(0, n); const m = Math.max(t.lastIndexOf("，"), t.lastIndexOf("。"), t.lastIndexOf("、"), t.lastIndexOf("；"), t.lastIndexOf("："), t.lastIndexOf(" ")); return (m > n / 2 ? t.slice(0, m + 1) : t) + "…"; };
-    const line2 = cut(line, 24);
+    const line2 = line;   // 一眼看懂不再硬截断加省略号，展示完整文案
     const bg = i % 2 ? "#fdf5fc" : "#fff";
     return `<tr>
     <td style="background-color:${bg};padding:8px 4px;color:#c77dff;font-weight:800;vertical-align:top;font-size:8px;border-top:1px solid #f7e9f5">${String(i + 1).padStart(2, "0")}</td>
