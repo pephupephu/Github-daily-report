@@ -482,7 +482,7 @@ function buildHTML(data, cidMap) {
     if (ol && seenOl.has(ol)) ol = "";
     if (ol) seenOl.add(ol);
     const line = String(ol || CN(r.judgment) || CN(r.summary) || CN(r.desc) || metaLine(r)).replace(/\*\*/g, "").replace(/\s+/g, " ");
-    const line2 = line;   // 一眼看懂不再硬截断加省略号，展示完整文案
+    const line2 = line.replace(/\.\.\.+/g, "").replace(/…+/g, "");   // 不硬截断，也剥掉上游带来的省略号
     const bg = i % 2 ? "#fdf5fc" : "#fff";
     return `<tr>
     <td style="background-color:${bg};padding:8px 4px;color:#c77dff;font-weight:800;vertical-align:top;font-size:8px;border-top:1px solid #f7e9f5">${String(i + 1).padStart(2, "0")}</td>
