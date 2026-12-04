@@ -472,7 +472,7 @@ for (const [i, r] of featured.entries()) {
 
 // ---- 纯计算部分：不需要模型 ----
 const day = new Date().toISOString().slice(0, 10);
-const num = (r) => +(r.today || 0).replace(/,/g, "");
+const num = (r) => +(String(r.today ?? "").replace(/,/g, "")) || 0;
 const total = repos.reduce((s, r) => s + num(r), 0);
 const maxed = repos.filter((r) => num(r) >= 2000);
 const fresh = repos.filter((r) => r.created && (new Date(day) - new Date(r.created)) / 864e5 < 120);
