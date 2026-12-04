@@ -1,624 +1,561 @@
 {
-  "day": "2026-12-02",
+  "day": "2026-12-04",
   "since": "daily",
   "mode": "自备 key（2 个轮换）",
   "repos": [
     {
-      "repo": "xcl-dev/xcl",
+      "repo": "wrong-nebula/forma",
       "lang": "Rust",
-      "desc": "Xbox Series compatibility layer for Windows - runs console game code natively, reimplements the console system libraries and recompiles RDNA2 shaders to DXIL",
-      "stars": 9047,
-      "today": "0",
-      "forks": 1238,
-      "created": "2026-11-20",
-      "license": "GPL-3.0",
-      "topics": [
-        "d3d12",
-        "gdk",
-        "rdna2",
-        "xbox"
-      ],
-      "homepage": "https://discord.gg/xcl",
-      "url": "https://github.com/xcl-dev/xcl",
-      "summary": "XCL 是一个兼容层，允许在 Windows PC 上原生运行 Xbox Series X|S (GDK) 游戏，它通过重新实现控制台系统库并重新编译 RDNA2 着色器到 DXIL 来实现，无需 CPU 仿真。",
-      "judgment": "如果你拥有 Xbox Series X|S 游戏，并且想在 Windows 上原生运行它们，XCL 是一个值得尝试的解决方案。",
-      "mechanics": [
-        "PE 加载器处理游戏的可执行文件和依赖项",
-        "XCL 自行实现控制台系统库（如 kernelx.dll, XGameRuntime）",
-        "RDNA2 着色器通过 HLSL 到 DXIL 的重新编译进行 GPU 加速",
-        "Direct3D 12 用于渲染游戏图形",
-        "DirectStorage 用于处理游戏存储需求",
-        "370+ 自动化测试确保兼容性和稳定性"
-      ],
-      "scenarios": [
-        "拥有 Xbox Series X|S 游戏的 Windows 用户，希望在本地 PC 上玩这些游戏",
-        "希望避免使用模拟器或虚拟机的性能优化玩家",
-        "对游戏兼容层技术感兴趣的开发者或研究人员"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "4lwayz/portwatch-vi",
-      "lang": "JavaScript",
-      "desc": "Does GTA VI run on PC yet? A live tracker of community recompilation and emulation efforts, updated daily.",
-      "stars": 8171,
-      "today": "0",
-      "forks": 246,
-      "created": "2026-11-21",
-      "license": "",
-      "topics": [],
-      "homepage": "portwatch-vi.xyz",
-      "url": "https://github.com/4lwayz/portwatch-vi",
-      "summary": "PortWatch VI 是一个静态的 GitHub Pages 网站，追踪社区重新编译、模拟或移植泄露的 Xbox Series 版本的 GTA VI 到 PC 的所有严肃努力。它每天更新，将所有努力按进度评分并排名，并有一个数据探员每 3 小时刷新一次数据。网站显示每个项目的进度条、里程碑、工作基础、运行状态和阻碍因素，并提供一个倒计时显示缺失可执行文件的预期发布时间。",
-      "judgment": "如果你需要追踪特定社区项目的发展和动态，值得参考它的实现方式",
-      "mechanics": [
-        "使用 GitHub Actions 和 GitHub Pages 部署静态网站",
-        "数据探员（Scout）通过脚本（scripts/scout.mjs）定期从 GitHub、GitLab、Hacker News、Bluesky、Mastodon、Lemmy、4chan、Reddit 和 X 等平台收集数据",
-        "使用 Claude AI（需要 API 密钥）对项目进行评分和审核，验证 README 中的声明",
-        "通过脚本（scripts/build-site.mjs）将数据转换为搜索引擎可读的页面，并生成 RSS feed 和 sitemap.xml",
-        "使用 GitHub Actions 的定时工作流程（cron）自动运行数据探员和网站部署",
-        "使用 GitHub 的公共 DMCA 日志监控版权问题",
-        "使用 Google News 和 Bing News 订阅获取相关新闻",
-        "使用本地脚本（tools/chan-scan.ps1）监控 4chan 上的相关讨论"
-      ],
-      "scenarios": [
-        "GTA VI 玩家或关注者，想了解社区在将游戏移植到 PC 上的最新进展",
-        "开源情报分析师，需要追踪社区项目的发展和动态",
-        "开发者，想了解其他开发者的工作和进展，避免重复劳动",
-        "研究人员，需要监控特定领域的社区活动和项目进展"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "QuixiAI/nvdriver",
-      "lang": "Rust",
-      "desc": "",
-      "stars": 5585,
-      "today": "0",
-      "forks": 727,
-      "created": "2026-11-27",
-      "license": "MIT",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/QuixiAI/nvdriver",
-      "summary": "nvdriver 是一个基于 Rust 开发的开源 Linux 内核驱动程序，用于 NVIDIA GPU，旨在作为 NVIDIA 专有内核驱动的替代品，同时提供对硬件的完全控制。它支持未经修改的 NVIDIA 用户空间软件（如 CUDA、PyTorch、cuDNN、NCCL、llama.cpp、nvidia-smi、NVENC/NVDEC）和标准配套模块（如 nvidia-uvm.ko、nvidia-modeset.ko、nvidia-drm.ko），并能解锁 NVIDIA 闭门驱动中的人工软件限制，如 PCIe & BAR1 P2P、Resizable BAR1、GPUDirect RDMA、无限制的 NVENC 会话、CMP 矿机卡全计算解锁、Ada Lovelace SM 速度选择张量解锁等。它还支持 Tesla V100 卡的 HBM2 内存时钟提升到 1107 MHz，并提供实时硬件 nvidia-smi 仪表板。",
-      "judgment": "如果你需要绕过 NVIDIA 驱动的限制并追求更高的性能，且具备一定的技术能力，那么 nvdriver 是一个值得尝试的开源替代方案。",
-      "mechanics": [
-        "基于 Rust 的 `no_std` 内核驱动开发，纯 Rust 核心静态链接到 Linux C 框架中",
-        "通过精确的模块版本配置 (`CONFIG_MODVERSIONS`) 实现与 NVIDIA 标准模块的无缝集成",
-        "采用 PCIe P2P 和 GPUDirect RDMA 技术，提升 GPU 间和 GPU 与 CPU 间的数据传输效率",
-        "支持动态调整 BAR1 时钟和 P0 加速频率，优化 GPU 性能",
-        "通过硬件研究解锁特定 GPU 架构（如 Tesla V100）的硬件限制",
-        "提供实时硬件监控，通过 `/sys/class/hwmon` 和 NVML/RMAPI 接口暴露 GPU 传感器数据",
-        "支持 x86_64 和 ARM64 架构，包括对 Raspberry Pi 等单板计算机的 PCIe 支持",
-        "兼容 Maxwell 到 Rubin 的多种 NVIDIA GPU 架构"
-      ],
-      "scenarios": [
-        "需要绕过 NVIDIA 闭门驱动限制，如科研机构或需要完全硬件控制的企业",
-        "希望获得更高 GPU 性能和内存带宽的用户，特别是使用 Tesla V100 等高端卡的用户",
-        "对 NVIDIA 驱动许可或功能限制感到不满的用户，希望获得完全开源和可定制的解决方案",
-        "需要在不同硬件平台上运行未经修改的 NVIDIA 用户空间软件的开发者"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "EL4CTEO/fast-anything",
-      "lang": "Rust",
-      "desc": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
-      "stars": 5535,
+      "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "stars": 5272,
       "today": "0",
       "forks": 424,
-      "created": "2026-11-21",
-      "license": "Apache-2.0",
+      "created": "2026-12-02",
+      "license": "GPL-3.0",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "homepage": "",
+      "url": "https://github.com/wrong-nebula/forma",
+      "summary": "Forma 是一个用纯 Rust 重写的无头 3D 多边形建模引擎，专为 AI 代理设计。它提供了 CLI、WASM 和 MCP 服务器功能，可以执行 3D 网格建模、布尔运算和工作室预览工作流，通过声明式管道语言（Forma-Pipe）、语义边缘/面选择器、默认严格的流形 CSG 布尔运算、事务性快照和内置零 GPU 工作室渲染来替代无头 Blender 的 3D 网格建模、布尔运算和工作室预览工作流。",
+      "judgment": "对于需要快速、轻量级 3D 建模且对 GPU 依赖小的 AI 代理应用，Forma 是一个值得考虑的方案。",
+      "mechanics": [
+        "声明式 Forma-Pipe 语言，用于链式操作和语义选择器",
+        "纯 Rust 双精度多边形网格内核，支持水密性流形多边形/三角形",
+        "BVH 定位的布尔运算，自动批处理分块和回退多孔模式",
+        "Link-Condition 共面网格简化、保持环的倒角、壳/实体化、识别人造毛皮 Catmull-Clark 子面",
+        "管道、放样、螺旋螺纹、扫描、3D 文本和线性/径向图案",
+        "空间约束、查询和确定性工艺品质检查",
+        "零 GPU 渲染和蓝图生成，内置 4 视图工作室 PNG 渲染器",
+        "通用导入、减化和导出，支持 glTF 2.0、OBJ、STL 等格式"
+      ],
+      "scenarios": [
+        "AI 代理和 LLM 驱动的自动化 3D 建模任务",
+        "需要在边缘计算或无头环境中运行 3D 建模的场景",
+        "需要零 GPU 渲染和快速建模的工作流",
+        "需要与现有 MCP 客户端集成的应用"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "lang": "JavaScript",
+      "desc": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+      "stars": 4006,
+      "today": "0",
+      "forks": 395,
+      "created": "2026-11-23",
+      "license": "MIT",
       "topics": [
         "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "codex",
+        "cursor",
+        "formal-verification"
+      ],
+      "homepage": "",
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "summary": "100x 是一个开源技能，它将用户的编程提示转化为经过形式化验证的、可以直接用于生产的代码。用户只需给出任务描述，100x 会规划工作、编写代码、优化并测试关键部分，最后由第二个 AI 模型进行审查，生成包含截图、测试结果和未完成项的报告。",
+      "judgment": "如果你需要生成高质量、经过验证的代码，100x 是一个值得尝试的工具。",
+      "mechanics": [
+        "形式化验证：将代码分解为小模块，对每个模块的六种属性（状态、转换、前置条件、后置条件、不变量、活性）进行形式化描述和验证。",
+        "模块化构建：每个模块独立验证，确保模块间的接口兼容性，最后将所有模块整合进行整体验证。",
+        "代码审查：使用第二个 AI 模型对生成的代码进行审查，确保代码质量和安全性。",
+        "版本控制集成：与 Git 版本控制系统集成，记录每个验证模块的代码哈希值，确保代码变更时能够重新验证。",
+        "自动化测试：自动运行测试用例，生成测试报告，确保代码的正确性。",
+        "错误追踪：当验证失败时，能够精确追踪到导致问题的最小代码片段。",
+        "动态更新：当代码变更时，能够自动更新验证状态，确保验证的时效性。"
+      ],
+      "scenarios": [
+        "软件开发团队：用于快速生成高质量的代码，减少手动编码和测试的工作量。",
+        "AI 代理开发者：用于构建更可靠、更安全的 AI 编程代理。",
+        "教育机构：用于教授形式化验证和软件工程的最佳实践。",
+        "个人开发者：用于提高编程效率和代码质量。"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "mxhm11cr/WSM",
+      "lang": "C++",
+      "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+      "stars": 2246,
+      "today": "0",
+      "forks": 144,
+      "created": "2026-12-02",
+      "license": "",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/mxhm11cr/WSM",
+      "summary": "WSM 是一个 Windows 组件，允许用户在 Windows 桌面上运行 macOS 应用程序。它通过在后台管理一个虚拟化的 macOS 运行时环境，并将支持的应用程序以独立窗口的形式集成到 Windows 桌面环境中，实现 macOS 应用与 Windows 应用的共存。用户可以通过 WSM 库或从文件资源管理器中打开支持的 macOS 安装包来添加应用程序，并享受与 Windows 应用类似的任务栏集成、开始菜单快捷方式、剪贴板共享和 Windows 驱动器访问等功能。",
+      "judgment": "如果你需要在 Windows 上运行 macOS 应用且硬件条件满足，WSM 是一个值得尝试的解决方案。",
+      "mechanics": [
+        "虚拟化 macOS 运行时环境：使用 QEMU 等技术创建一个隔离的 macOS 环境。",
+        "硬件加速：通过 reims-vgpu 等技术提供 GPU 加速，支持 Metal 图形接口。",
+        "窗口合成器：使用窗口合成器将 macOS 应用窗口集成到 Windows 桌面环境中。",
+        "后台服务管理：WSM Manager 管理运行时环境，处理应用程序的启动和集成。",
+        "剪贴板和驱动器共享：实现 macOS 和 Windows 之间的剪贴板共享和驱动器访问。",
+        "动态资源管理：运行时环境可以暂停和恢复，以节省系统资源。",
+        "Vulkan 支持：利用 Vulkan 技术提供更好的图形性能。"
+      ],
+      "scenarios": [
+        "开发者需要在使用 Windows 为主的工作环境的同时，运行特定的 macOS 应用程序。",
+        "需要运行 macOS 特有软件但无法使用 macOS 操作系统的用户。",
+        "教育和研究机构需要运行 macOS 环境进行特定实验或模拟。",
+        "企业用户需要在 Windows 桌面环境中提供 macOS 应用支持，以满足特定业务需求。"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "Avaneesh-Inamdar/Stream-Tube-Desktop",
+      "lang": "Rust",
+      "desc": "Native YouTube client for Windows in Rust, with SponsorBlock, DeArrow and Return YouTube Dislike built in",
+      "stars": 2166,
+      "today": "0",
+      "forks": 224,
+      "created": "2026-11-22",
+      "license": "MIT",
+      "topics": [
+        "dearrow",
+        "desktop-app",
+        "gpui",
+        "mpv",
+        "rust",
+        "sponsorblock",
+        "windows",
+        "youtube"
+      ],
+      "homepage": "",
+      "url": "https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop",
+      "summary": "Stream Tube 是一款用 Rust 编写的原生 Windows 和 Linux YouTube 客户端，无需浏览器即可观看视频，内置了 SponsorBlock、DeArrow 和 Return YouTube Dislike 功能，支持播放、下载、搜索、订阅管理等功能，并提供丰富的播放控制和设置选项。",
+      "judgment": "如果你需要一款功能丰富、无广告的原生 YouTube 客户端，Stream Tube 是一个值得尝试的选择。",
+      "mechanics": [
+        "使用 GPUI 库在 GPU 上绘制 UI，实现高性能渲染",
+        "通过 libmpv 播放视频，支持硬件解码和多种编码格式",
+        "内置 SponsorBlock 功能，自动跳过视频中的赞助内容",
+        "采用原生应用程序架构，无需浏览器即可访问 YouTube",
+        "支持多种播放控制功能，如字幕样式调整、章节选择、播放速度控制等",
+        "提供丰富的用户界面功能，如视频预览、全屏模式、画中画等",
+        "支持键盘快捷键操作，提高使用效率"
+      ],
+      "scenarios": [
+        "需要无广告、无追踪的 YouTube 观看体验的用户",
+        "希望使用原生应用程序替代浏览器观看 YouTube 的用户",
+        "需要高级播放控制功能（如字幕、章节、播放速度等）的用户",
+        "喜欢使用键盘快捷键操作应用程序的用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "clipy-recorder/clipy",
+      "lang": "Rust",
+      "desc": "The AI-native screen recorder. Record your screen and talk; the people you share it with and your AI agents both get it.",
+      "stars": 1915,
+      "today": "0",
+      "forks": 4281,
+      "created": "2026-11-22",
+      "license": "Apache-2.0",
+      "topics": [
+        "agent-readable",
+        "ai-agents",
+        "arec",
+        "claude-code",
+        "codex",
+        "cursor",
+        "local-first",
+        "macos"
+      ],
+      "homepage": "https://clipy.online",
+      "url": "https://github.com/clipy-recorder/clipy",
+      "summary": "Clipy 是一个开源的 AI 首屏录制工具，可以录制屏幕、摄像头和语音，并将录制内容转换为可供人类和 AI 代理使用的格式。用户可以通过 Chrome 扩展或桌面应用录制屏幕，生成 AREC 格式的文件，该文件包含转录文本、关键时刻、截图和时间戳，可直接分享给 Claude、ChatGPT 等 AI 代理进行分析。工作流程包括录制屏幕、本地转录、生成 AREC 文件，最后将文件交给 AI 代理处理。",
+      "judgment": "值得尝试，适合需要 AI 辅助录制和分析屏幕内容的场景。",
+      "mechanics": [
+        "AREC 开放格式：一种公共领域（CC0）规范的文本格式，包含转录文本、截图、时间戳等，便于 AI 代理读取。",
+        "本地转录：利用设备上的 Apple Speech（macOS）、Parakeet 或 Whisper 技术进行语音转录，无需上传数据。",
+        "屏幕录制：支持录制整个屏幕、特定窗口或标签页，并可以实时绘制和标注。",
+        "AI 代理集成：通过插件或命令，将录制内容分享给 Claude、ChatGPT、Codex 等代理进行分析。",
+        "即时分享：录制完成后自动上传，生成可分享的链接，观众无需注册即可观看。",
+        "跨平台支持：支持 macOS、Windows、Linux（CLI）、Chrome、iPhone 和 Android 等平台。",
+        "视频处理：支持处理 YouTube、Loom 等平台的视频链接，并提取字幕或转录文本。"
+      ],
+      "scenarios": [
+        "开发人员用于录制和分享 Bug 报告，AI 代理可以自动分析问题。",
+        "产品经理用于进行产品演示和用户反馈收集，AI 代理可以生成总结报告。",
+        "教育工作者用于录制教学视频，AI 代理可以辅助分析学生反馈。",
+        "支持团队用于远程支持，AI 代理可以辅助解决用户问题。",
+        "设计团队用于进行设计评审，AI 代理可以辅助分析设计优缺点。"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "sol1560/Captae",
+      "lang": "Rust",
+      "desc": "Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants",
+      "stars": 1834,
+      "today": "0",
+      "forks": 229,
+      "created": "2026-11-26",
+      "license": "AGPL-3.0",
+      "topics": [
+        "browser-extension",
+        "downloader",
+        "mcp",
+        "media-library",
+        "rust",
+        "tauri",
+        "video-downloader",
+        "yt-dlp"
+      ],
+      "homepage": "",
+      "url": "https://github.com/sol1560/Captae",
+      "summary": "Captae 是一款跨平台的本地媒体下载和管理工具，支持 macOS、Windows 和 Linux。用户可以通过粘贴链接或使用浏览器插件下载 YouTube、B 站、Twitter、抖音等网站的视频和音频，并自动添加到可搜索字幕的媒体库中。它还支持 AI 助手通过 MCP 服务器下载视频、查找素材和转录文字，所有数据都存储在本地电脑上。",
+      "judgment": "如果你需要强大的本地媒体管理和 AI 集成工具，值得尝试 Captae，但要注意 DRM 内容限制和界面翻译问题。",
+      "mechanics": [
+        "使用 yt-dlp 作为下载引擎，支持上千个网站的视频下载",
+        "浏览器插件可识别网页中的视频并提供下载按钮",
+        "MCP 服务器允许 AI 助手如 Claude 和 Cursor 控制下载、转换、字幕等操作",
+        "支持语音转文字功能，使用 faster-whisper 在本地识别",
+        "素材库支持按标题、标签和字幕内容搜索，并能进行格式转换、精确剪辑等操作",
+        "支持显卡加速视频重新编码",
+        "订阅 YouTube、B 站频道和播放列表，自动检测新内容",
+        "支持存网页和复刻整站功能，断网也能访问"
+      ],
+      "scenarios": [
+        "媒体爱好者下载和管理在线视频内容",
+        "内容创作者需要下载素材并整理到本地库",
+        "AI 助手用户需要下载视频进行内容分析和转录",
+        "需要离线观看特定网站视频的用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "zortos293/XSEmu",
+      "lang": "Rust",
+      "desc": "Experimental Xbox Series X|S (GDK) title runner for Windows, built on the XCL translation layer: D3D12.X to D3D12, RDNA2 shaders to DXIL.",
+      "stars": 1608,
+      "today": "0",
+      "forks": 119,
+      "created": "2026-11-23",
+      "license": "GPL-3.0",
+      "topics": [
+        "compatibility-layer",
+        "d3d12",
+        "dxil",
+        "emulator",
+        "gdk",
+        "hlsl",
+        "rdna2",
+        "rust"
+      ],
+      "homepage": "",
+      "url": "https://github.com/zortos293/XSEmu",
+      "summary": "XSEmu 是一个 Windows 桌面应用，用于管理和运行 Xbox Series X|S (GDK) 游戏。用户可以添加游戏文件夹、浏览游戏库、选择不同的运行器来运行游戏。它支持安装、管理和更新社区提供的运行器，并可以预缓存着色器、迁移存档以及从社区镜像中获取运行器。",
+      "judgment": "如果你需要在一个 Windows PC 上运行 Xbox Series X|S 游戏，并且不介意实验性软件和潜在的兼容性问题，那么 XSEmu 值得尝试。",
+      "mechanics": [
+        "基于 XCL 翻译层，将 D3D12.X 转换为 D3D12，RDNA2 着色器转换为 DXIL",
+        "使用 Qt 6 构建 GUI 界面",
+        "通过 SHA-256 校验运行器的完整性和安全性",
+        "支持从社区镜像中获取运行器",
+        "提供游戏库管理、运行器选择和存档迁移功能",
+        "自动更新自身和安装的运行器"
+      ],
+      "scenarios": [
+        "Xbox Series X|S 游戏开发者或爱好者，希望在 PC 上运行 GDK 游戏",
+        "需要测试或运行特定运行器以获得最佳兼容性的用户",
+        "希望管理多个游戏和运行器的用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "ferloom/Wireless-Device-Battery-Monitor",
+      "lang": "Rust",
+      "desc": "BatteryHub - Rewritten in Rust",
+      "stars": 1319,
+      "today": "0",
+      "forks": 125,
+      "created": "2026-11-22",
+      "license": "GPL-3.0",
+      "topics": [
+        "battery",
+        "dualsense",
+        "logitech",
+        "razer",
+        "rust",
+        "steelseries",
+        "taskbar",
+        "windows"
+      ],
+      "homepage": "",
+      "url": "https://github.com/ferloom/Wireless-Device-Battery-Monitor",
+      "summary": "BatteryHub 是一个用 Rust 编写的 Windows 任务栏小工具，用于显示无线鼠标、耳机、键盘和游戏手柄的电池电量。它体积极小，仅需不到 1 MB 的 RAM 和每分钟不到半秒的 CPU 时间，可以在任务栏上实时显示设备电量信息，并提供悬停查看详细电池状态和预测的功能。",
+      "judgment": "如果需要轻量级、高效的无线设备电池监控工具，值得尝试，但需注意其社区驱动和设备兼容性问题。",
+      "mechanics": [
+        "使用 Rust 语言开发，确保了低资源消耗和高性能",
+        "通过 Windows API 和设备通信协议（如 USB HID、蓝牙）获取设备电量信息",
+        "采用轻量级 UI 框架在任务栏上实时渲染电池图标和百分比",
+        "使用图表库展示电池使用历史和未来预测数据",
+        "支持多种无线设备协议，包括 LIGHTSPEED、Wi-Fi 和蓝牙"
+      ],
+      "scenarios": [
+        "Windows 用户希望在不打开额外应用程序的情况下实时监控无线设备的电池状态",
+        "对系统资源占用有严格要求的用户，如轻薄笔记本用户",
+        "游戏玩家或需要频繁更换设备的用户，以便及时了解设备电量",
+        "开发者或技术爱好者，对 Rust 语言和设备通信感兴趣"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "isaac-btw/AmericasLauncher",
+      "lang": "C#",
+      "desc": "A modern Windows launcher that automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers on Windows — with live port progress tracking built in.",
+      "stars": 1286,
+      "today": "0",
+      "forks": 110,
+      "created": "2026-11-25",
+      "license": "GPL-3.0",
+      "topics": [
+        "launcher",
+        "port",
+        "windows",
+        "xbox"
+      ],
+      "homepage": "",
+      "url": "https://github.com/isaac-btw/AmericasLauncher",
+      "summary": "Americas Launcher 是一款现代化的 Windows 启动器，用于自动设置、更新、构建和启动 Xbox Series X|S (GDK) 兼容层，并内置实时端口进度跟踪功能。它支持多种兼容层运行器，如 Victory、Darner 和 XCL，用户可以通过图形界面选择运行器、配置游戏路径、查看实时日志和进度，并一键启动游戏。",
+      "judgment": "如果你需要一款功能强大的 Xbox 兼容层管理工具，并且不介意 Linux 版本的不稳定性，那么 Americas Launcher 值得尝试。",
+      "mechanics": [
+        "使用 Git 和本地编译自动管理兼容层运行器的安装和更新",
+        "集成 Winget 自动安装运行所需的依赖项，如 Git、Visual Studio C++ Build Tools 和 Rust",
+        "内置日志系统，将运行器构建和更新输出直接显示在启动器界面中",
+        "支持 Xbox Series X 和 S 的选择，以适应不同运行器的需求",
+        "提供自定义运行器功能，允许用户添加和配置 GitHub 上的自定义运行器",
+        "集成 Portwatch VI 进行实时端口进度跟踪",
+        "支持游戏输出重定向到日志文件，避免游戏崩溃时阻塞界面"
+      ],
+      "scenarios": [
+        "Xbox Series X|S 兼容层开发者或测试人员，用于快速构建和测试兼容层",
+        "喜欢在 Windows 上玩 Xbox Game Pass 游戏的用户，用于简化游戏启动流程",
+        "需要运行基于 Xbox GDK 的独立游戏或模拟器的爱好者",
+        "希望自动化游戏兼容层管理的技术爱好者"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "ZiZc3/VI-Patch",
+      "lang": "C",
+      "desc": "VI patches for PS5",
+      "stars": 1153,
+      "today": "0",
+      "forks": 44,
+      "created": "2026-11-27",
+      "license": "",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/ZiZc3/VI-Patch",
+      "summary": "VI-Patch 是一系列针对 PS5 上《侠盗猎车手 VI》的补丁，用于提升游戏性能、改变画面设置、添加新功能或修复游戏漏洞。用户可以通过 PS Patch System 或 VI-Patch Payload 来应用这些补丁，例如解锁高帧率、切换分辨率、修改天气、更换角色、自定义电台、调整 FOV、添加隐藏设置等。",
+      "judgment": "适合追求游戏性能和自定义的 PS5 玩家，但需注意兼容性和许可风险。",
+      "mechanics": [
+        "PS Patch System 或 VI-Patch Payload 应用补丁",
+        "XML 配置文件定义补丁内容",
+        "ELF 文件作为可执行补丁",
+        "游戏内存修改实现功能",
+        "自定义文件路径（如 /data/vi-patch/）存储配置",
+        "按键映射和组合实现快捷功能",
+        "图形渲染参数调整优化性能"
+      ],
+      "scenarios": [
+        "PS5 玩家希望提升《侠盗猎车手 VI》游戏体验",
+        "追求更高帧率或特定分辨率",
+        "需要修复游戏已知 Bug（如天气）",
+        "希望自定义游戏外观和功能",
+        "技术爱好者尝试游戏修改和优化"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "eikkapine/jaxe",
+      "lang": "Rust",
+      "desc": "jaxe: Xbox Series compatibility layer, tuned for stable frame pacing. GPL-3.0.",
+      "stars": 1104,
+      "today": "0",
+      "forks": 160,
+      "created": "2026-11-27",
+      "license": "GPL-3.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/eikkapine/jaxe",
+      "summary": "Jaxe 是一个为 Windows PC 定制的 Xbox Series 兼容层，特别针对稳定的帧速进行了优化。使用后可以在 PC 上运行 Xbox Series 游戏。下载解压后，运行 `jaxe Launcher.cmd` 选择游戏文件夹即可开始游戏。",
+      "judgment": "如果你使用 NVIDIA 显卡且希望免费在 PC 上玩 Xbox Series 游戏，值得尝试，但需注意兼容性问题。",
+      "mechanics": [
+        "基于 NVIDIA 的兼容层技术，模拟 Xbox Series 的硬件环境",
+        "采用 GPL-3.0 许可，开源且免费",
+        "优化帧速稳定性，提升游戏体验",
+        "支持 NVIDIA 显卡，AMD 显卡需使用 `amd` 分支",
+        "通过 `jaxe Launcher.cmd` 管理游戏目录和运行游戏"
+      ],
+      "scenarios": [
+        "游戏玩家希望在 PC 上运行 Xbox Series 游戏",
+        "对帧速稳定性有较高要求的玩家",
+        "使用 NVIDIA 显卡的 Windows PC 用户",
+        "需要免费且开源解决方案的游戏兼容层用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "EchoStretch/kstuff-ng",
+      "lang": "C",
+      "desc": "",
+      "stars": 1049,
+      "today": "0",
+      "forks": 41,
+      "created": "2026-11-30",
+      "license": "GPL-3.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/EchoStretch/kstuff-ng",
+      "summary": "这是一个用于网络流量分析和监控的工具集，能够捕获、解析和展示网络数据包，支持多种协议的深度解析，并提供实时的流量统计和分析功能。",
+      "judgment": "如果你需要专业的网络流量分析和监控工具，值得尝试。",
+      "mechanics": [
+        "使用 libpcap 进行网络数据包捕获",
+        "支持多种协议的解析，如 TCP/IP, UDP, HTTP 等",
+        "采用多线程架构进行高效的数据处理",
+        "提供实时的流量统计和可视化展示",
+        "支持自定义脚本进行扩展"
+      ],
+      "scenarios": [
+        "网络管理员用于监控和分析网络流量",
+        "安全分析师用于检测网络攻击和异常流量",
+        "开发者用于调试和测试网络应用程序",
+        "研究人员用于网络协议的研究和分析"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "Ahmet-Dedeler/awesome-gta6-reverse-engineering",
+      "lang": "HTML",
+      "desc": "Curated list of open-source GTA VI (GTA 6) reverse engineering tools, RAGE 9 / RPF9 archive explorers, TTPF texture & ADAT/AWC audio decoders, format docs, and Xbox Series / PS5 translation layers.",
+      "stars": 1033,
+      "today": "0",
+      "forks": 72,
+      "created": "2026-11-21",
+      "license": "NOASSERTION",
+      "topics": [
+        "awesome",
+        "awesome-list",
+        "game-preservation",
+        "grand-theft-auto-vi",
+        "gta-6",
+        "gta-vi",
+        "gta6",
+        "gtavi"
+      ],
+      "homepage": "",
+      "url": "https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering",
+      "summary": "这是一个关于《侠盗猎车手6》（GTA 6）开源逆向工程工具的索引列表，包含RAGE 9引擎的RPF9存档探索器、TTPF纹理和ADAT/AWC音频解码器、格式文档以及Xbox Series/PS5翻译层。用户可以通过这些工具打开和浏览GTA 6的存档文件，提取纹理、音频等资源，并查看相关格式文档。",
+      "judgment": "值得参考但需注意许可和平台兼容性问题",
+      "mechanics": [
+        "RPF9存档格式解析与提取",
+        "TTPF纹理解码与BC1压缩支持",
+        "ADAT/AWC音频解码与Opus音频播放",
+        "Xbox Series/PS5翻译层实现",
+        "基于Rust或Swift的跨平台工具架构",
+        "glTF/OBJ等3D模型导出功能",
+        "游戏脚本与车辆配置读取"
+      ],
+      "scenarios": [
+        "游戏开发者用于分析GTA 6游戏文件结构",
+        "逆向工程师用于研究RAGE 9引擎的工作原理",
+        "游戏爱好者用于提取游戏资源进行二次创作",
+        "学术研究人员用于游戏引擎逆向工程教学与实验"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "erkamyaman/safe-anything",
+      "lang": "Rust",
+      "desc": "Find the holes before someone else does. A security reviewer for your code and your AI agent: 110 rules · 9 languages · 15 lockfile formats · MCP server, Claude Code plugin and GitHub Action. 100% Rust.",
+      "stars": 991,
+      "today": "0",
+      "forks": 127,
+      "created": "2026-11-22",
+      "license": "MIT",
+      "topics": [
         "ai-agents",
         "claude-code",
         "claude-code-plugin",
+        "cli",
         "codex",
-        "developer-tools",
-        "ffi",
+        "cursor",
+        "devsecops",
         "mcp"
       ],
-      "homepage": "https://www.npmjs.com/package/@el4cteo/fast-anything",
-      "url": "https://github.com/EL4CTEO/fast-anything",
-      "summary": "fast-anything 是一个开源工具，用于通过将应用程序中最耗时的部分重写为 Rust 来加速应用程序。它通过分析应用程序以识别瓶颈函数，然后使用编码代理（如 Claude Code 或 Codex）将这些函数自动转换为 Rust 代码，并验证转换后的代码是否与原始代码行为一致。用户可以通过命令行工具逐步执行扫描、端口、验证、启用/禁用、基准测试和报告等操作。",
-      "judgment": "如果你希望逐步将应用程序中最耗时的部分转换为 Rust 以提高性能，fast-anything 是一个值得考虑的工具。",
-      "mechanics": [
-        "性能分析：使用性能分析器识别应用程序中最耗时的函数。",
-        "代码生成：利用编码代理（如 Claude Code 或 Codex）将识别的函数自动转换为 Rust 代码。",
-        "行为验证：通过记录和重放实际调用来验证 Rust 代码是否与原始代码行为一致。",
-        "逐步替换：允许用户逐步启用或禁用 Rust 代码，以确保应用程序的稳定性。",
-        "多语言支持：支持将多种编程语言（如 Python、JavaScript、Ruby、Java、Go、PHP、C/C++、C#、R）的函数转换为 Rust。",
-        "基准测试：提供基准测试功能，以比较原始代码和 Rust 代码的性能。",
-        "报告生成：生成包含性能数据和验证结果的报告，便于提交代码审查。",
-        "跨平台支持：支持在多种操作系统和平台上运行，包括 Windows、Linux 和 Android."
-      ],
-      "scenarios": [
-        "开发人员希望加速其应用程序的性能，但不想重写整个应用程序。",
-        "需要将特定语言（如 Python 或 JavaScript）的函数性能优化为 Rust 的场景。",
-        "希望提高应用程序性能但对 Rust 不熟悉的开发团队。",
-        "需要逐步重构应用程序以提高性能，同时保持稳定性的企业级应用。"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "AFK-surf/xnulinux",
-      "lang": "C",
-      "desc": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
-      "stars": 5118,
-      "today": "0",
-      "forks": 277,
-      "created": "2026-11-20",
-      "license": "NOASSERTION",
-      "topics": [],
       "homepage": "",
-      "url": "https://github.com/AFK-surf/xnulinux",
-      "summary": "xnulinux 允许在 arm64 Linux 内核中加载并运行 macOS 内核，从而在同一个 CPU 上让 macOS 和 Linux 进程直接运行，无需虚拟机或 Hypervisor。通过加载 `xnu.ko` 内核模块和 `fki.ko` 接口模块，macOS 系统能够使用 Linux 提供的内存、计时器、文件系统、网络和 GPU 资源。用户可以使用 `insmod xnu.ko` 命令启动 macOS 系统磁盘，并运行完整的 macOS 环境，包括桌面应用如 Safari、Chrome 等。",
-      "judgment": "适合需要 macOS 环境且具备硬件和开发能力的特定用户，但普通用户不建议尝试",
+      "url": "https://github.com/erkamyaman/safe-anything",
+      "summary": "safe-anything 是一个开源的代码安全审查工具，通过一个命令可以检测代码中的 XSS、SQL 注入等漏洞，泄露的密钥，有风险的手机和云配置，易受攻击的依赖项以及 AI 代理的设置，并提供修复建议。",
+      "judgment": "如果需要快速检测代码和 AI 代理的安全问题，值得尝试使用 safe-anything。",
       "mechanics": [
-        "XNU 内核作为可加载模块 (`xnu.ko`) 在 Linux 内核中运行，通过 FKI (Foreign Kernel Interface) (`fki.ko`) 实现与 Linux 的交互",
-        "CPU 交互：XNU 的 CPU 通过 Linux 内核线程模拟，Linux 处理异常并转发给 XNU",
-        "内存管理：XNU 从 Linux 获取物理连续内存块并独立管理，共享用户地址空间布局",
-        "设备模拟：通过 kexts 提供 macOS 所需的磁盘、显示、输入设备、网络接口、密钥库和 GPU 桥接",
-        "通道通信：`/dev/xnu-chan0` 和 `/dev/xnu-chan1` 用于 macOS 与 Linux 之间的字符设备通信",
-        "GPU 支持：通过 Metal-to-Vulkan 转换和 DRM 桥接使用 Linux 主机的 GPU 进行渲染",
-        "系统启动：使用 `insmod xnu.ko` 加载内核模块，并通过 `scripts` 脚本构建和配置环境"
+        "使用 110 条规则检测多种编程语言（9 种）和锁文件格式（15 种）的代码漏洞",
+        "通过 MCP 服务器、Claude Code 插件和 GitHub Action 等方式集成到开发流程中",
+        "利用 Rust 语言开发，提供原生二进制文件支持 macOS、Linux 和 Windows",
+        "支持离线扫描，跳过依赖检查",
+        "生成机器可读的 JSON 和 SARIF 报告，便于集成到 CI/CD 流程"
       ],
       "scenarios": [
-        "开源情报分析师或研究人员需要 macOS 环境进行应用测试或逆向工程，但无法使用 macOS 实体机",
-        "需要跨平台运行 macOS 和 Linux 应用，且希望避免虚拟化带来的性能损耗",
-        "在 arm64 Linux 系统上运行特定 macOS 软件，如开发工具或浏览器",
-        "教育机构或开发者需要在不购买 Apple 实体机的情况下体验 macOS 环境"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "alesha-pro/llm.asm",
-      "lang": "Assembly",
-      "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
-      "stars": 4938,
-      "today": "0",
-      "forks": 752,
-      "created": "2026-11-25",
-      "license": "MIT",
-      "topics": [
-        "assembly",
-        "avx2",
-        "bare-metal",
-        "llm",
-        "machine-learning",
-        "nasm",
-        "osdev",
-        "qwen"
-      ],
-      "homepage": "",
-      "url": "https://github.com/alesha-pro/llm.asm",
-      "summary": "这个项目是一个基于纯 x86-64 NASM 汇编语言实现的 Qwen3-0.6B 模型推理系统，包含一个极简的裸机可引导操作系统和从零开始的 Mini-GPT 训练器，并带有实时盲文 TUI。用户可以通过命令行编译和运行这些程序，体验在极简环境下的 AI 推理和训练。",
-      "judgment": "如果你对底层系统编程和 AI 技术的结合有浓厚兴趣，且不畏惧挑战，值得尝试抄作业学习其技术实现。",
-      "mechanics": [
-        "纯 x86-64 NASM 汇编语言实现，零依赖 C 库或运行时",
-        "裸机可引导操作系统，支持 UEFI 和 BIOS 引导",
-        "Qwen3-0.6B 模型推理，使用 INT8xINT8 AVX2+F16C 内核进行加速",
-        "Mini-GPT 训练器，支持实时盲文 TUI 交互",
-        "Ring `-1` 虚拟机管理器，用于内核崩溃修复",
-        "Linux 内核 eBPF，用于系统监控和性能分析",
-        "极简应用级操作系统，支持零应用、零 C 代码、零 GB 磁盘"
-      ],
-      "scenarios": [
-        "嵌入式系统开发者，希望在资源受限的设备上运行 AI 模型",
-        "操作系统研究人员，对裸机环境和极简操作系统感兴趣",
-        "AI 爱好者，希望了解和体验纯汇编语言实现的 AI 应用",
-        "教育机构，用于教学演示底层系统编程和 AI 技术的结合"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "nexu-io/opengame",
-      "lang": "TypeScript",
-      "desc": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
-      "stars": 4914,
-      "today": "0",
-      "forks": 741,
-      "created": "2026-11-25",
-      "license": "Apache-2.0",
-      "topics": [
-        "agent-skills",
-        "ai-agents",
-        "ai-game-generator",
-        "claude-code",
-        "codex",
-        "deepseek",
-        "deepseek-harness",
-        "dsh"
-      ],
-      "homepage": "",
-      "url": "https://github.com/nexu-io/opengame",
-      "summary": "OpenGame 是一个开源的游戏开发代理，它可以将 DeepSeek (DSH)、Claude Code、Codex 或其他本地编码代理转换为 AI 驱动的 Unreal Engine / Unity 全栈游戏工作室。用户可以通过一个端到端的工作流程，从单一想法快速构建 AAA 级 3D 世界或可盈利的病毒式迷你游戏。它提供了 25 个内置的可玩模板（包括 3D、voxel、动漫、像素和 9:16 格式），支持一键式修改和重新设计游戏，并能够自动进行逻辑检查、平衡模拟、无头播放测试，并生成封面和游戏预告片。用户可以将游戏发布到 8 个游戏平台（如 TapTap、微信、抖音、QQ 小游戏、小红书、Telegram 和 itch.io）或为 9 个广告网络（如 AppLovin、Google Ads、Unity、Meta、抖音/Pangle、Mintegral、Moloco、Liftoff 和 MRAID）导出 9:16 格式的可玩广告。",
-      "judgment": "如果你希望利用 AI 快速开发并发布游戏，OpenGame 是一个值得尝试的工具。",
-      "mechanics": [
-        "基于 AI 的游戏开发：利用 DeepSeek (DSH)、Claude Code、Codex 等本地编码代理进行全栈游戏开发，包括游戏逻辑、艺术、音乐和语音。",
-        "模板化开发：提供 25 个内置可玩模板，支持一键式修改和重新设计游戏，用户可以快速创建自己的游戏。",
-        "自动化测试与发布：支持自动逻辑检查、平衡模拟、无头播放测试，并能够将游戏发布到多个游戏平台和广告网络。",
-        "开源架构：代码、艺术、视频、音乐、语音、SFX 和 Three.js 3D 都是开源的，用户可以自由定制和扩展。",
-        "本地代理支持：兼容 22 种本地 AI 代理，用户可以根据自己的需求选择合适的代理进行游戏开发。",
-        "Skills CLI 集成：通过 Skills CLI 安装 OpenGame 主技能，引导本地设置并路由到 `openmotion-game` 和其他游戏开发工具。",
-        "端到端工作流程：从创意到可玩游戏，OpenGame 提供了一个完整的端到端工作流程，简化游戏开发过程。",
-        "多平台发布：支持将游戏发布到 8 个游戏平台和 9 个广告网络，覆盖广泛的用户群体。"
-      ],
-      "scenarios": [
-        "独立游戏开发者：希望利用 AI 快速开发并发布游戏的独立开发者。",
-        "游戏爱好者：对 AI 游戏开发感兴趣，希望尝试创建自己的游戏的游戏爱好者。",
-        "教育机构：希望学生通过实践学习游戏开发的学校和大学。",
-        "企业级应用：企业希望快速开发内部培训或营销游戏的公司。",
-        "初创公司：需要快速验证游戏概念的初创公司。"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "gary23w/f-ck_data_brokers",
-      "lang": "Python",
-      "desc": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
-      "stars": 4066,
-      "today": "0",
-      "forks": 393,
-      "created": "2026-11-26",
-      "license": "MIT",
-      "topics": [
-        "ccpa",
-        "cli",
-        "data-brokers",
-        "data-deletion",
-        "gdpr",
-        "lgpd",
-        "mcp",
-        "mcp-server"
-      ],
-      "homepage": "https://agent.garrettstimpson.ca/remove",
-      "url": "https://github.com/gary23w/f-ck_data_brokers",
-      "summary": "这是一个免费的、开源的 Python 脚本，可以代表用户向数据经纪人发送注销和删除请求。用户需要提供个人信息，脚本会生成符合当地法律的删除信函，并提供发送选项或指导用户手动发送。用户可以通过菜单或命令与脚本交互，管理请求进度，并处理经纪人的回复。",
-      "judgment": "如果你希望自动化地向数据经纪人发送删除请求，这个脚本值得尝试，但需注意其局限性和潜在风险。",
-      "mechanics": [
-        "使用 Python 编写，无需额外依赖",
-        "从政府注册列表中获取数据经纪人的信息",
-        "根据用户提供的个人信息生成定制化的法律删除信函",
-        "提供多种发送信函的方式，包括通过用户邮箱或生成可发送的 HTML 页面",
-        "能够解析经纪人回复，并指导用户进行下一步操作",
-        "支持自动模式，定期执行删除请求流程",
-        "使用环境变量或命令行参数管理邮箱认证信息"
-      ],
-      "scenarios": [
-        "个人用户希望删除在数据经纪人处存储的个人信息",
-        "关注隐私保护的用户希望主动管理自己的数据",
-        "技术能力有限的用户希望获得自动化处理数据删除的工具",
-        "希望了解数据经纪人运作方式的用户"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "INK-Q/agy-fast",
-      "lang": "TypeScript",
-      "desc": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.",
-      "stars": 3293,
-      "today": "0",
-      "forks": 156,
-      "created": "2026-11-19",
-      "license": "MIT",
-      "topics": [
-        "ai-agent",
-        "ai-coding",
-        "antigravity",
-        "antigravity-cli",
-        "antigravity-ide",
-        "antigravity-plugins",
-        "coding-agent",
-        "context-optimization"
-      ],
-      "homepage": "",
-      "url": "https://github.com/INK-Q/agy-fast",
-      "summary": "agy-fast 是一个用于 Google Antigravity（CLI、桌面版和 IDE）的非侵入式 MCP 加速插件，通过将高频搜索、多语言符号轮廓、原子多文件编辑和构建/测试检查批量处理为本地调用，并每会话注入一次亚 50 毫秒的工作区快照，从而减少代理时钟延迟（约 -33.7%）、计费 token 配额（约 -31.5%）和上传流量（约 -39.7%），且不修改客户端二进制文件或绕过 Antigravity 的内置安全评估。",
-      "judgment": "如果你使用 Google Antigravity 并希望显著提高代理效率，值得尝试 agy-fast。",
-      "mechanics": [
-        "基于 Model Context Protocol (MCP) 的本地加速机制，通过批量处理多个逻辑操作来减少不必要的网络请求",
-        "利用 `SessionStart` 钩子注入工作区快照，以减少冷启动时的探索时间",
-        "整合高频搜索、文件编辑和构建/测试命令，通过本地执行替代远程调用",
-        "采用 ESM 模块化设计，无需 `npm install`，预构建的零依赖 ESM 打包包含在 `dist/` 目录中",
-        "支持多种安装方式，包括一键安装脚本、纯 MCP 服务器、本地克隆等",
-        "通过 `agy` 的插件系统进行集成，自动验证 MCP 服务器和钩子",
-        "提供 `--dangerously-skip-permissions` 选项，以自动批准所有工具权限请求（仅限可信环境）"
-      ],
-      "scenarios": [
-        "Google Antigravity 用户希望在保持安全性的前提下提高代理效率，特别是在处理多文件编辑、代码搜索和构建测试等任务时",
-        "开发者和研究人员需要减少 LLM 调用次数和 token 消耗，以降低成本并提高响应速度",
-        "团队希望在多个项目中共享配置，可以通过 `--project` 参数进行单仓库安装"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "R0Y00/Xbox2Windows",
-      "lang": "Python",
-      "desc": "Static recompilation research for Xbox Series X|S software on x64 Windows, with source-built CPU and GPU tests. Full-game startup is unverified.",
-      "stars": 2091,
-      "today": "0",
-      "forks": 241,
-      "created": "2026-11-20",
-      "license": "MIT",
-      "topics": [
-        "d3d12",
-        "directx-raytracing",
-        "scarlett",
-        "static-recompilation",
-        "windows",
-        "xbox",
-        "xbox-series-x"
-      ],
-      "homepage": "",
-      "url": "https://github.com/R0Y00/Xbox2Windows",
-      "summary": "Xbox2Windows 是一个静态重编译项目，旨在将 Xbox Series X|S 的软件从 x64 机器代码和gfx1013着色器转换为 x64 Windows 上的 C++ 和桌面 DXIL，允许用户在不安装游戏的情况下运行公共测试。",
-      "judgment": "静态重编译技术有潜力，但项目仍处于早期阶段，需谨慎参考。",
-      "mechanics": [
-        "静态重编译技术，将 Xbox 机器码转换为 C++ 代码",
-        "将gfx1013着色器转换为桌面 DXIL",
-        "使用 CMake 进行构建，支持 Opus 解码",
-        "通过 Xbox 模拟层（shim）运行 Xbox 软件",
-        "使用 WARP 软件模拟器进行 GPU 测试",
-        "指令覆盖率跟踪和报告机制",
-        "GPU 功能检查工具"
-      ],
-      "scenarios": [
-        "逆向工程和游戏修改社区成员，用于研究 Xbox 软件",
-        "开发者，用于探索静态重编译技术",
-        "硬件模拟器开发者，用于测试软件兼容性",
-        "学术研究人员，用于研究跨平台兼容性问题"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "baidu/Unlimited-SVG",
-      "lang": "Python",
-      "desc": "Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything",
-      "stars": 2009,
-      "today": "0",
-      "forks": 144,
-      "created": "2026-11-25",
-      "license": "MIT",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/baidu/Unlimited-SVG",
-      "summary": "Unlimited SVG 是一个多模态模型，可以将任何图像重新绘制为结构化、可编辑的 SVG 格式，仅需 0.5B 激活参数。它通过 DeepEncoder 压缩图像并使用 MoE 架构进行解码，实现实时生成长文本 SVG，支持 2048x2048 全局推理。",
-      "judgment": "值得尝试，但需评估硬件成本和许可风险",
-      "mechanics": [
-        "DeepEncoder 压缩 2048x2048 图像为 1024 视觉 token，保留细节和空间坐标",
-        "MoE 架构激活约 0.5B 参数/token，实现高效解码",
-        "混合专家模型（MoE）降低计算复杂度，支持长文本生成",
-        "BF16-capable GPU 实现实时生成超过 10,000 token 的 SVG",
-        "ImageOps.pad 调整图像大小并保持纵横比，中心对齐 2048x2048 画布",
-        "透明像素先合成白色背景，避免 alpha 图像变黑",
-        "Transformer 和 vLLM 框架支持贪婪或温度采样，适应不同图像类型"
-      ],
-      "scenarios": [
-        "需要将复杂图像转换为可编辑 SVG 的设计师和开发者",
-        "自然语言处理应用中需要图像到 SVG 转换的场景",
-        "CAD、图表和示意图的自动化生成和编辑",
-        "需要实时 SVG 生成并部署在本地环境的应用"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "Nwflower/Reims-Go",
-      "lang": "Go",
-      "desc": "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机",
-      "stars": 1758,
-      "today": "0",
-      "forks": 160,
-      "created": "2026-11-28",
-      "license": "Apache-2.0",
-      "topics": [
-        "golang",
-        "gpu-acceleration",
-        "macos",
-        "qemu",
-        "reims-vgpu",
-        "virtual-machine",
-        "vulkan",
-        "wails"
-      ],
-      "homepage": "reims.dev",
-      "url": "https://github.com/Nwflower/Reims-Go",
-      "summary": "Reims-Go 是一个在 Windows 10 或 11 平台上运行的 macOS 虚拟机启动器，支持图形加速。用户可以通过图形界面选择数据文件夹、检查系统配置、安装运行时环境，并下载 macOS 安装包，创建虚拟机。支持从 macOS 恢复模式安装系统，安装完成后可以通过虚拟机页面安装客机工具，并使用命令行进行管理。",
-      "judgment": "如果你是 Windows 用户且需要 macOS 的图形加速体验，值得尝试，但需注意法律风险和硬件兼容性问题。",
-      "mechanics": [
-        "Vulkan 协议用于将 macOS Metal 图形加速在 Windows 独立 GPU 上运行",
-        "Reims vGPU 技术用于实现 GPU 虚拟化",
-        "Wails 框架用于构建跨平台的桌面应用程序",
-        "通过下载苹果官方安装包实现 macOS 系统的安装",
-        "支持 Windows 与 macOS 之间的剪贴板、共享文件夹、拖放文件传输和 Windows IME"
-      ],
-      "scenarios": [
-        "Windows 用户希望在非苹果硬件上体验 macOS 生态的用户",
-        "需要使用 macOS 特定软件的开发者或设计师",
-        "对 macOS 系统有兴趣但不想购买苹果硬件的个人用户"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "lobomfz/VIctory-xmem",
-      "lang": "Rust",
-      "desc": "",
-      "stars": 1516,
-      "today": "0",
-      "forks": 335,
-      "created": "2026-11-28",
-      "license": "GPL-3.0",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/lobomfz/VIctory-xmem",
-      "summary": "这是一个为Linux系统下的AMD显卡优化的游戏运行环境，通过将游戏内存直接映射到GPU来减少数据拷贝，提高性能。使用时需要提供游戏内存转储文件，通过setup.sh脚本构建依赖工具，run.sh脚本用于配置和运行游戏，支持多种设置调整如输出分辨率、FSR、LOD等。",
-      "judgment": "如果你是AMD显卡用户且需要在高性能Linux环境下运行Windows游戏，值得尝试，但需要一定的技术基础和耐心。",
-      "mechanics": [
-        "使用patched RADV将游戏内存直接映射到GPU",
-        "通过Wine和vkd3d-proton运行Windows游戏",
-        "支持FSR 4和FidelityFX Frame Generation进行图像增强",
-        "使用VIctory进行游戏渲染优化和内存管理",
-        "支持多种预设和自定义设置调整",
-        "通过缓存技术优化渲染管线准备时间"
-      ],
-      "scenarios": [
-        "需要高性能运行Windows游戏的Linux用户，特别是拥有AMD显卡的用户",
-        "游戏开发者或测试人员需要优化游戏在Linux平台上的性能",
-        "追求高帧率或图像质量的游戏玩家"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "nihui/h3-ncnn-vulkan",
-      "lang": "C++",
-      "desc": "ncnn implementation of MiniMax-H3 for video and stereo audio generation from text, keyframes or multimodal references",
-      "stars": 1417,
-      "today": "0",
-      "forks": 147,
-      "created": "2026-11-19",
-      "license": "Apache-2.0",
-      "topics": [
-        "amd",
-        "apple",
-        "h3",
-        "intel",
-        "linux",
-        "macos",
-        "minimax-h3",
-        "ncnn"
-      ],
-      "homepage": "",
-      "url": "https://github.com/nihui/h3-ncnn-vulkan",
-      "summary": "这是一个基于ncnn框架的MiniMax-H3模型实现，用于从文本、关键帧或多模态参考生成视频和立体音频。它支持BF16文本编码器、DiT、FP32视觉和VAE，使用Vulkan进行GPU加速，可以生成动态分辨率和帧数的视频，并支持立体音频生成。工作流程包括下载模型文件、设置环境变量、运行命令生成内容。",
-      "judgment": "如果需要高效生成高质量的视频和音频内容，并且有合适的硬件支持，值得尝试使用。",
-      "mechanics": [
-        "ncnn作为通用神经网络推理框架",
-        "Vulkan GPU加速技术",
-        "BF16文本编码器和DiT算法",
-        "FP32视觉和VAE模型",
-        "自动权重流式传输和分块视频VAE推理",
-        "动态分辨率和帧数调整",
-        "立体音频生成技术",
-        "中间关键帧生成"
-      ],
-      "scenarios": [
-        "视频和音频内容创作者需要快速生成基于文本或视觉参考的视频和音频内容",
-        "需要高效利用GPU资源进行内容生成的用户",
-        "对模型输出质量和效率有较高要求的开发者",
-        "需要进行多模态内容生成的科研人员"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "linjiejim/ohmwork",
-      "lang": "TypeScript",
-      "desc": "交互式电子电路学堂：用可以动手拨弄的仿真学电路",
-      "stars": 1211,
-      "today": "0",
-      "forks": 107,
-      "created": "2026-11-24",
-      "license": "MIT",
-      "topics": [
-        "education",
-        "electronics",
-        "learning",
-        "mdx",
-        "react",
-        "simulation"
-      ],
-      "homepage": "https://ohmwork.linjiejim.com",
-      "url": "https://github.com/linjiejim/ohmwork",
-      "summary": "Ohmwork 是一个交互式电子电路学习平台，用户可以通过拖拽和调整参数进行电路实验，每个概念都配有可交互的小实验，包含 57 节课，从基础电路到射频和 PCB 设计，并提供真实的开源开发板拆解。",
-      "judgment": "适合初学者和爱好者快速直观学习电路知识，值得尝试",
-      "mechanics": [
-        "交互式电路仿真：用户可以拖拽和调整电路参数，实时观察结果变化",
-        "参数化实验：通过改变参数，动态展示算式、曲线和波形的变化",
-        "立体视图展示：使用 3D 视图展示天线方向图、电磁波和开发板结构",
-        "动画讲解：每节课配有简短动画进行概念解释",
-        "在线测试：每节课提供小题目进行知识巩固",
-        "工具集成：内置 12 个计算器、符号速查和术语表",
-        "课程结构化：分为五个阶段，逐步深入电子电路知识"
-      ],
-      "scenarios": [
-        "电子爱好者或初学者学习电路基础知识",
-        "工科学生作为辅助教学工具进行电路概念理解",
-        "教师用于课堂演示或学生实验",
-        "需要快速理解电路工作原理的工程师"
+        "安全审查者在代码提交前或持续集成中使用，以发现潜在的安全漏洞",
+        "AI 代理开发者用于检测和修复 AI 代理配置中的安全问题",
+        "开发团队在代码审查流程中集成，以提高代码安全性",
+        "开源项目维护者用于自动检测和修复已知的安全问题"
       ],
       "readmeCN": ""
     }
   ],
   "featured": [
     {
-      "repo": "readmet3xt-lab/foxhound",
+      "repo": "qianyiai/KuroCat",
       "lang": "Rust",
-      "desc": "A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the console's memory, file, audio and input APIs. Developed and tested against one title so far; contains no game files.",
-      "stars": 3243,
+      "desc": "KuroCat (唯一官网 kurocat.org) — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android)",
       "today": "0",
-      "forks": 489,
-      "created": "2026-11-26",
-      "license": "GPL-3.0",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/readmet3xt-lab/foxhound",
-      "featured": true,
-      "summary": "Foxhound 是一个兼容层，允许在 Windows PC 上运行 Xbox Series (GDK) 可执行文件。它通过将 Xbox 的 Direct3D 12 和 GPU 着色器转换为 PC 的 Direct3D 12/DXIL，以及模拟内存、文件、音频和输入 API 来实现兼容性。它包含一个加载器来映射和运行可执行文件，一个图形层来处理图形渲染，以及内存和系统层来模拟 Xbox 的内存和文件系统 API。它还支持音频和输入模拟。工作流程包括下载安装包，启动 Foxhound.exe 选择游戏目录，配置推荐的设置，加载游戏配置文件，并选择是否启用 DLSS 或 FSR，最后开始游戏。",
-      "judgment": "如果你有 NVIDIA RTX 显卡且需要运行特定的 Xbox Series 游戏，可以尝试，否则可能不划算",
-      "mechanics": [
-        "加载器：映射可执行文件和 DLL，绑定导入到兼容层实现，并运行 Xbox 处理器（Zen 2）的指令",
-        "图形层：在 PC Direct3D 12 上实现 Xbox Direct3D 12 变体，并将 Xbox GPU 的原生着色器代码（RDNA 2 指令）转换为 DXIL",
-        "内存和系统层：模拟 Xbox 内存 API（物理页、映射、占位符）、文件和存储（包括 DirectStorage 请求）、线程和计时、用户、保存、软件包",
-        "音频和输入：模拟 Xbox 音频解码和输出，以及 Xbox 控制器 API（XInput、HID 垫或键盘鼠标）",
-        "着色器转换：将 Xbox GPU 的 RDNA 2 指令转换为 DXIL",
-        "DirectStorage 支持：模拟 Xbox 的文件和存储 API，包括 DirectStorage 请求",
-        "DLSS 和 FSR 支持：通过 NVIDIA Streamline 和 AMD FidelityFX SDK 支持 DLSS 和 FSR"
-      ],
-      "scenarios": [
-        "Xbox Series 游戏开发者或爱好者希望在 PC 上运行未在 Steam 或其他平台发布的 Xbox Series 游戏",
-        "对 Xbox Series 游戏有兼容性需求的用户，尤其是在没有 Xbox 主机的环境中",
-        "希望体验 Xbox Series 游戏在 PC 上独特功能（如 DirectStorage）的用户",
-        "技术爱好者或开发者，希望研究或改进游戏兼容层技术"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "Wangdev0/ebti",
-      "lang": "TypeScript",
-      "desc": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
-      "stars": 1160,
-      "today": "0",
-      "forks": 132,
-      "created": "2026-11-30",
+      "url": "https://github.com/qianyiai/KuroCat",
+      "stars": 2649,
+      "forks": 365,
+      "created": "2026-11-21",
       "license": "MIT",
       "topics": [
-        "blockchain",
-        "cli",
-        "cryptocurrency",
-        "defi",
-        "ethereum",
-        "market-data",
-        "open-source",
-        "solana"
+        "3d",
+        "ai-companion",
+        "android",
+        "bongo-cat",
+        "bongocat",
+        "claude-code",
+        "codex",
+        "cross-platform"
       ],
-      "homepage": "",
-      "url": "https://github.com/Wangdev0/ebti",
-      "featured": true,
-      "summary": "Ebti 是一个开源的市场事件引擎，它可以将来自 Solana、Robinhood Chain 和文件导入的数据统一转换为标准格式的事件记录，每条记录包含执行者、动作、资产、时间和可验证的证明，以便于统一分析和审计。",
-      "judgment": "对于需要统一处理和分析多链交易数据的场景，Ebti 是一个值得参考的工具。",
+      "homepage": "https://kurocat.org",
+      "description": "KuroCat (唯一官网 kurocat.org) — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android)",
+      "summary": "KuroCat 是一款开源的 3D/2D 桌面打字猫 AI 伴侣，可以实时显示 AI Agent 任务进度，支持多种猫咪皮肤和键盘布局，还能在输入密码时自动捂眼防偷窥，适用于 Windows、macOS、Linux 和 Android 平台。",
+      "judgment": "如果你需要一款功能丰富、支持多平台的桌面 AI 伴侣，KuroCat 值得尝试。",
       "mechanics": [
-        "支持多种数据源解析，包括 Solana、Robinhood Chain 和 CSV 文件",
-        "使用哈希算法生成每条事件记录的唯一标识符",
-        "通过签名、交易记录或文件行号等方式验证事件记录的真实性",
-        "提供多种命令行工具用于构建、展示、报告和验证事件记录",
-        "支持自定义资产小数位数，确保显示的资产价值准确"
+        "Tauri v2 架构，使用 Rust 语言开发，实现桌面应用与前端的无缝集成",
+        "内置 Streamable HTTP 和 Stdio 双模式 MCP Server，支持本地 AI Agent 的实时任务进度显示",
+        "系统级输密码自动防偷窥功能，通过底层感知密码框并拦截按键",
+        "支持 OBS 原生透明源和绿幕窗，方便直播和录屏",
+        "多品种毛绒 3D 和 2D 猫咪皮肤，支持自定义和热更新",
+        "一键切换多种键盘布局，包括 65%、98、108 键和 Mac 配列",
+        "键鼠分色高亮，提升打字体验",
+        "内置多种互动动作和音效，如摸头呼噜声、开心、生气等"
       ],
       "scenarios": [
-        "金融分析师需要统一处理来自不同链和经纪商的交易数据",
-        "合规部门需要审计和验证交易记录的真实性",
-        "开发者需要构建跨链数据聚合和分析工具",
-        "个人投资者需要跟踪和记录不同平台的投资活动"
+        "程序员和开发者，需要实时查看 AI 编程代理的任务进度",
+        "直播和视频创作者，需要 OBS 免抠像和绿幕窗功能",
+        "普通用户，喜欢可爱的小猫桌面宠物，提升桌面趣味性",
+        "教育工作者，可以用作教学辅助工具，增加互动性"
       ],
       "readmeCN": ""
     }
