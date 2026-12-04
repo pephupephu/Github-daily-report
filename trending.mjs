@@ -63,7 +63,7 @@ async function searchFallback(exclude = new Set(), per = 25) {
   if (!res.ok) throw new Error(`搜索 API HTTP ${res.status}`);
   const j = await res.json();
   return (j.items || [])
-    .map((it) => ({ repo: it.full_name, lang: it.language || "—", desc: it.description || "", today: "0", url: `https://github.com/${it.full_name}` }))
+    .map((it) => ({ repo: it.full_name, lang: it.language || "—", desc: it.description || "", today: "", url: `https://github.com/${it.full_name}` }))
     .filter((r) => r.repo && !exclude.has(r.repo));
 }
 
@@ -79,11 +79,13 @@ function descJaccard(a, b) {
 const STOPWORDS = new Set(["github", "repo", "repository", "with", "for", "and", "the", "that", "this", "you", "your", "use", "using", "used", "from", "into", "which", "their", "what", "library", "project", "tool", "open", "source"]);
 // 新锐门槛：首次发布时间(created)距今超过 2 周(14 天)的仓库不进推送
 const FRESH_MS = 14 * 864e5;
+// 今日增长数据是否已知且非零：带真实"今日 +N"的仓库优先保留，不被新锐门槛/去重剔除
+function hasToday(r) { const v = String(r.today ?? "").replace(/,/g, "").trim(); return v !== "" && v !== "0"; }
 
 // 去重 + 补齐到 count：先剔昨天推过的，再剔 desc 相似的（两两比，去掉后出现那个），
 // 再从 GitHub 拉增长快的仓库补足，保证每天都是新面孔。
 async function dedupeAndFill(list, prevSet, count) {
-  const kept = list.filter((r) => !prevSet.has(r.repo));
+  const kept = list.filter((r) => hasToday(r) || !prevSet.has(r.repo));
   const filtered = [];
   for (const r of kept) {
     const dup = filtered.find((k) => descJaccard(k.desc, r.desc) >= 0.45);
@@ -403,7 +405,7 @@ let repos = await (async () => {
 for (const r of repos) Object.assign(r, await meta(r.repo).catch(() => ({})));
 // 新锐门槛：首次发布超 2 周的主榜仓库剔除，dedupeAndFill 会用 fresh 的 searchFallback 补回原数量
 const targetCount = Math.max(repos.length, 1);
-repos = repos.filter((r) => !r.created || new Date(r.created).getTime() >= Date.now() - FRESH_MS);
+repos = repos.filter((r) => hasToday(r) || !r.created || new Date(r.created).getTime() >= Date.now() - FRESH_MS);
 
 // 历史仓库（昨天推过的主榜+黑马）：优先读结构化的 latest.json，回退到旧 .md 正则
 const REPORTS = join(ROOT, "reports");

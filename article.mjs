@@ -32,7 +32,7 @@ function mascot(pick = 0, size = 84, exclude = "") {
   try {
     const b64 = readFileSync(join(dir, file)).toString("base64");
     const mime = /\.png$/i.test(file) ? "image/png" : "image/jpeg";
-    return `<img src="data:${mime};base64,${b64}" data-file="assets/mascots/${file}" width="${size}" style="border-radius:14px;box-shadow:0 3px 12px rgba(199,125,255,.25);vertical-align:middle;border:2px solid #ffe0f3" alt="二次元挂件" />`;
+    return `<img src="data:${mime};base64,${b64}" data-file="assets/mascots/${file}" width="${size}" style="border-radius:14px;box-shadow:0 3px 12px rgba(199,125,255,.25);vertical-align:middle;border:2px solid #ffe0f3;object-fit:contain;max-width:100%;height:auto" alt="二次元挂件" />`;
   } catch { return ""; }
 }
 
@@ -382,6 +382,12 @@ const md = (s) => esc(deAI(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const CN = (s) => (/[\u4e00-\u9fa5]/.test(s) ? s : "");
 const CN_DATE = (d) => `${d.slice(0, 4)}年${d.slice(5, 7)}月${d.slice(8)}日`;
 const fmtStars = (n) => { const v = "+" + String(n || 0).replace(/,/g, ""); return v === "+0" ? "⭐" : v; };
+// 「今日」列：有真实今日增长 +N → 显示 +N；今日无增长数据/零增长 → 显示该仓库累计总 star
+function todayCell(r) {
+  const v = String(r.today ?? "").replace(/,/g, "").trim();
+  if (v !== "" && v !== "0") return fmtStars(v);
+  return `${(r.stars || 0).toLocaleString()}`;
+}
 const repoShort = (repo) => repo.split("/")[1];
 
 // 无 LLM 时的最后保障：用 topics 词表拼一句中文，绝不让表格/正文出现"详情见下"这种空壳
@@ -484,7 +490,7 @@ function buildHTML(data, cidMap) {
     <td style="background-color:${bg};padding:8px 4px;color:#c77dff;font-weight:800;vertical-align:top;font-size:8px;border-top:1px solid #f7e9f5">${String(i + 1).padStart(2, "0")}</td>
     <td style="background-color:${bg};padding:8px 6px;word-break:break-all;vertical-align:top;font-size:8px;border-top:1px solid #f7e9f5"><a href="${esc(r.url)}" style="color:#9b6cff;font-weight:700;text-decoration:none">${esc(repoShort(r.repo))}</a></td>
     <td style="background-color:${bg};padding:8px 6px;color:#3a3a3a;line-height:1.4;font-size:8px;border-top:1px solid #f7e9f5">${esc(line2)}</td>
-    <td style="background-color:${bg};padding:8px 4px;color:#ff5c8a;white-space:nowrap;text-align:right;vertical-align:top;font-size:8px;font-weight:700;border-top:1px solid #f7e9f5">${fmtStars(r.today)}</td>
+    <td style="background-color:${bg};padding:8px 4px;color:#ff5c8a;white-space:nowrap;text-align:right;vertical-align:top;font-size:8px;font-weight:700;border-top:1px solid #f7e9f5">${todayCell(r)}</td>
   </tr>`;
   }).join("");
   const overview = repos.length ? `
@@ -554,8 +560,8 @@ ${(data.featured && data.featured.length) ? `
 
 <div data-block="footer" style="margin:6px 0 22px;padding:20px;background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);border-radius:16px;color:#fff;text-align:center;border:2px solid #ffe0f3">
   <table style="width:100%;border-collapse:collapse"><tr>
-    <td style="width:112px;vertical-align:middle">${mascot(Math.floor(Math.random() * 1000), 112, "5.png")}</td>
-    <td style="vertical-align:middle;padding-left:12px;font-size:16px;font-weight:900;letter-spacing:1px;text-align:left;white-space:nowrap">✨ 分享开源 AI 技术，帮普通人提效工作、改变生活 ✨</td>
+    <td style="width:112px;vertical-align:middle;white-space:nowrap">${mascot(Math.floor(Math.random() * 1000), 112, "5.png")}</td>
+    <td style="vertical-align:middle;padding-left:12px;font-size:16px;font-weight:900;letter-spacing:1px;text-align:left">✨ 分享开源 AI 技术，帮普通人提效工作、改变生活 ✨</td>
   </tr></table>
   <p style="margin:10px 0 0;font-size:16px">每天陪你一起发现好用的新仓库，轻松提升效率</p>
 </div>
