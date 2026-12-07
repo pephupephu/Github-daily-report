@@ -94,3 +94,4 @@
 - [daily-2026-12-05](./daily-2026-12-05.md) — 榜首 mattpocock/skills (+694)
 - [daily-2026-12-06](./daily-2026-12-06.md) — 榜首 Infisical/infisical (+499)
 - [daily-2026-12-07](./daily-2026-12-07.md) — 榜首 bitcoin/bitcoin (+276)
+- [daily-2026-12-07](./daily-2026-12-07.md) — 榜首 RinDig/icm-architect (+1292)

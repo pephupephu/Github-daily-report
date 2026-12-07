@@ -4,566 +4,401 @@
   "mode": "自备 key（2 个轮换）",
   "repos": [
     {
-      "repo": "bitcoin/bitcoin",
-      "lang": "C++",
-      "desc": "Bitcoin Core integration/staging tree",
-      "stars": 91930,
-      "today": "276",
-      "forks": 39787,
-      "created": "2010-12-19",
-      "license": "MIT",
-      "topics": [
-        "bitcoin",
-        "c-plus-plus",
-        "cryptocurrency",
-        "cryptography",
-        "p2p"
-      ],
-      "homepage": "https://bitcoincore.org/en/download",
-      "url": "https://github.com/bitcoin/bitcoin",
-      "summary": "Bitcoin Core 是一个开源的比特币全节点客户端，用于连接比特币点对点网络，下载并完整验证区块和交易，同时包含钱包和可选的图形用户界面。",
-      "judgment": "适合需要完整验证比特币交易的开发者和研究者，但需要谨慎处理生产环境部署。",
-      "mechanics": [
-        "点对点网络协议：通过 P2P 网络与比特币节点通信，使用 TCP/IP 协议进行数据传输。",
-        "区块链验证：实现工作量证明共识机制，对每个区块进行难度校验和交易有效性验证。",
-        "MIT 许可证：采用 MIT 开源许可证，允许自由使用、修改和分发。",
-        "C++ 编程语言：使用 C++ 作为主要开发语言，注重性能和安全性。",
-        "单元测试框架：集成 CTest 进行单元测试，确保代码质量和稳定性。",
-        "持续集成系统：通过 CI 系统在 Windows、Linux 和 macOS 上自动测试每个 pull request。",
-        "Transifex 平台：使用 Transifex 进行多语言翻译管理，支持社区贡献翻译。",
-        "版本控制：使用 Git 进行版本控制，通过标签管理稳定版本发布。"
-      ],
-      "scenarios": [
-        "比特币全节点运行者：需要完整验证区块链的交易安全性和历史记录的用户。",
-        "开发者社区：参与比特币核心软件开发、测试和贡献代码的开发者。",
-        "研究人员：需要研究比特币协议、区块链技术和加密货币系统的学术研究人员。",
-        "企业级应用：需要集成比特币核心功能的企业或项目，如交易所、钱包服务等。"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "andrewyng/openworker",
+      "repo": "RinDig/icm-architect",
       "lang": "Python",
-      "desc": "",
-      "stars": 21714,
-      "today": "427",
-      "forks": 3206,
-      "created": "2026-07-20",
+      "desc": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "stars": 7968,
+      "today": "1292",
+      "forks": 730,
+      "created": "2026-07-18",
       "license": "MIT",
       "topics": [],
-      "homepage": "http://openworker.com",
-      "url": "https://github.com/andrewyng/openworker",
-      "summary": "OpenWorker 是一款桌面应用程序，用于日常工作的研究、写作、代码审查和任务执行，可以与用户已使用的工具集成。它还提供了一个 Harness SDK，用于构建具有智能代理能力的桌面和网页应用程序。",
-      "judgment": "如果你需要一款功能强大的 AI 助手来提升日常工作效率，并且不介意在 Beta 版本中寻找机会，那么 OpenWorker 值得尝试。",
+      "homepage": "",
+      "url": "https://github.com/RinDig/icm-architect",
+      "summary": "打开它之后，可以将任何流程、想法或问题设计成一个ICM工作空间（以文件夹结构作为代理架构），或者将现有的文件夹重构为这种结构。",
+      "judgment": "适合需要高度结构化工作流的开源情报分析师，值得尝试但需投入时间适应。",
       "mechanics": [
-        "NVIDIA OpenShell 容器沙箱，用于隔离代理运行环境",
-        "工具调用和审批机制，允许用户控制代理的自主操作",
-        "持久会话管理，支持对话的连续性",
-        "本地或云端模型集成，包括 Ollama 等本地模型服务器",
-        "多工具集成，如 GitHub、Slack、电子邮件和日历",
-        "基于权限的代理行为控制，包括自动批准和人工审批",
-        "详细的操作审计跟踪，记录所有工具调用和审批历史"
+        "基于文件夹结构的代理架构设计",
+        "ICM工作空间的概念化与实现",
+        "流程与问题的结构化表示",
+        "文件夹的重构与优化机制",
+        "自动化工作流生成"
       ],
       "scenarios": [
-        "软件开发者用于代码审查、自动化测试和文档生成",
-        "研究人员用于数据处理、文献综述和报告撰写",
-        "项目经理用于任务分配、进度跟踪和会议记录整理",
-        "企业用于内部流程自动化和知识管理"
+        "开源情报分析师需要快速构建和整理分析工作空间时",
+        "需要将复杂问题模块化、结构化处理时",
+        "团队协作中需要标准化项目结构时",
+        "需要对现有项目进行系统化重构时"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "Infisical/infisical",
-      "lang": "TypeScript",
-      "desc": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
-      "stars": 32794,
-      "today": "702",
-      "forks": 2848,
-      "created": "2022-08-05",
-      "license": "NOASSERTION",
-      "topics": [
-        "acme",
-        "agents",
-        "ai-agents",
-        "certificate-management",
-        "devsecops",
-        "environment-variables",
-        "kubernetes",
-        "open-source"
-      ],
-      "homepage": "https://infisical.com",
-      "url": "https://github.com/Infisical/infisical",
-      "summary": "Infisical 是一个开源的安全基础设施平台，用于管理应用秘密、证书、密钥、特权访问和 AI 代理的访问。用户可以通过 Infisical 的仪表盘集中管理不同项目和环境的秘密，支持秘密同步到 GitHub、Vercel、AWS 等平台，提供秘密版本控制、时间点恢复、自动轮换、动态生成和分享功能，还能扫描代码库中的秘密并阻止新秘密的提交，同时管理 X.509 证书的发行、跟踪、续期和签名。",
-      "judgment": "适合需要集中管理和保护秘密、证书的企业和团队，但需要考虑自托管的技术门槛和集成复杂度",
-      "mechanics": [
-        "基于 Kubernetes 的架构，支持在多种云环境和本地环境中部署",
-        "使用 HashiCorp 的 Vault 类技术进行秘密存储和加密管理",
-        "支持多种秘密同步协议，如 SSH、API 等",
-        "采用动态秘密生成技术，按需生成和销毁临时秘密",
-        "集成多种第三方认证机构（CA），支持内部和外部证书管理",
-        "利用预提交钩子（pre-commit hook）进行本地代码库的秘密扫描",
-        "提供 Honey Token 技术，用于检测秘密的未授权使用"
-      ],
-      "scenarios": [
-        "开发者和运维团队用于集中管理和保护应用秘密和证书",
-        "DevOps 团队用于自动化秘密和证书的生命周期管理",
-        "安全团队用于监控和审计秘密的使用情况，防止数据泄露",
-        "企业用于满足合规性要求，如 PCI DSS、HIPAA 等"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "ChromeDevTools/chrome-devtools-mcp",
-      "lang": "TypeScript",
-      "desc": "Chrome DevTools for coding agents",
-      "stars": 61549,
-      "today": "405",
-      "forks": 5153,
-      "created": "2025-09-11",
-      "license": "Apache-2.0",
-      "topics": [
-        "browser",
-        "chrome",
-        "chrome-devtools",
-        "debugging",
-        "devtools",
-        "mcp",
-        "mcp-server",
-        "puppeteer"
-      ],
-      "homepage": "https://developer.chrome.com/docs/devtools/agents",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-      "summary": "这是一个让 AI 编码代理（如 Antigravity、Claude、Cursor 或 Copilot）控制和检查实时 Chrome 浏览器的工具。它作为一个 Model-Context-Protocol (MCP) 服务器和命令行界面 (CLI) 提供，让 AI 编码助手能够使用 Chrome DevTools 的全部功能，以实现可靠的自动化、深入的调试和性能分析。具体工作流程包括：在 MCP 客户端配置中添加服务器命令，代理通过命令调用服务器启动浏览器，使用内置技能或 CLI 命令进行自动化操作、调试和性能分析。",
-      "judgment": "如果需要 AI 代理深度控制 Chrome 进行自动化和调试，值得尝试，但要注意隐私和数据安全风险。",
-      "mechanics": [
-        "Model-Context-Protocol (MCP) 架构，用于代理与服务器之间的通信",
-        "基于 Puppeteer 的自动化机制，用于控制 Chrome 浏览器",
-        "Chrome DevTools 前端技术，用于记录性能追踪和提取性能洞察",
-        "CLI 工具，提供命令行接口进行浏览器控制",
-        "技能系统，包含多个用于调试、自动化和性能优化的子技能",
-        "与 Google CrUX API 集成，用于收集真实用户体验数据"
-      ],
-      "scenarios": [
-        "AI 编码代理的开发者，需要自动化测试和调试 Chrome 应用",
-        "需要深入分析 Web 应用性能的开发者",
-        "需要进行复杂浏览器自动化任务的研究人员",
-        "集成 AI 助手到 Chrome 浏览器自动化工作流的环境"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "unslothai/unsloth",
-      "lang": "Python",
-      "desc": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
-      "stars": 81859,
-      "today": "476",
-      "forks": 7792,
-      "created": "2023-11-29",
-      "license": "Apache-2.0",
-      "topics": [
-        "agent",
-        "ai",
-        "chatgpt",
-        "deepseek",
-        "fine-tuning",
-        "gemma",
-        "image-generation",
-        "llama"
-      ],
-      "homepage": "https://unsloth.ai",
-      "url": "https://github.com/unslothai/unsloth",
-      "summary": "Unsloth 是一个本地桌面应用程序，用于运行和训练大型语言模型（LLMs）和扩散模型，支持多种模型格式如 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。用户可以通过图形界面进行模型运行、训练、微调、导出和部署，以及与本地模型进行交互，如编辑文件、网页、填写表单等。",
-      "judgment": "如果你需要在本地高效运行和训练大型语言模型，Unsloth 是一个值得考虑的工具。",
-      "mechanics": [
-        "支持多GPU设置，包括 NVIDIA、AMD、Intel GPU 和 CPU，以及 Vulkan 后端",
-        "支持多种模型格式和架构，如 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等",
-        "提供细粒度的沙盒环境，限制模型运行时的文件访问权限",
-        "集成多种工具和代理，如 Claude Code、Codex、MCP，支持工具调用和代码执行",
-        "支持远程和局域网访问，通过 Cloudflare 提供安全的远程访问",
-        "提供 OpenAI 兼容的 API，方便集成和部署模型",
-        "支持多种训练技术，如 LoRA、QLoRA、全细调、预训练、RL、GRPO、DPO 和 FP8",
-        "支持从 PDF、CSV、DOCX 等文件中构建数据集"
-      ],
-      "scenarios": [
-        "数据科学家和研究人员需要运行和训练大型语言模型，且希望在没有云服务的情况下在本地进行",
-        "开发者和爱好者希望在本地环境中测试和部署各种 AI 模型，进行快速迭代和实验",
-        "企业用户需要保护数据隐私，避免将敏感数据上传到云端，可以在本地进行模型训练和推理"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "thesysdev/openui",
-      "lang": "TypeScript",
-      "desc": "The Open Standard for Generative UI",
-      "stars": 19888,
-      "today": "1056",
-      "forks": 1511,
-      "created": "2024-12-02",
-      "license": "MIT",
-      "topics": [
-        "ag-ui",
-        "agent",
-        "agents",
-        "ai",
-        "generative-ui",
-        "javascript",
-        "langchain",
-        "llm"
-      ],
-      "homepage": "https://www.openui.com",
-      "url": "https://github.com/thesysdev/openui",
-      "summary": "OpenUI 是一个全栈的生成式 UI 框架，使用 OpenUI Lang 这种紧凑的、以流为优先的语言。它支持 React、Vue、Svelte 和 Angular 等多种框架，并提供内置的组件库和聊天界面。用户可以通过定义组件库，生成系统提示，然后向模型发送提示，接收 OpenUI Lang 流输出，并逐步渲染成 UI。",
-      "judgment": "如果你需要跨框架构建生成式 UI，且不介意一定的学习曲线，OpenUI 是值得尝试的。",
-      "mechanics": [
-        "OpenUI Lang：一种紧凑的、以流为优先的语言，用于生成结构化的 UI。",
-        "组件库：提供图表、表单、表格、布局等内置组件，支持自定义和扩展。",
-        "提示生成：从组件库生成模型指令，减少 JSON 的使用量（最多 67%）。",
-        "流式渲染器：逐步解析和渲染模型输出，支持 React、Vue、Svelte 和 Angular。",
-        "框架无关性：核心支持多种前端框架，提供相应的绑定和库。",
-        "聊天和应用程序界面：支持生成式 UI 用于助手、代码助手和交互式产品流程。",
-        "LangChain 和 LangGraph 集成：支持 LangChain 和 LangGraph 代理的流式处理。"
-      ],
-      "scenarios": [
-        "开发者需要快速构建生成式 UI 应用程序，如聊天机器人、代码助手等。",
-        "需要跨多个前端框架（React、Vue、Svelte、Angular）统一 UI 生成逻辑的场景。",
-        "希望利用模型生成 UI 而不是手动编写 JSON 或模板的开发团队。",
-        "需要高度可定制和可扩展的 UI 组件库的场景。"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "nvdriver/nvdriver",
+      "repo": "magnitudedev/magnitude",
       "lang": "Rust",
-      "desc": "",
-      "stars": 7423,
-      "today": "",
-      "forks": 947,
-      "created": "2026-11-27",
-      "license": "MIT",
+      "desc": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "stars": 11033,
+      "today": "1026",
+      "forks": 830,
+      "created": "2026-06-12",
+      "license": "Apache-2.0",
       "topics": [],
-      "homepage": "",
-      "url": "https://github.com/nvdriver/nvdriver",
-      "summary": "nvdriver 是一个基于 Rust 开发的开源 Linux 内核驱动程序，旨在作为 NVIDIA 专有内核驱动的完全替代品。它支持核心 Linux 硬件支持、CUDA 计算、3D 图形（Vulkan/OpenGL）以及 Linux 桌面视频输出（Wayland/X11/KMS），并且没有 NVIDIA 闭门驱动中包含的软件限制。它兼容未修改的 NVIDIA 用户空间程序（如 `libcuda.so`、`libnvidia-ml.so`、`nvidia-smi` 等），并提供独立的伴随模块以及与标准 `nvidia-uvm.ko` 和 `nvidia-modeset.ko`/`nvidia-drm.ko` 的版本感知桥接。支持从 Maxwell 到 Rubin 的各种 NVIDIA GPU，包括对 Tesla V100 的 HBM2 过载支持。",
-      "judgment": "如果你需要开源、高性能且无限制的 NVIDIA GPU 支持，值得尝试，但需注意稳定性和兼容性",
+      "homepage": "https://magnitude.dev",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "summary": "Magnitude 是一个开源推理引擎，它可以将模型分布到你的 GPU、RAM 和 SSD 上，使得它们能够在普通的 Mac 和 PC 上运行。它支持 Apple Silicon、NVIDIA、AMD、Intel 或仅仅是 CPU。",
+      "judgment": "如果你的应用需要跨多种硬件高效运行模型，值得尝试 Magnitude。",
       "mechanics": [
-        "使用 Rust 语言开发的 `no_std` 内核驱动程序，直接编译为内核模块（.ko 文件）",
-        "通过版本感知桥接兼容标准 NVIDIA 内核模块（如 `nvidia-uvm.ko` 和 `nvidia-modeset.ko`/`nvidia-drm.ko`）",
-        "支持未修改的 NVIDIA 用户空间库和工具（如 `libcuda.so`、`nvidia-smi` 等）",
-        "实现 PCIe P2P、动态 BAR1、原生 Linux `dma-buf` + `P2PDMA` / GPUDirect RDMA 等功能",
-        "提供原生 `hwmon` 传感器和 NVML/RMAPI 远程监控接口",
-        "支持 HBM2/HBM2e 和 GDDR5X 内存调优，包括动态时钟频率调整",
-        "兼容 x86_64 和 ARM64 架构，包括对 ARM64 PCIe 板的显式非一致性 DMA 缓存同步",
-        "采用严格的内核 ABI 卫生标准，避免 GOT 重定位、SIMD/x87 指令、内存泄漏等风险"
+        "模型分布式部署机制",
+        "动态资源分配算法",
+        "跨平台兼容性架构",
+        "高性能推理优化",
+        "内存管理策略"
       ],
       "scenarios": [
-        "需要开源替代品以摆脱 NVIDIA 专有驱动软件限制的系统管理员和开发者",
-        "在数据中心和云计算环境中需要高性能 GPU 计算和图形渲染的用户",
-        "对硬件性能调优有需求，特别是需要 HBM2/HBM2e 内存超频的用户",
-        "在嵌入式 Linux 系统中需要支持 NVIDIA GPU 的设备制造商"
+        "需要在不同硬件上运行复杂模型的开发者",
+        "希望在普通 PC 上进行高效推理的研究人员",
+        "需要跨平台部署机器学习应用的企业"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "larpcity/larp",
-      "lang": "HLSL",
-      "desc": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
-      "stars": 7238,
-      "today": "",
-      "forks": 1306,
-      "created": "2026-12-05",
-      "license": "GPL-3.0",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/larpcity/larp",
-      "summary": "larp 是一个开源的兼容层，允许在 Windows 上原生运行 Xbox Series 游戏。用户需要提供自己的游戏文件，通过 `configure.cmd` 选择游戏目录，然后使用 `series-s.cmd` 或 `series-x.cmd` 启动游戏。核心流程包括配置游戏路径、设置着色器堆（NVIDIA）或显卡性能（集成显卡），并等待着色器编译完成。",
-      "judgment": "如果你需要在 Windows 上玩 Xbox Series 游戏且不介意折腾，值得尝试",
-      "mechanics": [
-        "D3D12 兼容层技术，用于在 Windows 上运行 Xbox Series 游戏",
-        "HLSL 着色器语言，用于游戏渲染和兼容性处理",
-        "着色器替换机制，通过 `shader-replace` 文件夹替换游戏着色器",
-        "NVIDIA nv-profile 工具，用于配置着色器堆大小",
-        "环境变量和命令行参数，如 `LARP_*` 和 `larp.exe` 命令",
-        "图形设置适配，包括 VRAM 预设和 Windows 图形设置集成",
-        "错误代码和崩溃偏移处理，用于诊断和解决运行时问题"
-      ],
-      "scenarios": [
-        "Xbox Series 游戏玩家希望在 Windows 上玩原生兼容性不佳的游戏",
-        "游戏开发者和测试人员需要在不同平台上测试 Xbox Series 游戏的兼容性",
-        "技术爱好者对底层图形技术和兼容层技术感兴趣，希望进行自定义和优化"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "alesha-pro/llm.asm",
-      "lang": "Assembly",
-      "desc": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
-      "stars": 6485,
-      "today": "",
-      "forks": 951,
-      "created": "2026-11-25",
-      "license": "MIT",
+      "repo": "lukasz-madon/awesome-remote-job",
+      "lang": "—",
+      "desc": "A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python",
+      "stars": 53519,
+      "today": "1076",
+      "forks": 5171,
+      "created": "2015-01-02",
+      "license": "",
       "topics": [
-        "assembly",
-        "avx2",
-        "bare-metal",
-        "gpu",
-        "llm",
-        "machine-learning",
-        "nasm",
-        "nvidia"
+        "awesome",
+        "awesome-list",
+        "list"
       ],
       "homepage": "",
-      "url": "https://github.com/alesha-pro/llm.asm",
-      "summary": "它是一个基于UEFI的裸机AI操作系统，直接在RTX 3090上运行，无需Linux、CUDA或NVIDIA驱动。它包含一个Qwen4-35B-A3B模型，并允许用户在交互时编写、编译和热重载Ring-0 C应用程序。核心功能包括直接从UEFI启动、在GPU上运行大型语言模型、实时编译和热重载应用程序，以及一个分屏UI界面。",
-      "judgment": "如果你是底层AI和系统优化的狂热者，且不畏惧挑战，值得尝试抄作业。",
+      "url": "https://github.com/lukasz-madon/awesome-remote-job",
+      "summary": "这是一个精选的远程工作资源和列表，包含了各种远程工作的信息和相关资源，方便用户查找和了解。",
+      "judgment": "适合需要查找远程工作资源和信息的用户，但需注意资源更新和质量问题",
       "mechanics": [
-        "UEFI Ring-0启动机制，绕过传统操作系统和驱动",
-        "手写的SM86 SASS指令集，用于在Ampere GPU上优化模型执行",
-        "直接在GPU VRAM中运行Qwen4-35B-A3B模型，支持64K上下文",
-        "内置Tiny C编译器和RAM文件系统，支持Ring-0环境下的实时编译和热重载",
-        "非阻塞分屏UI，一边与模型交互一边运行和调试应用程序",
-        "纯汇编实现的网络协议栈，支持TCP/IPv4和HTTP/SSE API"
+        "列表整理：通过人工整理和更新远程工作资源和信息",
+        "资源分类：将远程工作资源按照不同类别进行分类，方便用户查找",
+        "社区维护：由社区成员共同维护和更新资源列表",
+        "灵感来源：受 https://github.com/vinta/awesome-python 项目启发"
       ],
       "scenarios": [
-        "对AI性能和系统底层有极致追求的科研人员或开发者",
-        "需要在不依赖传统操作系统和CUDA的环境中运行大型模型的场景",
-        "探索裸机AI系统架构和优化的技术爱好者",
-        "对实时编译和热重载技术感兴趣的开发者"
+        "求职者查找远程工作机会",
+        "职业规划者了解远程工作趋势",
+        "HR和招聘人员寻找远程职位候选人",
+        "开发者寻找远程项目合作机会"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "nexu-io/opengame",
-      "lang": "TypeScript",
-      "desc": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
-      "stars": 5951,
-      "today": "",
-      "forks": 909,
-      "created": "2026-11-25",
+      "repo": "flectar/mail",
+      "lang": "Rust",
+      "desc": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
+      "stars": 2563,
+      "today": "268",
+      "forks": 188,
+      "created": "2026-09-03",
+      "license": "AGPL-3.0",
+      "topics": [
+        "android",
+        "caldav",
+        "calendar",
+        "contacts",
+        "cross-platform",
+        "desktop-app",
+        "email",
+        "email-client"
+      ],
+      "homepage": "http://flectar.com/mail/",
+      "url": "https://github.com/flectar/mail",
+      "summary": "Flectar Mail 是一款用 Rust 语言编写的邮件客户端，它以速度为设计核心，提供原生性能、即时启动和极低的内存占用（空闲时约 20 MB）。它允许用户通过图形界面管理邮件账户、收发邮件、查看邮件列表和详情等。",
+      "judgment": "如果你需要一款极快且资源占用低的邮件客户端，值得尝试，但需考虑 Rust 环境的复杂性",
+      "mechanics": [
+        "使用 Rust 语言实现，注重内存安全和性能优化",
+        "采用事件驱动架构，实现快速响应和低资源消耗",
+        "支持 IMAP、SMTP、POP3 等标准邮件协议",
+        "内置邮件解析和渲染引擎，加速邮件加载",
+        "采用异步 I/O 操作，提升并发处理能力"
+      ],
+      "scenarios": [
+        "需要高性能邮件客户端的个人用户",
+        "对系统资源占用敏感的系统管理员",
+        "开发者和测试人员，用于快速测试邮件功能",
+        "对邮件启动速度和响应时间有高要求的用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "jackwener/OpenCLI",
+      "lang": "JavaScript",
+      "desc": "Make Any Website into CLI &amp; Use your logged-in browser by AI agent.",
+      "stars": 31965,
+      "today": "138",
+      "forks": 3150,
+      "created": "2026-03-14",
+      "license": "Apache-2.0",
+      "topics": [
+        "ai-agent",
+        "ai-agents",
+        "ai-tools",
+        "browser-automation",
+        "browser-use",
+        "cli",
+        "playwright"
+      ],
+      "homepage": "https://opencli.info/",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "summary": "这是一个将任何网站转换为命令行界面的工具，用户可以通过登录的浏览器让 AI 代理进行操作，具体功能包括网站自动化交互、命令行界面模拟、浏览器登录状态利用。",
+      "judgment": "适合需要将网页交互自动化但缺乏 GUI 工具的场景，但需注意反爬虫和 AI 决策的局限性。",
+      "mechanics": [
+        "基于 JavaScript 开发，利用浏览器自动化技术模拟命令行操作",
+        "通过 API 调用和网页解析实现网站功能的命令行映射",
+        "集成 AI 代理，支持智能决策和自动化任务执行",
+        "利用浏览器登录状态，无需手动重新认证",
+        "采用模块化架构，支持自定义脚本扩展"
+      ],
+      "scenarios": [
+        "开发者需要快速测试网站 API 的命令行场景",
+        "自动化测试团队需要通过命令行模拟用户操作",
+        "需要将复杂网页交互流程简化的运维场景",
+        "AI 研究人员需要通过命令行界面与网页进行交互"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "tt-a1i/archify",
+      "lang": "JavaScript",
+      "desc": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+      "stars": 104899,
+      "today": "713",
+      "forks": 7195,
+      "created": "2026-04-15",
       "license": "Apache-2.0",
       "topics": [
         "agent-skills",
         "ai-agents",
-        "ai-game-generator",
+        "architecture-diagram",
         "claude-code",
+        "claude-skills",
+        "code-analysis",
         "codex",
-        "deepseek",
-        "deepseek-harness",
-        "dsh"
+        "coding-agents"
+      ],
+      "homepage": "https://archify.si",
+      "url": "https://github.com/tt-a1i/archify",
+      "summary": "Archify 是一个工具，可以将想法、计划或代码库转换为交互式图表或单页答案，支持10种图表类型、架构诊断、故事视频和PR（Pull Request）演练。",
+      "judgment": "适合需要可视化代码库和架构设计的团队，值得尝试但需注意许可和集成问题",
+      "mechanics": [
+        "基于JavaScript开发，利用前端技术渲染交互式图表",
+        "支持多种图表类型，包括架构图、流程图等",
+        "集成架构诊断功能，分析代码库的架构问题",
+        "生成故事视频，展示代码库的演变过程",
+        "支持PR演练，帮助团队理解代码变更",
+        "作为Agent Skill集成到Claude Code、Codex、Cursor等平台"
+      ],
+      "scenarios": [
+        "软件开发团队用于可视化代码库和架构设计",
+        "技术管理者用于展示项目计划和演进过程",
+        "教育机构用于教学演示和代码分析",
+        "开发者用于快速生成代码库的交互式文档"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "wrong-nebula/forma",
+      "lang": "Rust",
+      "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "stars": 12180,
+      "today": "",
+      "forks": 985,
+      "created": "2026-12-02",
+      "license": "GPL-3.0",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
       ],
       "homepage": "",
-      "url": "https://github.com/nexu-io/opengame",
-      "summary": "OpenGame 是一个开源的游戏开发代理，它可以将 DeepSeek、Claude Code、Codex 或其他本地编码代理转换为 AI 驱动的 Unity 和 Unreal Engine 游戏工作室。用户可以通过输入提示，快速生成 AAA 级 3D 游戏或可盈利的病毒式迷你游戏。它提供了 25 个内置的可玩模板，支持一键 Remix 和 Re-style 游戏风格，并支持发布到 9 个游戏平台和 9 个广告网络。",
-      "judgment": "如果你是游戏开发者或 AI 爱好者，并且希望快速将创意转化为可盈利的游戏，OpenGame 值得尝试。",
+      "url": "https://github.com/wrong-nebula/forma",
+      "summary": "Forma 是一个用 Rust 重写的无头 Blender，专为 AI 代理设计，包含 3D B-rep 建模引擎、CLI 和 MCP 服务器，可以用于创建和编辑 3D 模型。",
+      "judgment": "适合需要高性能、自动化 3D 建模且不介意社区支持较小的团队，值得尝试但需谨慎评估",
       "mechanics": [
-        "基于 AI 的游戏生成机制，支持 DeepSeek、Claude Code、Codex 等多种 AI 引擎",
-        "使用 Three.js 进行 3D 游戏开发，提供完整的游戏源代码、艺术资源和控制",
-        "支持一键 Remix 和 Re-style 游戏风格，包括角色、世界和艺术风格",
-        "内置 25 个可玩模板，涵盖 3D、voxel、anime、pixel 和 9:16 迷你游戏",
-        "支持发布到 9 个游戏平台（如 TapTap、WeChat、Douyin 等）和 9 个广告网络",
-        "提供自动化逻辑检查、平衡模拟和头less playtesting 功能",
-        "开源代码，支持本地代理和 OpenDesign Go 模型订阅"
+        "使用 Rust 语言编写，确保高性能和跨平台兼容性",
+        "基于 B-rep（边界表示法）的 3D 建模引擎，支持复杂几何形状的精确表示",
+        "提供 CLI（命令行界面）进行自动化建模操作",
+        "集成 MCP 服务器，用于管理和控制建模任务",
+        "支持 AI 代理的集成，实现自动化 3D 模型生成"
       ],
       "scenarios": [
-        "游戏开发者希望快速原型设计和开发 AAA 级 3D 游戏或病毒式迷你游戏",
-        "AI 爱好者希望探索 AI 在游戏开发中的应用",
-        "教育和研究机构希望用于教学和实验 AI 驱动的游戏开发",
-        "独立游戏开发者希望降低游戏开发门槛，快速将创意转化为产品"
+        "AI 研究人员和开发者用于自动化 3D 模型生成和编辑",
+        "需要高性能 3D 建模工具的工程和设计团队",
+        "在 CI/CD 流程中集成 3D 模型生成任务",
+        "需要跨平台 3D 建模解决方案的场景"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "gary23w/f-ck_data_brokers",
-      "lang": "Python",
-      "desc": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
-      "stars": 4872,
+      "repo": "DEEIX-AI/cpui",
+      "lang": "Rust",
+      "desc": "Native desktop apps in Rust, rendered on the CPU.",
+      "stars": 1536,
       "today": "",
-      "forks": 450,
-      "created": "2026-11-26",
-      "license": "MIT",
-      "topics": [
-        "ccpa",
-        "cli",
-        "data-brokers",
-        "data-deletion",
-        "gdpr",
-        "lgpd",
-        "mcp",
-        "mcp-server"
-      ],
-      "homepage": "https://agent.garrettstimpson.ca/remove",
-      "url": "https://github.com/gary23w/f-ck_data_brokers",
-      "summary": "这是一个免费的、开源的 Python 脚本，用于代表用户向数据经纪人发送注销和删除请求。用户可以通过脚本设置个人信息和请求的司法管辖区，脚本会自动生成针对各个数据经纪人的法律删除和注销信函，并提供选项让用户通过自己的邮箱发送这些信函，或者生成一个包含所有信函的 HTML 页面手动发送。",
-      "judgment": "如果你希望自动化地向数据经纪人发送删除请求，这个脚本是一个值得考虑的工具，但需要注意其局限性和潜在的安全风险。",
-      "mechanics": [
-        "使用 Python 编写，无需额外依赖包",
-        "从政府注册列表中获取数据经纪人的信息",
-        "根据用户提供的司法管辖区生成定制化的法律信函",
-        "提供通过用户邮箱发送信函的功能，支持 Gmail、Outlook、Yahoo 和 iCloud",
-        "可以设置自动运行任务，定期发送信函和提醒",
-        "能够处理数据经纪人回复，并提供下一步操作的指导",
-        "支持生成包含所有信函的 HTML 页面，方便用户手动发送"
-      ],
-      "scenarios": [
-        "个人用户希望删除自己在数据经纪人处的信息",
-        "关注隐私保护的用户希望主动管理自己的数据",
-        "希望自动化处理数据删除请求的用户",
-        "不希望手动填写多个数据经纪人网站表单的用户"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "Nwflower/Reims-Go",
-      "lang": "Go",
-      "desc": "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机",
-      "stars": 2868,
-      "today": "",
-      "forks": 242,
+      "forks": 89,
       "created": "2026-11-28",
       "license": "Apache-2.0",
       "topics": [
-        "golang",
-        "gpu-acceleration",
-        "macos",
-        "qemu",
-        "reims-vgpu",
-        "virtual-machine",
-        "vulkan",
-        "wails"
+        "cpui",
+        "framework",
+        "gui",
+        "icons",
+        "immediate-mode",
+        "rust",
+        "ui"
       ],
-      "homepage": "reims.dev",
-      "url": "https://github.com/Nwflower/Reims-Go",
-      "summary": "Reims-Go 是一个在 Windows 平台上运行的 macOS 虚拟机启动器，支持图形加速。打开它后，用户可以通过图形界面选择 macOS 版本，下载系统镜像，创建虚拟机，并启动运行，同时支持通过 Vulkan 技术将 macOS Metal 图形加速在 Windows 的离散 GPU 上运行。",
-      "judgment": "如果你是 Windows 用户且需要图形加速的 macOS 环境，且不介意许可风险和硬件要求，值得尝试。",
+      "homepage": "https://cpui.io",
+      "url": "https://github.com/DEEIX-AI/cpui",
+      "summary": "它是一个用 Rust 语言编写的库，用于创建在 CPU 上渲染的原生桌面应用程序，提供了图形界面开发的工具和功能，开发者可以通过它构建跨平台的桌面应用。",
+      "judgment": "如果你需要用 Rust 开发跨平台桌面应用且不介意 CPU 渲染的性能问题，可以考虑使用它。",
       "mechanics": [
-        "Vulkan 技术：将 macOS Metal 图形通过 Vulkan 技术加速在 Windows GPU 上运行。",
-        "Reims vGPU：利用 Reims vGPU 技术实现 GPU 虚拟化，提供 GPU 加速。",
-        "Wails 框架：使用 Wails 框架构建跨平台的桌面应用程序，集成 Go 和 Web 技术。",
-        "QEMU 虚拟化：底层使用 QEMU 进行虚拟机创建和管理。",
-        "Apple 镜像下载：从 Apple 官方下载 macOS 系统镜像，支持离线安装。",
-        "Windows 集成：与 Windows 系统深度集成，支持剪贴板共享、文件拖拽、共享文件夹等功能。",
-        "命令行工具：提供 reims-go 命令行工具进行虚拟机管理操作。"
+        "使用 Rust 语言进行开发，提供高性能和内存安全的特性",
+        "基于 CPU 进行图形渲染，不依赖 GPU 加速",
+        "提供了一套跨平台的 API，支持 Windows、macOS 和 Linux",
+        "采用事件驱动模型，处理用户输入和系统事件",
+        "内置了图形绘制和窗口管理功能"
       ],
       "scenarios": [
-        "Windows 用户需要 macOS 环境进行开发或测试，但不想购买 Mac 电脑。",
-        "需要图形加速的 macOS 虚拟机，用于运行专业软件如 Final Cut Pro、Logic Pro 等。",
-        "教育机构或个人用户需要创建多个 macOS 虚拟机进行教学或研究。",
-        "需要在不同 Windows 版本上运行 macOS 虚拟机，特别是 Windows 10 和 11 的用户。"
+        "适用于需要开发轻量级、跨平台桌面应用的开发者",
+        "适合对 Rust 语言感兴趣，希望使用 Rust 进行 GUI 开发的团队",
+        "适合需要避免 GPU 依赖的场景，如低功耗设备或嵌入式系统"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "rokartur/vsrustium",
+      "lang": "Rust",
+      "desc": "Visual Studio Code, rebuilt in Rust",
+      "stars": 1402,
+      "today": "",
+      "forks": 79,
+      "created": "2026-11-25",
+      "license": "Apache-2.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/rokartur/vsrustium",
+      "summary": "Visual Studio Code 的 Rust 语言重写版本，提供了类似 VS Code 的界面和功能，但底层是用 Rust 语言构建的，旨在提供更快的启动速度和更好的性能。",
+      "judgment": "如果你是 Rust 开发者且对性能有较高要求，值得一试。",
+      "mechanics": [
+        "使用 Rust 语言编写，提供高性能和低内存占用",
+        "基于 VS Code 的 Electron 框架，但使用 Rust 重写核心部分",
+        "支持 Rust 语言的智能代码补全、调试和格式化功能",
+        "集成 Rust 语言的包管理工具 cargo",
+        "提供丰富的扩展生态系统，支持多种编程语言和工具"
+      ],
+      "scenarios": [
+        "Rust 开发者希望在 VS Code 界面下获得更好的性能和体验",
+        "需要在一个轻量级编辑器中快速开发 Rust 项目",
+        "希望在一个高度可定制的编辑器中进行 Rust 开发"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "mxhm11cr/WSM",
+      "lang": "C++",
+      "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+      "stars": 4791,
+      "today": "",
+      "forks": 304,
+      "created": "2026-12-02",
+      "license": "Apache-2.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/mxhm11cr/WSM",
+      "summary": "它是一个在 Windows 桌面运行 macOS 应用的工具，通过后台运行 macOS 的运行时环境和集成应用窗口来实现。用户可以在 Windows 系统上直接打开和使用 macOS 应用，如 Safari、Chrome 等。",
+      "judgment": "如果你需要在 Windows 上运行 macOS 应用且硬件足够强大，值得一试。",
+      "mechanics": [
+        "使用虚拟机技术模拟 macOS 环境",
+        "通过 Wine 框架兼容 macOS 应用",
+        "集成 macOS 应用的窗口管理",
+        "后台运行 macOS 运行时环境",
+        "支持 macOS 应用的沙盒机制"
+      ],
+      "scenarios": [
+        "需要在 Windows 上开发 macOS 应用的开发者",
+        "希望使用 macOS 应用的 Windows 用户",
+        "需要进行 macOS 环境测试的测试人员",
+        "喜欢 macOS 界面和体验的用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "isaac-btw/AmericasLauncher",
+      "lang": "C#",
+      "desc": "A modern Windows launcher that automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers on Windows — with live port progress tracking built in.",
+      "stars": 2363,
+      "today": "",
+      "forks": 176,
+      "created": "2026-11-25",
+      "license": "GPL-3.0",
+      "topics": [
+        "launcher",
+        "port",
+        "windows",
+        "xbox"
+      ],
+      "homepage": "",
+      "url": "https://github.com/isaac-btw/AmericasLauncher",
+      "summary": "它是一个现代的 Windows 启动器，能自动设置、更新、构建并启动 Xbox Series X|S (GDK) 兼容层，并内置实时端口进度跟踪功能。",
+      "judgment": "如果你需要自动化管理 Xbox Series X|S 兼容层，值得参考其自动化流程和架构设计。",
+      "mechanics": [
+        "使用 C# 语言开发",
+        "通过脚本自动管理兼容层环境",
+        "集成更新机制以保持兼容层最新",
+        "构建流程自动化",
+        "内置进度跟踪系统"
+      ],
+      "scenarios": [
+        "开发者需要测试 Xbox Series X|S 游戏兼容性时",
+        "需要频繁更新和构建 GDK 兼容层时",
+        "希望简化兼容层管理流程的开发者",
+        "对游戏开发环境进行自动化管理的团队"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "tyr0nsur/Darner",
+      "lang": "HLSL",
+      "desc": "Darner: an emulator for Xbox Series X|S games on Windows PCs. Mirror synced every minute. Please report issues and submit PRs to the official repository.",
+      "stars": 2005,
+      "today": "",
+      "forks": 247,
+      "created": "2026-11-25",
+      "license": "GPL-3.0",
+      "topics": [],
+      "homepage": "https://discord.gg/P767J8X5Qd",
+      "url": "https://github.com/tyr0nsur/Darner",
+      "summary": "Darner 是一款在 Windows PC 上模拟 Xbox Series X|S 游戏的模拟器，支持实时镜像同步，用户可以通过命令行启动模拟器并运行游戏，支持多种游戏配置和性能调整选项。",
+      "judgment": "适合对游戏模拟器和 HLSL 技术有深入研究需求的用户，但需要较高的硬件配置和一定的技术基础。",
+      "mechanics": [
+        "基于 HLSL 的渲染技术，模拟 Xbox Series X|S 的图形处理单元",
+        "使用实时镜像同步技术，每分钟更新一次游戏镜像以保证数据一致性",
+        "采用命令行界面进行游戏启动和配置管理",
+        "支持多种性能调整选项，如分辨率、帧率限制等",
+        "利用多线程技术优化模拟器性能"
+      ],
+      "scenarios": [
+        "游戏开发者用于测试 Xbox Series X|S 游戏在 Windows 平台上的兼容性和性能",
+        "游戏爱好者用于在 PC 上体验 Xbox Series X|S 游戏",
+        "技术爱好者用于研究游戏模拟器和 HLSL 渲染技术"
       ],
       "readmeCN": ""
     }
   ],
-  "featured": [
-    {
-      "repo": "HKUDS/Game-Anything",
-      "lang": "JavaScript",
-      "desc": "Game-Anything: Play Games. Learn Anything",
-      "stars": 1438,
-      "today": "0",
-      "forks": 146,
-      "created": "2026-12-06",
-      "license": "MIT",
-      "topics": [
-        "agentic-ai",
-        "ai-agents",
-        "browser-games",
-        "edtech",
-        "game-based-learning",
-        "game-development",
-        "game-generation",
-        "llm"
-      ],
-      "homepage": "https://agx.cool",
-      "url": "https://github.com/HKUDS/Game-Anything",
-      "featured": true,
-      "summary": "Game-Anything 是一个 AI 驱动的平台，可以将任何学习内容转化为互动游戏，用户通过玩游戏来学习知识，并可以创建自己的游戏。",
-      "judgment": "适合教育和技术爱好者尝试，但需要投入时间和学习成本。",
-      "mechanics": [
-        "基于 AI 的自然语言处理，将学习目标转化为游戏规则",
-        "使用 Node.js 和 Python 构建，支持多种编程语言和 AI 助手集成",
-        "通过即时反馈和游戏化机制促进学习循环（学习→构建→游戏→反思→改进）",
-        "AGX 平台支持 AI 代理在游戏中实时实验、竞争和进化",
-        "GameHub 社区平台允许用户创建、分享和测试游戏"
-      ],
-      "scenarios": [
-        "教育工作者和学生在 AI、计算机科学、物理、化学等领域的互动学习",
-        "开发者创建教育游戏，并通过社区分享和获取反馈",
-        "研究人员探索 AI 代理在游戏化学习环境中的行为和策略优化"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "okimesem1983/blender-ai-mcp-addon",
-      "lang": "—",
-      "desc": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
-      "stars": 1581,
-      "today": "0",
-      "forks": 5,
-      "created": "2026-12-04",
-      "license": "MIT",
-      "topics": [
-        "ai-agents",
-        "ai-assistant",
-        "blender",
-        "blender-addon",
-        "blender-ai",
-        "blender-automation",
-        "blender-mcp",
-        "blender-plugin"
-      ],
-      "homepage": "",
-      "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
-      "featured": true,
-      "summary": "这是一个为 Blender 设计的 AI 助手插件，通过视觉聊天界面和内置的 Model Context Protocol (MCP) 服务器，可以与 ChatGPT、Claude、Gemini、Ollama 等多种 AI 模型交互，实现场景检查、对象创建、材质编辑、资产搜索和多步骤工作流程。用户可以在 Blender 中直接与 AI 对话，实时预览场景变化，并通过多代理工作流程进行复杂任务的管理。",
-      "judgment": "如果你需要将 AI 能力集成到 Blender 中以提高 3D 内容创作的效率，值得尝试",
-      "mechanics": [
-        "Model Context Protocol (MCP) 用于实现 Blender 与 AI 模型之间的通信和场景数据同步",
-        "支持多种 AI 模型连接，包括 OpenAI、Anthropic Claude、Google Gemini、Ollama 等",
-        "多代理工作流程，包括 Manager、Worker 和 Reviewer 角色分工协作",
-        "Python 脚本 (bpy) 用于实现 Blender 场景的自动化操作",
-        "视觉聊天界面，支持场景预览、操作反馈和任务管理",
-        "资产集成，包括 Poly Haven、Sketchfab 和 Poly Pizza 等平台",
-        "支持多语言界面，包括英语、中文、德语、法语和西班牙语"
-      ],
-      "scenarios": [
-        "3D 艺术家和设计师用于快速迭代和场景优化",
-        "技术艺术家用于自动化重复性工作流程",
-        "开发者用于将 AI 工具集成到 Blender 中进行 3D 内容创作",
-        "教育机构用于教授 AI 在 3D 建模中的应用"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "openai/mcpfs",
-      "lang": "Rust",
-      "desc": "MCP Filesystem Tools",
-      "stars": 2763,
-      "today": "0",
-      "forks": 152,
-      "created": "2026-12-01",
-      "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/openai/mcpfs",
-      "featured": true,
-      "summary": "mcpfs 是一个用 Rust 编写的工具，可以将一个或多个 MCP 服务器暴露为只读文件系统，支持在本地通过 Linux FUSE 挂载或通过 vhost-user virtio-fs 供 Linux 客户端使用。用户可以使用常规的 Unix 工具打开资源文件和技能文件，并通过命名选项或 JSON 输入运行每个挂载的工具作为 shell 命令。",
-      "judgment": "适合开发者和测试人员使用，但不适合生产环境。",
-      "mechanics": [
-        "使用 FUSE 或 vhost-user virtio-fs 技术，将 MCP 服务器内容映射为本地文件系统。",
-        "基于 Rust 语言开发，利用 Cargo 进行构建，支持 TLS 后端需要 C 编译器、`pkg-config` 和 OpenSSL 开发头文件。",
-        "通过 HTTP 或其他协议与 MCP 服务器通信，获取资源、技能和工具信息。",
-        "支持资源缓存机制，对文本、二进制和 multipart 响应进行解码和缓存处理。",
-        "技能文件遵循 MCP Skills 扩展规范，支持分页清单、SHA-256 校验和动态技能枚举。",
-        "工具以可执行的 Bash 脚本形式提供，包含帮助信息、描述和模式定义，可通过命令行参数调用。",
-        "文件和命名规则遵循 URI 编码规范，保留方案、权限和路径结构，对特殊字符进行百分比编码。"
-      ],
-      "scenarios": [
-        "开发者用于测试和演示 MCP 服务器中的资源、技能和工具，方便本地查看和交互。",
-        "在开发环境中快速访问和测试 MCP 服务器的内容，无需依赖网络请求。",
-        "在虚拟机或容器中提供对 MCP 服务器的只读访问，支持通过 virtio-fs 分享给客户端。",
-        "用于教育和培训场景，展示 MCP 协议的功能和工具的使用方法。"
-      ],
-      "readmeCN": ""
-    }
-  ]
+  "featured": []
 }
