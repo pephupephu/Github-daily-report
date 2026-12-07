@@ -85,7 +85,7 @@ function hasToday(r) { const v = String(r.today ?? "").replace(/,/g, "").trim();
 // 去重 + 补齐到 count：先剔昨天推过的，再剔 desc 相似的（两两比，去掉后出现那个），
 // 再从 GitHub 拉增长快的仓库补足，保证每天都是新面孔。
 async function dedupeAndFill(list, prevSet, count) {
-  const kept = list.filter((r) => hasToday(r) || !prevSet.has(r.repo));
+  const kept = list.filter((r) => !prevSet.has(r.repo));   // 剔昨天推过的，保证每天新面孔（不被 hasToday 短路）
   const filtered = [];
   for (const r of kept) {
     const dup = filtered.find((k) => descJaccard(k.desc, r.desc) >= 0.45);
