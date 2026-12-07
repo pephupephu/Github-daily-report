@@ -407,20 +407,27 @@ for (const r of repos) Object.assign(r, await meta(r.repo).catch(() => ({})));
 const targetCount = Math.max(repos.length, 1);
 repos = repos.filter((r) => hasToday(r) || !r.created || new Date(r.created).getTime() >= Date.now() - FRESH_MS);
 
-// 历史仓库（昨天推过的主榜+黑马）：优先读结构化的 latest.json，回退到旧 .md 正则
+// 历史仓库（最近一个月推过的主榜+黑马）：latest.json + 过去 30 天 daily-*.md 合并，保证不重复
 const REPORTS = join(ROOT, "reports");
 let prev = [];
 try {
   const j = JSON.parse(readFileSync(join(REPORTS, "latest.json"), "utf8"));
   prev = [...(j.repos || []), ...(j.featured || [])].map((r) => r.repo).filter(Boolean);
-} catch {
-  const prevFile = existsSync(REPORTS)
-    ? readdirSync(REPORTS).filter((f) => f.startsWith(`${since}-`) && f.endsWith(".md") && f !== "README.md").sort().at(-2)
-    : undefined;
-  prev = prevFile
-    ? [...readFileSync(join(REPORTS, prevFile), "utf8").matchAll(/github\.com\/([\w.-]+\/[\w.-]+)/g)].map((m) => m[1])
-    : [];
-}
+} catch {}
+const MONTH_MS = 30 * 864e5;
+const monthAgo = Date.now() - MONTH_MS;
+try {
+  const files = existsSync(REPORTS) ? readdirSync(REPORTS) : [];
+  for (const f of files) {
+    const m = f.match(/^daily-(\d{4}-\d{2}-\d{2})\.md$/);
+    if (!m) continue;
+    const t = new Date(m[1]).getTime();
+    if (isNaN(t) || t < monthAgo) continue;   // 只看最近 30 天
+    const txt = readFileSync(join(REPORTS, f), "utf8");
+    for (const hit of txt.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)/g)) prev.push(hit[1]);
+  }
+} catch {}
+prev = [...new Set(prev.filter(Boolean))];
 const prevSet = new Set(prev);
 
 repos = await dedupeAndFill(repos, prevSet, targetCount);
