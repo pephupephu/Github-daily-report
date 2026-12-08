@@ -1,218 +1,462 @@
 {
-  "day": "2026-12-07",
+  "day": "2026-12-08",
   "since": "daily",
   "mode": "自备 key（2 个轮换）",
   "repos": [
     {
-      "repo": "RinDig/icm-architect",
+      "repo": "helm/helm",
+      "lang": "Go",
+      "desc": "The Kubernetes Package Manager",
+      "stars": 30648,
+      "today": "17",
+      "forks": 7971,
+      "created": "2015-10-06",
+      "license": "Apache-2.0",
+      "topics": [
+        "chart",
+        "charts",
+        "cncf",
+        "helm",
+        "kubernetes"
+      ],
+      "homepage": "https://helm.sh",
+      "url": "https://github.com/helm/helm",
+      "summary": "Helm 是一个用于管理 Kubernetes 应用程序的包管理工具，它通过 Chart 包含预配置的 Kubernetes 资源，用户可以使用 Helm 查找和安装现成的软件包，也可以创建和分享自己的 Chart，实现 Kubernetes 应用的可重复构建和智能管理。",
+      "judgment": "对于需要标准化 Kubernetes 应用部署的企业和团队，值得学习和使用，但需注意 Chart 兼容性和调试复杂性",
+      "mechanics": [
+        "使用 Chart 包含 Kubernetes 资源模板，通过 Chart.yaml 描述包信息",
+        "通过 Helm client 与 Kubernetes API 通信，渲染模板并部署资源",
+        "支持从本地或远程 Chart 仓库（如 ArtifactHub）获取和管理 Chart",
+        "使用 Release 管理 Helm 包的发布和版本控制",
+        "基于 Go 语言开发，提供跨平台 binary 和多种包管理器安装方式"
+      ],
+      "scenarios": [
+        "Kubernetes 用户需要快速部署和管理复杂应用时",
+        "DevOps 团队需要标准化和自动化应用部署流程时",
+        "需要创建和分享可复用的 Kubernetes 应用配置时",
+        "企业需要管理多环境或多租户的 Kubernetes 应用时"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "prettier/prettier",
+      "lang": "JavaScript",
+      "desc": "Prettier is an opinionated code formatter.",
+      "stars": 52533,
+      "today": "17",
+      "forks": 5081,
+      "created": "2016-11-29",
+      "license": "MIT",
+      "topics": [
+        "angular",
+        "ast",
+        "css",
+        "flow",
+        "formatter",
+        "graphql",
+        "html",
+        "javascript"
+      ],
+      "homepage": "https://prettier.io",
+      "url": "https://github.com/prettier/prettier",
+      "summary": "Prettier 是一款主观的代码格式化工具，它通过解析你的代码并使用自己的规则重新打印，以强制执行一致的样式。它支持多种编程语言和标记语言，如 JavaScript、TypeScript、CSS、HTML、JSON 等。你可以通过在编辑器中保存时运行、在预提交钩子中运行或在 CI 环境中运行来确保代码库的一致性。",
+      "judgment": "如果你的团队需要强制执行代码风格，Prettier 是一个值得抄作业的工具。",
+      "mechanics": [
+        "使用自己的规则集来格式化代码",
+        "解析代码并重新打印",
+        "支持多种编程语言和标记语言",
+        "自动处理代码换行和缩进",
+        "通过插件扩展支持更多语言",
+        "性能优化，速度快"
+      ],
+      "scenarios": [
+        "前端开发者在团队中确保代码风格一致",
+        "开源项目维护者用于统一代码风格",
+        "CI/CD 流程中自动格式化代码",
+        "个人开发者提高代码可读性"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "fluxcd/flux2",
+      "lang": "Go",
+      "desc": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+      "stars": 8600,
+      "today": "5",
+      "forks": 843,
+      "created": "2020-04-24",
+      "license": "Apache-2.0",
+      "topics": [
+        "continuous-delivery",
+        "gitops",
+        "gitops-toolkit",
+        "helm",
+        "kubernetes",
+        "kustomize"
+      ],
+      "homepage": "https://fluxcd.io",
+      "url": "https://github.com/fluxcd/flux2",
+      "summary": "Flux 是一个用于将 Kubernetes 集群与配置源（如 Git 仓库和 OCI 仓库）保持同步的工具，并在有新代码部署时自动更新配置。它通过 Kubernetes API 扩展系统工作，支持多租户和同步多个 Git 仓库，使用 GitOps Toolkit 构建，提供源控制器、Kustomize 控制器、Helm 控制器等功能，实现自动化部署和持续交付。",
+      "judgment": "如果需要 Kubernetes 的 GitOps 持续交付，值得学习和使用",
+      "mechanics": [
+        "使用 Kubernetes API 扩展系统进行工作",
+        "基于 GitOps Toolkit 构建运行时",
+        "通过自定义资源（CRD）进行配置管理",
+        "集成 Prometheus 和 Kubernetes 生态核心组件",
+        "支持多租户和同步多个 Git 仓库",
+        "使用 Source Controllers 监控配置源变化",
+        "使用 Kustomize 和 Helm 控制器进行应用部署",
+        "支持图像自动化更新"
+      ],
+      "scenarios": [
+        "Kubernetes 用户希望实现 GitOps 方式的持续交付",
+        "需要自动化部署和配置管理的云原生应用场景",
+        "云服务提供商和大型企业用于标准化和自动化集群管理",
+        "开发者和运维团队希望减少手动操作和错误"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "rohitg00/ai-engineering-from-scratch",
       "lang": "Python",
-      "desc": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
-      "stars": 7968,
-      "today": "1292",
-      "forks": 730,
-      "created": "2026-07-18",
+      "desc": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "stars": 82136,
+      "today": "219",
+      "forks": 14837,
+      "created": "2026-03-18",
+      "license": "MIT",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "ai-engineering",
+        "computer-vision",
+        "course",
+        "deep-learning",
+        "dsh"
+      ],
+      "homepage": "https://aiengineeringfromscratch.com",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "summary": "这是一个用于学习AI工程的开源项目，通过从零开始实现模型内部、检索管道和代理运行时，帮助用户测试、检查失败并保持代码和评估结果。用户可以通过网站、编码代理或本地代码进行学习，涵盖Python、TypeScript、Rust、Julia、Go等多种语言。",
+      "judgment": "适合有一定编程基础，希望深入理解AI工程实践的学习者，值得参考其实现思路和教学方式。",
+      "mechanics": [
+        "使用Python实现模型内部和代理运行时",
+        "提供多种学习路径，包括模型基础、LLM系统和代理交付",
+        "通过命令`npx skills add rohitg00/ai-engineering-from-scratch`将编码代理转换为导师",
+        "包含542个课程和20个阶段，涵盖AI工程的各种方面",
+        "采用MIT许可证，免费且开源"
+      ],
+      "scenarios": [
+        "AI工程师或学生希望深入学习AI工程实践",
+        "开发者希望了解如何从零开始构建AI系统",
+        "教育机构或个人用于教学或自学AI工程"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "lang": "Java",
+      "desc": "Free and Open Source, Distributed, RESTful Search Engine",
+      "stars": 79003,
+      "today": "40",
+      "forks": 26143,
+      "created": "2010-02-08",
+      "license": "NOASSERTION",
+      "topics": [
+        "elasticsearch",
+        "java",
+        "search-engine"
+      ],
+      "homepage": "https://www.elastic.co/products/elasticsearch",
+      "url": "https://github.com/elastic/elasticsearch",
+      "summary": "Elasticsearch 是一个分布式搜索和分析引擎，可以快速、相关地处理生产规模的工作负载。它支持全文搜索、日志、指标、应用性能监控、安全日志等数据类型，并可通过 REST API 进行数据索引和搜索，同时提供 Kibana 进行数据可视化和分析。",
+      "judgment": "功能强大，适用场景广泛，但需注意许可和安全性问题，是否值得使用需根据具体需求评估。",
+      "mechanics": [
+        "分布式架构，数据在多个节点间自动分片和复制",
+        "基于 Apache Lucene 的全文搜索引擎，支持复杂查询和近实时搜索",
+        "RESTful API 接口，使用 HTTP 请求进行数据操作",
+        "动态索引创建和文档管理，支持批量操作和更新",
+        "内嵌 Kibana 进行数据可视化和分析"
+      ],
+      "scenarios": [
+        "需要快速全文搜索和分析大量数据的场景，如日志分析、监控、安全监控",
+        "需要整合多种数据源并进行统一搜索的场景，如企业级搜索平台",
+        "需要实时数据分析并快速响应的场景，如实时监控告警、业务分析"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "nodejs/node",
+      "lang": "JavaScript",
+      "desc": "Node.js JavaScript runtime ✨🐢🚀✨",
+      "stars": 123674,
+      "today": "79",
+      "forks": 37970,
+      "created": "2014-11-26",
+      "license": "NOASSERTION",
+      "topics": [
+        "javascript",
+        "js",
+        "linux",
+        "macos",
+        "mit",
+        "node",
+        "nodejs",
+        "runtime"
+      ],
+      "homepage": "https://nodejs.org",
+      "url": "https://github.com/nodejs/node",
+      "summary": "Node.js 是一个开源的跨平台 JavaScript 运行时环境，用于在服务器端执行 JavaScript 代码。它提供了命令行工具和核心模块，支持构建网络应用、命令行工具和实时应用。用户可以通过 npm 包管理器安装和使用数千个模块，并通过命令 `node` 运行 JavaScript 文件或启动基于 Node.js 的服务器。",
+      "judgment": "Node.js 是构建高性能网络应用和命令行工具的强大工具，但需要谨慎选择版本和使用第三方包。",
+      "mechanics": [
+        "事件驱动和非阻塞 I/O：Node.js 使用事件循环机制处理并发请求，通过非阻塞 I/O 操作提高性能和可伸缩性。",
+        "单线程事件循环：Node.js 采用单线程模型，通过事件循环和回调函数处理异步操作，避免多线程带来的复杂性和开销。",
+        "模块系统：Node.js 使用 CommonJS 模块系统，支持本地模块和第三方模块的导入和使用。",
+        "npm 包管理器：Node.js 内置 npm 包管理器，提供丰富的第三方库和工具，方便开发者快速构建应用。",
+        "跨平台兼容性：Node.js 支持在 Windows、Linux、macOS 等多个操作系统上运行，保持一致的 API 和行为。",
+        "异步编程模型：Node.js 通过 Promise 和 async/await 语法支持异步编程，简化异步代码的编写和管理。",
+        "性能优化：Node.js 使用 V8 引擎执行 JavaScript 代码，并通过 Just-In-Time (JIT) 编译技术提高执行效率。",
+        "安全机制：Node.js 提供了安全的文件系统访问、网络请求拦截等机制，保障应用的安全性。"
+      ],
+      "scenarios": [
+        "Web 开发者构建高性能的 Web 服务器和 API 服务，如 RESTful API、实时应用（如聊天应用）。",
+        "后端开发者构建可伸缩的网络应用，如单页应用（SPA）的后端服务、微服务架构。",
+        "命令行工具开发者使用 Node.js 快速开发自动化脚本和工具，如数据处理、系统管理脚本。",
+        "全栈开发者使用 Node.js 实现前后端统一的开发框架，提高开发效率和代码复用性。"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "rancher/rancher",
+      "lang": "Go",
+      "desc": "Complete container management platform",
+      "stars": 26137,
+      "today": "2",
+      "forks": 3257,
+      "created": "2014-11-07",
+      "license": "Apache-2.0",
+      "topics": [
+        "cattle",
+        "containers",
+        "docker",
+        "kubernetes",
+        "orchestration",
+        "rancher"
+      ],
+      "homepage": "http://rancher.com",
+      "url": "https://github.com/rancher/rancher",
+      "summary": "Rancher 是一个开源的容器管理平台，它简化了 Kubernetes 的部署和管理，使得在生产的各种环境中运行容器变得容易。用户可以通过 Rancher 的 Web 界面来管理多个 Kubernetes 集群，实现资源的自动化部署、监控和扩展。",
+      "judgment": "对于需要跨环境管理 Kubernetes 的企业来说，Rancher 是一个值得考虑的解决方案。",
+      "mechanics": [
+        "基于 Kubernetes 的容器编排技术",
+        "使用 Docker 进行容器的打包和分发",
+        "采用 RESTful API 进行集群和资源的交互管理",
+        "支持多种云平台和本地环境的集成",
+        "使用 etcd 作为集群状态存储",
+        "提供 RBAC（基于角色的访问控制）进行权限管理",
+        "通过 Helm 进行应用的打包和部署"
+      ],
+      "scenarios": [
+        "适用于需要在多个云环境或混合云环境中管理 Kubernetes 集群的企业",
+        "适合 DevOps 团队进行容器化应用的快速开发和部署",
+        "适合需要标准化容器管理流程和策略的组织"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "goharbor/harbor",
+      "lang": "Go",
+      "desc": "Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.",
+      "stars": 29891,
+      "today": "22",
+      "forks": 5470,
+      "created": "2016-01-28",
+      "license": "Apache-2.0",
+      "topics": [
+        "cloud-native",
+        "cncf",
+        "cncf-project",
+        "container",
+        "container-management",
+        "container-registry",
+        "containers",
+        "docker"
+      ],
+      "homepage": "https://goharbor.io",
+      "url": "https://github.com/goharbor/harbor",
+      "summary": "Harbor 是一个 CNCF 毕业的开源容器镜像仓库，用于安全地管理容器镜像和其他 OCI 资产，支持策略、基于角色的访问控制、漏洞扫描和签名。用户可以通过 Harbor 存储和签名字段，并通过 RESTful API 进行管理，支持 Helm 图表，提供图形用户界面和审计功能。",
+      "judgment": "对于需要安全、合规、易用的容器镜像管理的组织，Harbor 是一个值得考虑的解决方案。",
+      "mechanics": [
+        "基于 Docker Distribution 的扩展，支持 OCI 标准",
+        "使用 RBAC 进行权限控制，通过项目隔离资源",
+        "支持 LDAP/AD 和 OIDC 进行用户认证",
+        "内置漏洞扫描机制，可配置策略阻止漏洞镜像部署",
+        "支持图像复制和垃圾回收，提高资源利用率",
+        "提供 RESTful API 和 Swagger UI 进行集成和管理",
+        "支持通过 Docker Compose、Helm Chart 和 Harbor Operator 进行部署"
+      ],
+      "scenarios": [
+        "云原生环境中的容器镜像管理，如 Kubernetes、Docker Swarm 等",
+        "企业级应用需要安全、合规的镜像仓库",
+        "需要多租户和细粒度权限控制的组织",
+        "需要跨云和混合云部署镜像的场景"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "zeux/meshoptimizer",
+      "lang": "C++",
+      "desc": "Mesh optimization library that makes meshes smaller and faster to render",
+      "stars": 9225,
+      "today": "60",
+      "forks": 800,
+      "created": "2016-09-09",
+      "license": "MIT",
+      "topics": [
+        "compression",
+        "gltf",
+        "gpu",
+        "mesh-processing",
+        "optimization",
+        "simplification"
+      ],
+      "homepage": "https://meshoptimizer.org/",
+      "url": "https://github.com/zeux/meshoptimizer",
+      "summary": "meshoptimizer 是一个 C++ 库，用于优化三角网格，使其在 GPU 渲染时更小、更快。它提供了索引、顶点缓存优化、覆盖优化、顶点获取优化、顶点量化、索引过滤和阴影索引等功能，通过这些功能可以减少网格复杂性和存储开销，提高渲染效率。",
+      "judgment": "值得在需要优化 3D 模型渲染性能的项目中抄作业。",
+      "mechanics": [
+        "索引生成：通过 `meshopt_generateVertexRemap` 生成顶点重映射表，去除冗余顶点，创建索引缓冲区。",
+        "顶点缓存优化：使用 `meshopt_optimizeVertexCache` 或 `meshopt_optimizeVertexCacheFifo` 重新排序三角形，以最大化 GPU 的顶点缓存效率。",
+        "顶点量化：通过 `meshopt_vertexQuantize` 减少顶点数据的精度，以减小网格大小。",
+        "索引过滤：使用 `meshopt_indexFilter` 移除不必要的索引，进一步减少网格复杂度。",
+        "覆盖优化：通过 `meshopt_optimizeOverdraw` 减少重叠绘制，提高渲染效率。",
+        "阴影索引：使用 `meshopt_shadowIndex` 优化阴影映射，减少阴影计算量。",
+        "自适应算法：核心优化算法采用自适应方法，以适应不同 GPU 架构的特性。",
+        "C 兼容接口：提供 C 兼容的头部文件 `meshoptimizer.h`，支持 C/C++ 和其他语言通过 FFI 调用。"
+      ],
+      "scenarios": [
+        "游戏开发者和图形程序员，用于优化游戏中的 3D 模型，提高渲染性能。",
+        "VR/AR 应用开发者，需要优化高密度网格以在移动设备上高效渲染。",
+        "3D 建模和可视化工具，用于减少大型模型的存储和传输需求。",
+        "实时渲染应用，如模拟和可视化，需要快速处理大量网格数据。"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "jesdga95/basalt",
+      "lang": "C++",
+      "desc": "Local inference engine optimized for NVIDIA Blackwell",
+      "stars": 4357,
+      "today": "616",
+      "forks": 856,
+      "created": "2026-10-06",
       "license": "MIT",
       "topics": [],
-      "homepage": "",
-      "url": "https://github.com/RinDig/icm-architect",
-      "summary": "打开它之后，可以将任何流程、想法或问题设计成一个ICM工作空间（以文件夹结构作为代理架构），或者将现有的文件夹重构为这种结构。",
-      "judgment": "适合需要高度结构化工作流的开源情报分析师，值得尝试但需投入时间适应。",
+      "homepage": "https://basalt.jgulfo.com",
+      "url": "https://github.com/jesdga95/basalt",
+      "summary": "Basalt 是一个本地推理引擎，专门优化用于 NVIDIA Blackwell GPU，支持多种大型语言模型如 Qwen3.8-Flash-Next、DeepSeek-V4.1-Flash 等。它可以在 Linux 和 Windows x64 上运行，并在 DGX Spark (GB10, Arm64) 上通过系统 RAM 处理超出 VRAM 的模型部分。用户可以通过配置文件设置模型、GPU 使用和服务器端口，并通过命令行启动服务。它还支持视频处理和文档读取功能。",
+      "judgment": "如果使用 NVIDIA Blackwell GPU 并需要本地高效运行大型语言模型，Basalt 是一个值得考虑的方案",
       "mechanics": [
-        "基于文件夹结构的代理架构设计",
-        "ICM工作空间的概念化与实现",
-        "流程与问题的结构化表示",
-        "文件夹的重构与优化机制",
-        "自动化工作流生成"
+        "混合专家模型（Mixture-of-Experts, MoE）用于处理大型模型，超出 VRAM 的部分在系统 RAM 中运行",
+        "支持 NVIDIA Blackwell GPU (compute capability 12.0 或 12.1)，利用 CUDA 13 进行加速",
+        "基于 OpenAI 和 Anthropic API 的服务器接口，方便集成到现有工作流",
+        "使用 CMake 和 Ninja 进行构建，支持从源代码编译和预构建存档安装",
+        "模型精度支持 int8 等多种格式，通过配置文件调整",
+        "内置视频处理功能，利用 NVDEC 进行 GPU 端帧解码",
+        "支持文档读取，模型默认开启文档处理能力"
       ],
       "scenarios": [
-        "开源情报分析师需要快速构建和整理分析工作空间时",
-        "需要将复杂问题模块化、结构化处理时",
-        "团队协作中需要标准化项目结构时",
-        "需要对现有项目进行系统化重构时"
+        "需要本地高效运行大型语言模型的科研人员或开发者",
+        "对模型响应速度和隐私有较高要求的场景，如企业内部应用",
+        "需要处理视频或文档的推理任务，如视频问答或文档摘要"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "magnitudedev/magnitude",
-      "lang": "Rust",
-      "desc": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
-      "stars": 11033,
-      "today": "1026",
-      "forks": 830,
-      "created": "2026-06-12",
+      "repo": "prometheus/prometheus",
+      "lang": "Go",
+      "desc": "The Prometheus monitoring system and time series database.",
+      "stars": 68312,
+      "today": "42",
+      "forks": 11125,
+      "created": "2012-11-24",
       "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "https://magnitude.dev",
-      "url": "https://github.com/magnitudedev/magnitude",
-      "summary": "Magnitude 是一个开源推理引擎，它可以将模型分布到你的 GPU、RAM 和 SSD 上，使得它们能够在普通的 Mac 和 PC 上运行。它支持 Apple Silicon、NVIDIA、AMD、Intel 或仅仅是 CPU。",
-      "judgment": "如果你的应用需要跨多种硬件高效运行模型，值得尝试 Magnitude。",
-      "mechanics": [
-        "模型分布式部署机制",
-        "动态资源分配算法",
-        "跨平台兼容性架构",
-        "高性能推理优化",
-        "内存管理策略"
-      ],
-      "scenarios": [
-        "需要在不同硬件上运行复杂模型的开发者",
-        "希望在普通 PC 上进行高效推理的研究人员",
-        "需要跨平台部署机器学习应用的企业"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "lukasz-madon/awesome-remote-job",
-      "lang": "—",
-      "desc": "A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python",
-      "stars": 53519,
-      "today": "1076",
-      "forks": 5171,
-      "created": "2015-01-02",
-      "license": "",
       "topics": [
-        "awesome",
-        "awesome-list",
-        "list"
+        "alerting",
+        "graphing",
+        "hacktoberfest",
+        "metrics",
+        "monitoring",
+        "prometheus",
+        "time-series"
       ],
-      "homepage": "",
-      "url": "https://github.com/lukasz-madon/awesome-remote-job",
-      "summary": "这是一个精选的远程工作资源和列表，包含了各种远程工作的信息和相关资源，方便用户查找和了解。",
-      "judgment": "适合需要查找远程工作资源和信息的用户，但需注意资源更新和质量问题",
+      "homepage": "https://prometheus.io/",
+      "url": "https://github.com/prometheus/prometheus",
+      "summary": "Prometheus 是一个开源的监控系统和时间序列数据库，用于收集、评估和展示系统和服务指标，支持通过 HTTP 拉取模型收集指标，并能在满足特定条件时触发警报。它具有多维数据模型、PromQL 查询语言、服务发现、推送时间序列等功能，可以通过预编译二进制、Docker 镜像或源码编译的方式安装，并支持多种图形化展示和仪表盘。",
+      "judgment": "适合需要强大时间序列监控和警报能力的云原生环境，但源码编译和定制化可能存在学习成本。",
       "mechanics": [
-        "列表整理：通过人工整理和更新远程工作资源和信息",
-        "资源分类：将远程工作资源按照不同类别进行分类，方便用户查找",
-        "社区维护：由社区成员共同维护和更新资源列表",
-        "灵感来源：受 https://github.com/vinta/awesome-python 项目启发"
+        "多维数据模型：使用指标名称和键值对维度定义时间序列。",
+        "PromQL 查询语言：提供强大的灵活查询能力，支持多维数据模型。",
+        "HTTP 拉取模型：通过 HTTP 协议定时拉取配置目标的时间序列数据。",
+        "服务发现：支持通过服务发现插件或静态配置发现目标。",
+        "推送时间序列：通过中介网关支持批量任务的时间序列推送。",
+        "单节点自主：单个服务器节点可以独立运行，无需分布式存储。",
+        "水平联邦：支持多 Prometheus 实例的水平联邦，实现数据聚合。",
+        "Go 语言实现：使用 Go 语言开发，支持跨平台编译和部署。"
       ],
       "scenarios": [
-        "求职者查找远程工作机会",
-        "职业规划者了解远程工作趋势",
-        "HR和招聘人员寻找远程职位候选人",
-        "开发者寻找远程项目合作机会"
+        "云原生环境下的系统和服务监控。",
+        "需要实时收集和分析时间序列数据的场景。",
+        "需要触发警报和通知运维人员的场景。",
+        "需要与 Kubernetes 等云平台集成的场景。"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "flectar/mail",
-      "lang": "Rust",
-      "desc": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
-      "stars": 2563,
-      "today": "268",
-      "forks": 188,
-      "created": "2026-09-03",
+      "repo": "grafana/loki",
+      "lang": "Go",
+      "desc": "Like Prometheus, but for logs.",
+      "stars": 29417,
+      "today": "28",
+      "forks": 4248,
+      "created": "2018-04-16",
       "license": "AGPL-3.0",
       "topics": [
-        "android",
-        "caldav",
-        "calendar",
-        "contacts",
-        "cross-platform",
-        "desktop-app",
-        "email",
-        "email-client"
+        "cloudnative",
+        "grafana",
+        "hacktoberfest",
+        "logging",
+        "loki",
+        "prometheus"
       ],
-      "homepage": "http://flectar.com/mail/",
-      "url": "https://github.com/flectar/mail",
-      "summary": "Flectar Mail 是一款用 Rust 语言编写的邮件客户端，它以速度为设计核心，提供原生性能、即时启动和极低的内存占用（空闲时约 20 MB）。它允许用户通过图形界面管理邮件账户、收发邮件、查看邮件列表和详情等。",
-      "judgment": "如果你需要一款极快且资源占用低的邮件客户端，值得尝试，但需考虑 Rust 环境的复杂性",
+      "homepage": "https://grafana.com/oss/loki",
+      "url": "https://github.com/grafana/loki",
+      "summary": "Loki 是一个水平扩展、高可用的多租户日志聚合系统，类似于 Prometheus 但用于日志。它通过 Alloy 代理收集日志并发送到 Loki 进行存储和查询，使用 Grafana 进行可视化展示。Loki 不索引日志内容，而是索引日志流的标签，支持与 Prometheus 相同的标签系统。",
+      "judgment": "适合需要与 Prometheus 生态结合、注重日志标签化管理的云原生环境，但需关注 Helm chart 迁移风险",
       "mechanics": [
-        "使用 Rust 语言实现，注重内存安全和性能优化",
-        "采用事件驱动架构，实现快速响应和低资源消耗",
-        "支持 IMAP、SMTP、POP3 等标准邮件协议",
-        "内置邮件解析和渲染引擎，加速邮件加载",
-        "采用异步 I/O 操作，提升并发处理能力"
+        "基于标签的多维度索引机制，类似于 Prometheus 的指标索引方式",
+        "水平扩展架构，支持高可用部署",
+        "使用 Go 语言开发，无外部依赖",
+        "日志压缩存储，仅索引元数据以降低运维成本",
+        "支持 Kubernetes Pod 日志自动采集和索引",
+        "通过 Loki API 和 LogCLI 提供日志查询接口",
+        "与 Grafana 集成，支持可视化展示"
       ],
       "scenarios": [
-        "需要高性能邮件客户端的个人用户",
-        "对系统资源占用敏感的系统管理员",
-        "开发者和测试人员，用于快速测试邮件功能",
-        "对邮件启动速度和响应时间有高要求的用户"
+        "适用于需要集中管理日志的 Kubernetes 环境",
+        "适合需要与 Prometheus 指标数据结合分析的场景",
+        "适用于云原生应用监控和故障排查",
+        "适合需要低成本、易运维日志存储的企业环境"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "jackwener/OpenCLI",
-      "lang": "JavaScript",
-      "desc": "Make Any Website into CLI &amp; Use your logged-in browser by AI agent.",
-      "stars": 31965,
-      "today": "138",
-      "forks": 3150,
-      "created": "2026-03-14",
-      "license": "Apache-2.0",
-      "topics": [
-        "ai-agent",
-        "ai-agents",
-        "ai-tools",
-        "browser-automation",
-        "browser-use",
-        "cli",
-        "playwright"
-      ],
-      "homepage": "https://opencli.info/",
-      "url": "https://github.com/jackwener/OpenCLI",
-      "summary": "这是一个将任何网站转换为命令行界面的工具，用户可以通过登录的浏览器让 AI 代理进行操作，具体功能包括网站自动化交互、命令行界面模拟、浏览器登录状态利用。",
-      "judgment": "适合需要将网页交互自动化但缺乏 GUI 工具的场景，但需注意反爬虫和 AI 决策的局限性。",
-      "mechanics": [
-        "基于 JavaScript 开发，利用浏览器自动化技术模拟命令行操作",
-        "通过 API 调用和网页解析实现网站功能的命令行映射",
-        "集成 AI 代理，支持智能决策和自动化任务执行",
-        "利用浏览器登录状态，无需手动重新认证",
-        "采用模块化架构，支持自定义脚本扩展"
-      ],
-      "scenarios": [
-        "开发者需要快速测试网站 API 的命令行场景",
-        "自动化测试团队需要通过命令行模拟用户操作",
-        "需要将复杂网页交互流程简化的运维场景",
-        "AI 研究人员需要通过命令行界面与网页进行交互"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "tt-a1i/archify",
-      "lang": "JavaScript",
-      "desc": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
-      "stars": 104899,
-      "today": "713",
-      "forks": 7195,
-      "created": "2026-04-15",
-      "license": "Apache-2.0",
-      "topics": [
-        "agent-skills",
-        "ai-agents",
-        "architecture-diagram",
-        "claude-code",
-        "claude-skills",
-        "code-analysis",
-        "codex",
-        "coding-agents"
-      ],
-      "homepage": "https://archify.si",
-      "url": "https://github.com/tt-a1i/archify",
-      "summary": "Archify 是一个工具，可以将想法、计划或代码库转换为交互式图表或单页答案，支持10种图表类型、架构诊断、故事视频和PR（Pull Request）演练。",
-      "judgment": "适合需要可视化代码库和架构设计的团队，值得尝试但需注意许可和集成问题",
-      "mechanics": [
-        "基于JavaScript开发，利用前端技术渲染交互式图表",
-        "支持多种图表类型，包括架构图、流程图等",
-        "集成架构诊断功能，分析代码库的架构问题",
-        "生成故事视频，展示代码库的演变过程",
-        "支持PR演练，帮助团队理解代码变更",
-        "作为Agent Skill集成到Claude Code、Codex、Cursor等平台"
-      ],
-      "scenarios": [
-        "软件开发团队用于可视化代码库和架构设计",
-        "技术管理者用于展示项目计划和演进过程",
-        "教育机构用于教学演示和代码分析",
-        "开发者用于快速生成代码库的交互式文档"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "wrong-nebula/forma",
+      "repo": "wrong-nebula/sculta",
       "lang": "Rust",
       "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "stars": 12180,
+      "stars": 13388,
       "today": "",
-      "forks": 985,
+      "forks": 1083,
       "created": "2026-12-02",
       "license": "GPL-3.0",
       "topics": [
@@ -226,179 +470,269 @@
         "step"
       ],
       "homepage": "",
-      "url": "https://github.com/wrong-nebula/forma",
-      "summary": "Forma 是一个用 Rust 重写的无头 Blender，专为 AI 代理设计，包含 3D B-rep 建模引擎、CLI 和 MCP 服务器，可以用于创建和编辑 3D 模型。",
-      "judgment": "适合需要高性能、自动化 3D 建模且不介意社区支持较小的团队，值得尝试但需谨慎评估",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "summary": "Sculta 是一个用纯 Rust 编写的无头 3D 多边形建模引擎，专为 AI 代理设计，具有命令行界面、WASM 和 MCP 服务器功能，可以用于 3D B-rep 建模、布尔运算和工作室预览工作流。",
+      "judgment": "Sculta 是一个快速、轻量级的 3D 建模引擎，适合需要集成到 AI 代理中的开发者，但需要注意许可和硬件要求。",
       "mechanics": [
-        "使用 Rust 语言编写，确保高性能和跨平台兼容性",
-        "基于 B-rep（边界表示法）的 3D 建模引擎，支持复杂几何形状的精确表示",
-        "提供 CLI（命令行界面）进行自动化建模操作",
-        "集成 MCP 服务器，用于管理和控制建模任务",
-        "支持 AI 代理的集成，实现自动化 3D 模型生成"
+        "声明式 Sculta-Pipe 语言，用于链式操作和语义选择器",
+        "快速、水密的纯 Rust 内核，支持双精度多边形网格内核",
+        "空间约束、特征查询和确定性工艺规范检查",
+        "零 GPU 渲染和蓝图生成，内置 4 视图工作室渲染器",
+        "纯 Rust 几何导入、减化和导出，支持多种格式",
+        "可选的无头服务器，提供 HTTP/1.1 工作进程",
+        "基于 BVH 的加速布尔运算和自动批处理"
       ],
       "scenarios": [
-        "AI 研究人员和开发者用于自动化 3D 模型生成和编辑",
-        "需要高性能 3D 建模工具的工程和设计团队",
-        "在 CI/CD 流程中集成 3D 模型生成任务",
-        "需要跨平台 3D 建模解决方案的场景"
+        "AI 代理在 3D 建模、布尔运算和工作室预览工作流中的应用",
+        "需要快速、轻量级 3D 建模引擎的开发者",
+        "希望集成到 AI 代理中的 CAD 应用程序"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "DEEIX-AI/cpui",
-      "lang": "Rust",
-      "desc": "Native desktop apps in Rust, rendered on the CPU.",
-      "stars": 1536,
-      "today": "",
-      "forks": 89,
-      "created": "2026-11-28",
-      "license": "Apache-2.0",
-      "topics": [
-        "cpui",
-        "framework",
-        "gui",
-        "icons",
-        "immediate-mode",
-        "rust",
-        "ui"
-      ],
-      "homepage": "https://cpui.io",
-      "url": "https://github.com/DEEIX-AI/cpui",
-      "summary": "它是一个用 Rust 语言编写的库，用于创建在 CPU 上渲染的原生桌面应用程序，提供了图形界面开发的工具和功能，开发者可以通过它构建跨平台的桌面应用。",
-      "judgment": "如果你需要用 Rust 开发跨平台桌面应用且不介意 CPU 渲染的性能问题，可以考虑使用它。",
-      "mechanics": [
-        "使用 Rust 语言进行开发，提供高性能和内存安全的特性",
-        "基于 CPU 进行图形渲染，不依赖 GPU 加速",
-        "提供了一套跨平台的 API，支持 Windows、macOS 和 Linux",
-        "采用事件驱动模型，处理用户输入和系统事件",
-        "内置了图形绘制和窗口管理功能"
-      ],
-      "scenarios": [
-        "适用于需要开发轻量级、跨平台桌面应用的开发者",
-        "适合对 Rust 语言感兴趣，希望使用 Rust 进行 GUI 开发的团队",
-        "适合需要避免 GPU 依赖的场景，如低功耗设备或嵌入式系统"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "rokartur/vsrustium",
-      "lang": "Rust",
-      "desc": "Visual Studio Code, rebuilt in Rust",
-      "stars": 1402,
-      "today": "",
-      "forks": 79,
-      "created": "2026-11-25",
-      "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/rokartur/vsrustium",
-      "summary": "Visual Studio Code 的 Rust 语言重写版本，提供了类似 VS Code 的界面和功能，但底层是用 Rust 语言构建的，旨在提供更快的启动速度和更好的性能。",
-      "judgment": "如果你是 Rust 开发者且对性能有较高要求，值得一试。",
-      "mechanics": [
-        "使用 Rust 语言编写，提供高性能和低内存占用",
-        "基于 VS Code 的 Electron 框架，但使用 Rust 重写核心部分",
-        "支持 Rust 语言的智能代码补全、调试和格式化功能",
-        "集成 Rust 语言的包管理工具 cargo",
-        "提供丰富的扩展生态系统，支持多种编程语言和工具"
-      ],
-      "scenarios": [
-        "Rust 开发者希望在 VS Code 界面下获得更好的性能和体验",
-        "需要在一个轻量级编辑器中快速开发 Rust 项目",
-        "希望在一个高度可定制的编辑器中进行 Rust 开发"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "mxhm11cr/WSM",
-      "lang": "C++",
-      "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
-      "stars": 4791,
-      "today": "",
-      "forks": 304,
-      "created": "2026-12-02",
-      "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/mxhm11cr/WSM",
-      "summary": "它是一个在 Windows 桌面运行 macOS 应用的工具，通过后台运行 macOS 的运行时环境和集成应用窗口来实现。用户可以在 Windows 系统上直接打开和使用 macOS 应用，如 Safari、Chrome 等。",
-      "judgment": "如果你需要在 Windows 上运行 macOS 应用且硬件足够强大，值得一试。",
-      "mechanics": [
-        "使用虚拟机技术模拟 macOS 环境",
-        "通过 Wine 框架兼容 macOS 应用",
-        "集成 macOS 应用的窗口管理",
-        "后台运行 macOS 运行时环境",
-        "支持 macOS 应用的沙盒机制"
-      ],
-      "scenarios": [
-        "需要在 Windows 上开发 macOS 应用的开发者",
-        "希望使用 macOS 应用的 Windows 用户",
-        "需要进行 macOS 环境测试的测试人员",
-        "喜欢 macOS 界面和体验的用户"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "isaac-btw/AmericasLauncher",
-      "lang": "C#",
-      "desc": "A modern Windows launcher that automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers on Windows — with live port progress tracking built in.",
-      "stars": 2363,
-      "today": "",
-      "forks": 176,
-      "created": "2026-11-25",
-      "license": "GPL-3.0",
-      "topics": [
-        "launcher",
-        "port",
-        "windows",
-        "xbox"
-      ],
-      "homepage": "",
-      "url": "https://github.com/isaac-btw/AmericasLauncher",
-      "summary": "它是一个现代的 Windows 启动器，能自动设置、更新、构建并启动 Xbox Series X|S (GDK) 兼容层，并内置实时端口进度跟踪功能。",
-      "judgment": "如果你需要自动化管理 Xbox Series X|S 兼容层，值得参考其自动化流程和架构设计。",
-      "mechanics": [
-        "使用 C# 语言开发",
-        "通过脚本自动管理兼容层环境",
-        "集成更新机制以保持兼容层最新",
-        "构建流程自动化",
-        "内置进度跟踪系统"
-      ],
-      "scenarios": [
-        "开发者需要测试 Xbox Series X|S 游戏兼容性时",
-        "需要频繁更新和构建 GDK 兼容层时",
-        "希望简化兼容层管理流程的开发者",
-        "对游戏开发环境进行自动化管理的团队"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "tyr0nsur/Darner",
+      "repo": "larpcity/larp",
       "lang": "HLSL",
-      "desc": "Darner: an emulator for Xbox Series X|S games on Windows PCs. Mirror synced every minute. Please report issues and submit PRs to the official repository.",
-      "stars": 2005,
+      "desc": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+      "stars": 10575,
       "today": "",
-      "forks": 247,
-      "created": "2026-11-25",
+      "forks": 1801,
+      "created": "2026-12-05",
       "license": "GPL-3.0",
       "topics": [],
-      "homepage": "https://discord.gg/P767J8X5Qd",
-      "url": "https://github.com/tyr0nsur/Darner",
-      "summary": "Darner 是一款在 Windows PC 上模拟 Xbox Series X|S 游戏的模拟器，支持实时镜像同步，用户可以通过命令行启动模拟器并运行游戏，支持多种游戏配置和性能调整选项。",
-      "judgment": "适合对游戏模拟器和 HLSL 技术有深入研究需求的用户，但需要较高的硬件配置和一定的技术基础。",
+      "homepage": "",
+      "url": "https://github.com/larpcity/larp",
+      "summary": "Larp 是一个基于 HLSL 的兼容层，用于在 Windows 上原生运行 Xbox Series 游戏。用户需要提供自己的游戏文件，Larp 会通过命令行工具和配置文件来设置和运行游戏，支持 NVIDIA 和 AMD 显卡，并包含一些优化选项，如 Shader Heap 设置和 VRAM 预设。",
+      "judgment": "如果你有 Xbox Series 游戏并想在 Windows 上运行，Larp 是一个值得尝试的兼容层，但需要一定的技术准备和问题解决能力。",
       "mechanics": [
-        "基于 HLSL 的渲染技术，模拟 Xbox Series X|S 的图形处理单元",
-        "使用实时镜像同步技术，每分钟更新一次游戏镜像以保证数据一致性",
-        "采用命令行界面进行游戏启动和配置管理",
-        "支持多种性能调整选项，如分辨率、帧率限制等",
-        "利用多线程技术优化模拟器性能"
+        "HLSL 语法用于处理和转换游戏渲染代码，以适应 D3D12 架构",
+        "命令行参数（如 nv-profile）用于配置 NVIDIA 显卡的特定功能，如 Shader Heap 大小",
+        "环境变量（如 LARP_*）用于自定义游戏运行参数和兼容性设置",
+        "脚本（如 configure.cmd 和 series-s.cmd）用于自动化游戏配置和启动过程",
+        "图形设置（如 Windows Graphics Settings）用于强制使用高性能 GPU 并管理 VRAM 使用",
+        "日志和错误代码（如 exit -2005270523）用于诊断和解决运行时问题"
       ],
       "scenarios": [
-        "游戏开发者用于测试 Xbox Series X|S 游戏在 Windows 平台上的兼容性和性能",
-        "游戏爱好者用于在 PC 上体验 Xbox Series X|S 游戏",
-        "技术爱好者用于研究游戏模拟器和 HLSL 渲染技术"
+        "Xbox Series 游戏玩家希望在 Windows PC 上体验原生游戏性能",
+        "需要进行游戏兼容性测试或优化的开发者",
+        "拥有 Xbox Series 游戏但希望在不同硬件上运行的爱好者",
+        "需要特定图形设置或性能调优的高级用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "HKUDS/Game-Anything",
+      "lang": "JavaScript",
+      "desc": "Game-Anything: Play Games. Learn Anything",
+      "stars": 3191,
+      "today": "",
+      "forks": 333,
+      "created": "2026-12-06",
+      "license": "MIT",
+      "topics": [
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning",
+        "game-development",
+        "game-generation",
+        "llm"
+      ],
+      "homepage": "https://agx.cool",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "summary": "Game-Anything 是一个将学习内容转化为互动游戏的平台，用户可以通过 AI 辅助创建游戏，并在游戏中应用所学知识，通过决策和即时反馈来学习和巩固知识，支持多种学科领域。",
+      "judgment": "适合教育、科研和 AI 爱好者，但需要一定的技术基础和学习曲线",
+      "mechanics": [
+        "基于 Node.js 和 Python 的后端架构，提供 AI 辅助游戏生成功能",
+        "使用 AGX 平台实现 agent-native 游戏环境，支持 AI 代理的训练和进化",
+        "游戏规则通过 AI 编码，将学习知识点嵌入游戏逻辑中",
+        "GameHub 社区平台允许用户创建、分享和测试游戏",
+        "支持模型训练、Agent 开发、强化学习等 AI 实践方法",
+        "提供实时反馈和结果验证机制，增强学习效果"
+      ],
+      "scenarios": [
+        "教育工作者和学生在 AI、计算机科学、物理、化学等学科中创建和参与互动学习游戏",
+        "研究人员在 AI 和机器学习领域进行 Agent 训练和策略优化",
+        "企业培训部门开发模拟商业场景的互动学习游戏",
+        "个人爱好者利用平台创建知识竞赛或技能训练游戏"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "LumineResearch/Lumine2",
+      "lang": "Python",
+      "desc": "",
+      "stars": 1615,
+      "today": "",
+      "forks": 207,
+      "created": "2026-11-30",
+      "license": "Apache-2.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/LumineResearch/Lumine2",
+      "summary": "Lumine 2 是一个开源的游戏代理，能够像人类一样观察屏幕、使用键盘鼠标进行游戏，并在需要时进行适应性思考。它可以实时完成现代AAA级游戏的主线剧情，包括从未见过的新游戏。它基于Qwen3.5-9B模型，以5Hz的频率观察720p游戏画面，并以30Hz的频率输出键盘鼠标操作，使用SASH双时序记忆机制结合过去24秒的帧和几分钟前的思考。它可以在单个RTX 5090 D v2 GPU上流畅运行，并与游戏一起实时进行推理和操作。",
+      "judgment": "如果你有高性能GPU且对游戏AI感兴趣，值得尝试Lumine 2。",
+      "mechanics": [
+        "Qwen3.5-9B模型用于游戏理解和决策",
+        "SASH双时序记忆机制，结合短期视觉信息和长期思考",
+        "5Hz观察频率和30Hz操作频率的实时处理",
+        "FP8实时推理引擎加速计算",
+        "支持Adaptive Thinking和Instant两种模式",
+        "客户端进行屏幕捕获和操作系统级输入模拟",
+        "服务器端进行实时推理和指令生成"
+      ],
+      "scenarios": [
+        "游戏开发者用于测试游戏AI和自动化测试",
+        "游戏爱好者用于体验游戏自动化和辅助",
+        "研究人员用于探索通用游戏代理的潜力和局限性",
+        "教育机构用于教学和实验AI在游戏中的应用"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "gokayfem/glsl-studies",
+      "lang": "GLSL",
+      "desc": "547 procedural graphics studies in GLSL ES 3.00 for WebGL2, from woven cloth and animal fur to glacial terrain and atmospheric optics. Each study includes shader source and a rendered preview.",
+      "stars": 1389,
+      "today": "",
+      "forks": 142,
+      "created": "2026-11-27",
+      "license": "MIT",
+      "topics": [
+        "computer-graphics",
+        "fragment-shader",
+        "glsl",
+        "procedural-generation",
+        "procedural-materials",
+        "raymarching",
+        "shaders",
+        "signed-distance-functions"
+      ],
+      "homepage": "",
+      "url": "https://github.com/gokayfem/glsl-studies",
+      "summary": "这是一个包含547个使用GLSL ES 3.00和WebGL2编写的程序化图形研究的项目。用户可以通过WebGL2环境运行这些研究，查看渲染预览，或者将它们作为函数模块集成到自己的项目中，以实现各种视觉效果，如编织布料、动物毛发、冰川地形和大气光学等。",
+      "judgment": "如果你对程序化图形和GLSL感兴趣，值得参考学习。",
+      "mechanics": [
+        "GLSL ES 3.00编程语言",
+        "WebGL2渲染引擎",
+        "程序化图形生成算法",
+        "函数模块化设计",
+        "片段着色器",
+        "顶点着色器",
+        "高精度浮点数和整数声明",
+        "统一的分辨率控制（uResolution）"
+      ],
+      "scenarios": [
+        "图形程序员和开发者用于学习和实验程序化图形效果",
+        "游戏开发者用于创建独特的视觉特效",
+        "教育机构用于教授GLSL和WebGL编程",
+        "艺术家和设计师用于探索和展示数字艺术"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "google-deepmind/formal-papers",
+      "lang": "Lean",
+      "desc": "Open collection of machine-checked mathematical and computer science formalizations in Lean 4",
+      "stars": 1357,
+      "today": "",
+      "forks": 157,
+      "created": "2026-12-04",
+      "license": "Apache-2.0",
+      "topics": [],
+      "homepage": "https://google-deepmind.github.io/formal-papers/",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "summary": "这是一个基于 Lean 4 的开放项目，收集了机器验证的数学和计算机科学形式化论文，通过 PaperLib 提供可重用的定义、结构和定理，用户可以构建、检查和浏览这些形式化论文，但需要自行处理背景理论缺失和 AI 生成可能存在的错误。",
+      "judgment": "适合对形式化方法和 Lean 有深入了解，并愿意处理 AI 生成误差和背景理论问题的研究者，抄作业需谨慎验证。",
+      "mechanics": [
+        "Lean 4 作为形式化语言，提供强大的类型推理和证明助手",
+        "PaperLib 作为共享库，包含可重用的定义、结构和定理，部分通过 megatheorem 机制处理缺失理论",
+        "megatheorem 机制使用私有的 Lean 公理来标记未证明的定理，依赖关系通过 `formalization.yaml` 自动记录",
+        "依赖关系跟踪和自动放电机制，当 megatheorem 证明后自动移除依赖",
+        "使用 `elan` 作为 Lean 的包管理器和构建工具，通过 `lake` 命令进行构建和检查",
+        "支持稀疏克隆和预构建缓存下载，方便用户快速检查单个论文",
+        "提供搜索脚本和模块系统检查工具，用于浏览和验证 PaperLib 内容"
+      ],
+      "scenarios": [
+        "数学家和计算机科学家需要形式化验证其研究成果时",
+        "需要将现有论文转化为机器可验证形式的研究人员",
+        "Lean 社区成员希望贡献或使用形式化论文的开发者",
+        "教育和研究中，用于展示形式化方法应用的学生和教师"
       ],
       "readmeCN": ""
     }
   ],
-  "featured": []
+  "featured": [
+    {
+      "repo": "MiniMax-AI/MFlashKV",
+      "lang": "C++",
+      "desc": "",
+      "stars": 2118,
+      "today": "0",
+      "forks": 175,
+      "created": "2026-12-05",
+      "license": "MIT",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "featured": true,
+      "summary": "MFlashKV 是一个开源项目，允许加速器内核在 NVMe SSD 上读写 4 KiB 块。它通过创建专门的 I/O 队列对和流，让应用可以高效地直接与 SSD 交互，绕过操作系统和文件系统。用户可以通过 CUDA 或 Ascend API 来控制这些队列，执行读或写操作，并管理数据传输。",
+      "judgment": "如果使用 NVIDIA 或华为 Ascend 平台且需要极致的 SSD 性能，值得尝试，但需注意操作风险",
+      "mechanics": [
+        "使用 NVMe SSD 的 4 KiB 块进行直接 I/O 操作",
+        "为每个 Initiator 创建独立的 NVMe I/O 队列对",
+        "应用通过 IoLink 组织请求，并在本地流上排队",
+        "加速器通过 CUDA 或 Ascend API 提交和完成批处理请求",
+        "Linux 目标控制 NVMe 控制器，并导出队列、数据槽和门铃",
+        "支持 RoCEv2 和 UDMA 两种传输协议",
+        "共享描述符数组在 mflashkv 中管理，设备端请求计数和状态布局统一"
+      ],
+      "scenarios": [
+        "需要高性能 SSD 读写操作的高性能计算应用",
+        "需要绕过操作系统文件系统限制的数据库或文件系统优化场景",
+        "支持 NVIDIA CUDA 或 Huawei Ascend 950 AIV 平台的开发者或研究人员"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "atomsprout/vphone-windows",
+      "lang": "PowerShell",
+      "desc": "Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan.",
+      "stars": 1167,
+      "today": "0",
+      "forks": 120,
+      "created": "2026-12-06",
+      "license": "NOASSERTION",
+      "topics": [
+        "arm64",
+        "emulator",
+        "ios",
+        "iphone",
+        "metal",
+        "qemu",
+        "reverse-engineering",
+        "tcg"
+      ],
+      "homepage": "https://atomsprout.com/vphone-windows/",
+      "url": "https://github.com/atomsprout/vphone-windows",
+      "featured": true,
+      "summary": "vphone-windows 可以在 Windows 上的一个窗口中运行完整的 iOS 系统作为普通应用，屏幕通过主机 GPU 渲染。它使用 QEMU 模拟 arm64 架构的 iPhone，并通过 Vulkan 技术将 GPU 渲染输出到 Windows。用户可以通过窗口菜单或鼠标键盘与模拟的 iPhone 进行交互，支持基本的应用和功能，如主屏幕、设置、Safari 浏览器、天气应用、壁纸小部件和视频播放。",
+      "judgment": "早期技术验证项目，不适合直接用于生产环境，但可作为研究参考",
+      "mechanics": [
+        "QEMU 的 TCG JIT 将 arm64 指令翻译成 x86-64 指令以在 Windows 上运行 iOS",
+        "使用 `apple-gfx` 设备通过 reims-vgpu 和 metal2vulkan 技术将 GPU 渲染输出到 Windows Vulkan 驱动",
+        "通过 SDL3 库创建窗口并处理 USB 触摸和键盘输入",
+        "使用 vphone-linux 的 `create-vm.sh` 脚本创建 iOS 虚拟机镜像，需要在 WSL2 环境下制作",
+        "通过 TCP 端口和 `vphoned` 守护进程控制 iOS 虚拟机，支持脚本化操作",
+        "使用 virtio 声音设备输出音频，但音量尚未调优",
+        "支持电池电量显示和模拟电池电量调节"
+      ],
+      "scenarios": [
+        "开发者或爱好者希望在 Windows 上测试 iOS 应用或体验 iOS 系统的特定功能",
+        "需要进行 iOS 系统的兼容性测试或开发",
+        "对 iOS 系统在非苹果硬件上的运行感兴趣的研究人员"
+      ],
+      "readmeCN": ""
+    }
+  ]
 }
