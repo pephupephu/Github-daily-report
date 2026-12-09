@@ -1,7 +1,7 @@
 name: daily report + email
 on:
   schedule:
-    - cron: "17 1 * * *"   # 每天 UTC 01:17（北京时间 09:17）
+    - cron: "17 0 * * *"   # 每天 UTC 00:17（北京时间 08:17，比原 09:17 提前 1 小时）
   workflow_dispatch:
 
 permissions:
