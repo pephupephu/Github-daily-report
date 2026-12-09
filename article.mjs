@@ -455,8 +455,29 @@ function section(r, i, shotCid) {
 </div>`;
 }
 
+function modelSection(m, i) {
+  const p = `style="margin:0 0 10px;font-size:26px;line-height:1.9;color:#3a3a3a"`;
+  const tag = (t) => `<span style="display:inline-block;background-color:#ffe0f3;color:#c75bd6;border-radius:7px;padding:2px 9px;font-size:26px;font-weight:800;margin-right:8px">${t}</span>`;
+  const source = `<b style="color:#c75bd6">官方：</b><a href="${esc(m.officialUrl)}" style="color:#9b6cff;text-decoration:none;font-weight:700">${esc(m.vendor)}</a><br>` +
+    `<b style="color:#c75bd6">开源：</b><a href="${esc(m.openSourceUrl)}" style="color:#9b6cff;text-decoration:none;font-weight:700">${esc(m.openSourceUrl)}</a><br>` +
+    `<b style="color:#c75bd6">License：</b>${esc(m.license)}`;
+  return `
+<div style="margin:0 0 34px;padding:12px 14px;background-color:#fbf3ff;border:1px solid #e6dbff;border-radius:12px">
+  <p style="margin:0 0 12px;font-size:13px;font-weight:800;color:#1a1a1a;line-height:1.4">
+    <span style="display:inline-block;line-height:26px;text-align:center;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff;font-size:13px;font-weight:900;vertical-align:middle;margin-right:8px">${String(i + 1).padStart(2, "0")}</span>
+    <span style="vertical-align:middle;margin-right:8px">🚀 ${esc(m.model)}</span>
+    <span style="color:#c9a0d6;font-weight:500;font-size:12px;vertical-align:middle">${esc(m.vendor)} · 核心大模型 · 今日开源</span>
+  </p>
+  <div data-block="model-lead-${i}" style="margin:0 0 4px"><p ${p}>${md(m.intro)}</p></div>
+  <div data-block="model-case-${i}" style="margin:0 0 12px;padding:12px 14px;background-color:#fdf3fb;border:1px solid #ffe0f3;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("效果")}${md(m.results)}</div>
+  <div data-block="model-core-${i}" style="margin:0 0 12px;padding:12px 14px;background-color:#f6f2ff;border:1px solid #e6dbff;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("相比之前核心进步")}${md(m.improvement + (m.previousModel ? `（对比：${m.previousModel}）` : ""))}</div>
+  <div data-block="model-source-${i}" style="margin:0;padding:12px 14px;background-color:#fff4f2;border:1px solid #ffded8;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("来源 / 开源")}${source}</div>
+</div>`;
+}
+
 function buildHTML(data, cidMap) {
   const { day, repos: allRepos } = data;
+  const modelReleases = data.modelReleases || [];
   // 挂件：头部固定 5.png，文末每次从其余几张随机
   // 日榜按原顺序罗列，不做周榜沉底/去重
   const repos = allRepos;
@@ -470,6 +491,7 @@ function buildHTML(data, cidMap) {
     });
     return parts.join("");
   })();
+  const modelSections = modelReleases.map((m, i) => modelSection(m, i)).join("");
 
   // 文首总览表：一chart表把今天的推荐直接铺开，oneliner 缺了就退回 trending 摘要/官方简介
   const ths = `padding:8px 6px;background-color:#f7f8fa;color:#5a6472;font-size:9px;font-weight:600;letter-spacing:.5px`;
@@ -534,7 +556,7 @@ ${top ? `<div data-block="top" style="background-color:#e07ad8;background-image:
   <div style="display:inline-block;background-color:rgba(255,255,255,.2);border-radius:20px;padding:5px 16px;font-size:23px;font-weight:700">今日 ${fmtStars(top.today)} · 总 ${(top.stars || 0).toLocaleString()} ★</div>
 </div>` : ""}
 
-${sections}
+${sections}${modelSections}
 
 ${(data.featured && data.featured.length) ? `
 <div style="margin:0 0 34px;padding:22px 20px;background-color:#f8f1fb;background-image:linear-gradient(135deg,#fdf3fb,#eef6ff);border-radius:18px;border:2px solid #f3d9ff">
@@ -708,6 +730,21 @@ function buildDocx(data, cidMap) {
   };
   // 日榜按原顺序罗列
   repos.forEach(writeRepo);
+
+  // 核心大模型（只收今天、已官宣开源、非小版本；无符合不插入）
+  const models = data.modelReleases || [];
+  if (models.length) {
+    children.push(para("🚀 核心大模型 · 今日开源", { bold: true, size: 26, color: "9B6CFF", before: 320, after: 100 }));
+    models.forEach((m, i) => {
+      children.push(para(`${String(i + 1).padStart(2, "0")} ${m.vendor} · ${m.model}`, { bold: true, size: 26, color: "C77DFF", before: 220, after: 60 }));
+      children.push(para(clean(m.intro)));
+      if (m.results) children.push(para(`效果：${clean(m.results)}`));
+      if (m.improvement) children.push(para(`相比之前核心进步：${clean(m.improvement + (m.previousModel ? `（对比：${m.previousModel}）` : ""))}`));
+      children.push(para(`官方：${m.officialUrl}`, { color: "576B95", size: 19, after: 40 }));
+      children.push(para(`开源：${m.openSourceUrl}`, { color: "576B95", size: 19, after: 40 }));
+      children.push(para(`License：${clean(m.license)}`, { color: "576B95", size: 19, after: 200 }));
+    });
+  }
 
   children.push(para("🌸 分享开源 AI 技术，帮普通人提效工作、改变生活 🌸", { bold: true, size: 22, color: "C77DFF", before: 320, after: 40 }));
   children.push(para("本文内容仅作参考，具体以各仓库官方说明为准", { color: "B08CCD", size: 22, before: 40, after: 80 }));

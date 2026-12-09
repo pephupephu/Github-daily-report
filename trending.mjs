@@ -284,6 +284,64 @@ async function askJSON(system, user, temperature = 0.3) {
   throw lastErr;
 }
 
+// 大厂“核心大模型”扫描：只读官方源；只收当天、真开源、非小版本、带效果与核心进步的核心模型
+const MODEL_VENDORS = [
+  { name: "Google", aliases: ["google deepmind", "deepmind"], official: ["https://blog.google", "https://deepmind.google", "https://ai.google.dev"], source: ["https://github.com/google", "https://github.com/google-gemini", "https://huggingface.co/google"], pages: ["https://blog.google/innovation-and-ai/models-and-research/", "https://deepmind.google/models/", "https://ai.google.dev/gemini-api/docs/models", "https://github.com/google-gemini"] },
+  { name: "Anthropic", aliases: ["claude"], official: ["https://www.anthropic.com", "https://anthropic.com", "https://claude.com", "https://docs.claude.com", "https://platform.claude.com"], source: ["https://github.com/anthropics", "https://huggingface.co/anthropic"], pages: ["https://www.anthropic.com/news", "https://www.anthropic.com/research", "https://github.com/anthropics"] },
+  { name: "MiniMax", aliases: ["minimax ai"], official: ["https://www.minimax.io", "https://minimax.io", "https://www.minimaxi.com", "https://minimaxi.com"], source: ["https://github.com/MiniMax-AI", "https://github.com/minimax-ai", "https://huggingface.co/MiniMaxAI", "https://huggingface.co/minimaxai"], pages: ["https://www.minimax.io/blog", "https://github.com/MiniMax-AI", "https://huggingface.co/MiniMaxAI"] },
+  { name: "DeepSeek", aliases: ["deepseek ai"], official: ["https://www.deepseek.com", "https://deepseek.com", "https://api-docs.deepseek.com"], source: ["https://github.com/deepseek-ai", "https://huggingface.co/deepseek-ai"], pages: ["https://api-docs.deepseek.com", "https://github.com/deepseek-ai", "https://huggingface.co/deepseek-ai"] },
+  { name: "Moonshot AI", aliases: ["moonshot", "kimi", "月之暗面"], official: ["https://www.moonshot.ai", "https://moonshot.ai", "https://platform.moonshot.ai", "https://kimi.moonshot.cn", "https://www.moonshot.cn", "https://moonshot.cn"], source: ["https://github.com/MoonshotAI", "https://github.com/moonshotai", "https://huggingface.co/moonshotai"], pages: ["https://www.moonshot.ai", "https://platform.moonshot.ai", "https://github.com/MoonshotAI"] },
+];
+
+const hasPrefix = (url, prefixes) => prefixes.some((prefix) => {
+  const u = String(url || ""); const p = String(prefix || "").replace(/\/$/, "");
+  return u === p || u.startsWith(p + "/") || u.startsWith(p + "?") || u.startsWith(p + "#");
+});
+const vendorOf = (m) => {
+  const name = String(m.vendor || "").toLowerCase();
+  return MODEL_VENDORS.find((v) => [v.name, ...(v.aliases || [])].some((a) => name.includes(a.toLowerCase())));
+};
+const htmlText = (s) => strip(String(s || "")
+  .replace(/<script[\s\S]*?<\/script>/gi, "")
+  .replace(/<style[\s\S]*?<\/style>/gi, ""))
+  .replace(/&[a-z]+;|&#\d+;/gi, " ").replace(/\s+/g, " ").trim().slice(0, 12000);
+
+function validModelRelease(m, day) {
+  if (!m || m.releasedAt !== day || m.openSource !== true || m.coreModel !== true || m.minorVersion !== false) return false;
+  if (![m.model, m.intro, m.results, m.improvement, m.openSourceUrl, m.license].every((x) => String(x || "").trim())) return false;
+  if (!String(m.officialUrl || "").startsWith("http")) return false;
+  const vendor = vendorOf(m);
+  if (!vendor) return false;
+  if (!hasPrefix(m.officialUrl, vendor.official)) return false;
+  if (!hasPrefix(m.openSourceUrl, vendor.source)) return false;
+  return true;
+}
+
+async function scanModelReleases(day) {
+  if (!HAS_LLM) return [];
+  const scraped = await Promise.all(MODEL_VENDORS.map(async (v) => {
+    const pages = await Promise.all(v.pages.slice(0, 4).map(async (url) => {
+      try {
+        const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
+        return `URL: ${url}\n${htmlText(await res.text()).slice(0, 8000)}`;
+      } catch { return `URL: ${url}\n(unreachable)`; }
+    }));
+    return `### ${v.name} official sources\n${pages.join("\n\n").slice(0, 30000)}`;
+  }));
+  const j = await askJSON(
+    "你是严谨的模型发布核查员。只依据用户提供的官方网页原文判断，不用外部记忆，不猜测。用**中文**。" +
+    '输出 {"modelReleases":[...]}。每个条目字段：vendor, model, releasedAt, officialUrl, openSourceUrl, license, intro, results, improvement, previousModel, openSource, coreModel, minorVersion, evidence。' +
+    "只收录 releasedAt===用户指定的今天、官方在今天宣布/发布、真正开源（weights/source + license + 官方 openSourceUrl，不只是 API）、核心旗舰/基础大模型、不是小版本迭代/小补丁/子产品的条目。" +
+    "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，绝不编造；improvement=相比 previousModel 或之前核心版本最重要的核心进步；evidence=官方页面证据。" +
+    "你要关注 Google(Nano Banana 3 等)、Anthropic(Opus 5.5 / Fable 5 等)、MiniMax(M4 等)、DeepSeek、Moonshot AI(Kimi/月之暗面)、以及其它大厂，但过滤规则不能放宽。没有符合的就 {\"modelReleases\":[]}.",
+    `今天=${day}\n\n${scraped.join("\n\n").slice(0, 80000)}`, 0.1,
+  );
+  const seen = new Set();
+  return (j?.modelReleases || []).filter((m) => validModelRelease(m, day)).filter((m) => {
+    const key = `${vendorOf(m).name}:${m.model}`.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true;
+  }).slice(0, 5);
+}
+
 const ANALYST = "你是开源情报分析师。读项目的 README 后用**中文**解释它，不要翻译 tagline，要讲清实际工作流程、核心技术机制、谁在用、有什么坑。\n"
   + '输出 JSON，字段固定为：{"是什么":"3-5句，讲清打开它之后具体能干什么，具体到功能/命令/工作流层面",'
   + '"核心机制":["4-8条，每条一个技术要点，具体到协议/架构/算法名词"],'
@@ -407,14 +465,14 @@ for (const r of repos) Object.assign(r, await meta(r.repo).catch(() => ({})));
 const targetCount = Math.max(repos.length, 1);
 repos = repos.filter((r) => hasToday(r) || !r.created || new Date(r.created).getTime() >= Date.now() - FRESH_MS);
 
-// 历史仓库（最近一个月推过的主榜+黑马）：latest.json + 过去 30 天 daily-*.md 合并，保证不重复
+// 历史仓库（最近 15 天推过的主榜+黑马）：latest.json + 过去 15 天 daily-*.md 合并，保证不重复
 const REPORTS = join(ROOT, "reports");
 let prev = [];
 try {
   const j = JSON.parse(readFileSync(join(REPORTS, "latest.json"), "utf8"));
   prev = [...(j.repos || []), ...(j.featured || [])].map((r) => r.repo).filter(Boolean);
 } catch {}
-const MONTH_MS = 30 * 864e5;
+const MONTH_MS = 15 * 864e5;   // 最近 15 天已推过的不重复
 const monthAgo = Date.now() - MONTH_MS;
 try {
   const files = existsSync(REPORTS) ? readdirSync(REPORTS) : [];
@@ -422,7 +480,7 @@ try {
     const m = f.match(/^daily-(\d{4}-\d{2}-\d{2})\.md$/);
     if (!m) continue;
     const t = new Date(m[1]).getTime();
-    if (isNaN(t) || t < monthAgo) continue;   // 只看最近 30 天
+    if (isNaN(t) || t < monthAgo) continue;   // 只看最近 15 天
     const txt = readFileSync(join(REPORTS, f), "utf8");
     for (const hit of txt.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)/g)) prev.push(hit[1]);
   }
@@ -479,6 +537,7 @@ for (const [i, r] of featured.entries()) {
 
 // ---- 纯计算部分：不需要模型 ----
 const day = new Date().toISOString().slice(0, 10);
+const modelReleases = await scanModelReleases(day).catch((e) => { process.stderr.write(`[大模型发布] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; });
 const num = (r) => +(String(r.today ?? "").replace(/,/g, "")) || 0;
 const total = repos.reduce((s, r) => s + num(r), 0);
 const maxed = repos.filter((r) => num(r) >= 2000);
@@ -565,6 +624,7 @@ writeFileSync(join(ROOT, "reports", "latest.json"), JSON.stringify({
     scenarios: notes[i]?.使用场景 || [],
     readmeCN: notes[i]?.readmeCN || "",
   })),
+  modelReleases,   // 大厂核心大模型：仅当天、已官宣开源、非小版本；无符合则空
   // 「新晋潜力」板块：从0快速增长、还没上日榜的新仓库（放文章最后）
   featured: featured.map((r, i) => ({
     ...r,
