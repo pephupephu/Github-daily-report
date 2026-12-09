@@ -98,3 +98,4 @@
 - [daily-2026-12-08](./daily-2026-12-08.md) — 榜首 helm/helm (+17)
 - [daily-2026-12-09](./daily-2026-12-09.md) — 榜首 ruvnet/ruflo (+470)
 - [daily-2026-12-09](./daily-2026-12-09.md) — 榜首 hindsightai/hindsight (+1563)
+- [daily-2026-12-09](./daily-2026-12-09.md) — 榜首 ruvnet/ruflo (+470)
