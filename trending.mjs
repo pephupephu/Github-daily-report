@@ -317,6 +317,21 @@ function validModelRelease(m, day) {
   return true;
 }
 
+async function translateModelReleaseFields(m) {
+  const j = await askJSON(
+    "把用户提供的 results（效果）与 improvement（相比之前核心进步）**内容**翻译成自然中文。" +
+    "不翻译/不改名模型名、仓库名、产品名、benchmark 名、Nano Banana 3、MiniMax M4、Opus 5.5、Fable 5；" +
+    "保留数字、百分比、单位、指标名；不编造；原文已中文也可润色中文但不改事实。" +
+    '输出 {"results":"中文效果","improvement":"中文核心进步"}。',
+    JSON.stringify({ results: m.results || "", improvement: m.improvement || "" }), 0.1,
+  ).catch(() => null);
+  return {
+    ...m,
+    results: String(j?.results || m.results || "").trim(),
+    improvement: String(j?.improvement || m.improvement || "").trim(),
+  };
+}
+
 async function scanModelReleases(day) {
   if (!HAS_LLM) return [];
   const scraped = await Promise.all(MODEL_VENDORS.map(async (v) => {
@@ -333,13 +348,17 @@ async function scanModelReleases(day) {
     '输出 {"modelReleases":[...]}。每个条目字段：vendor, model, releasedAt, officialUrl, openSourceUrl, license, intro, results, improvement, previousModel, openSource, coreModel, minorVersion, evidence。' +
     "只收录 releasedAt===用户指定的今天、官方在今天宣布/发布、真正开源（weights/source + license + 官方 openSourceUrl，不只是 API）、核心旗舰/基础大模型、不是小版本迭代/小补丁/子产品的条目。" +
     "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，绝不编造；improvement=相比 previousModel 或之前核心版本最重要的核心进步；evidence=官方页面证据。" +
+    "intro/results/improvement 内容必须用中文；results 要翻译并说清官方效果/评测/样例，improvement 要翻译并说清相比之前核心的进步；保留模型名、仓库名、产品名、benchmark 名、数字、单位，不翻译 Nano Banana 3。" +
     "你要关注 Google(Nano Banana 3 等)、Anthropic(Opus 5.5 / Fable 5 等)、MiniMax(M4 等)、DeepSeek、Moonshot AI(Kimi/月之暗面)、以及其它大厂，但过滤规则不能放宽。没有符合的就 {\"modelReleases\":[]}.",
     `今天=${day}\n\n${scraped.join("\n\n").slice(0, 80000)}`, 0.1,
   );
   const seen = new Set();
-  return (j?.modelReleases || []).filter((m) => validModelRelease(m, day)).filter((m) => {
+  const releases = (j?.modelReleases || []).filter((m) => validModelRelease(m, day)).filter((m) => {
     const key = `${vendorOf(m).name}:${m.model}`.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true;
   }).slice(0, 5);
+  const translated = [];
+  for (const m of releases) translated.push(await translateModelReleaseFields(m));
+  return translated;
 }
 
 const ANALYST = "你是开源情报分析师。读项目的 README 后用**中文**解释它，不要翻译 tagline，要讲清实际工作流程、核心技术机制、谁在用、有什么坑。\n"
