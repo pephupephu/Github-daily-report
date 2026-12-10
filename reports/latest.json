@@ -1,233 +1,296 @@
 {
-  "day": "2026-12-09",
+  "day": "2026-12-10",
   "since": "daily",
   "mode": "自备 key（2 个轮换）",
   "repos": [
     {
-      "repo": "ruvnet/ruflo",
-      "lang": "TypeScript",
-      "desc": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
-      "stars": 83669,
-      "today": "470",
-      "forks": 9876,
-      "created": "2025-06-02",
-      "license": "MIT",
-      "topics": [
-        "agent-memory",
-        "agent-orchestration",
-        "agentic-ai",
-        "agentic-workflow",
-        "ai-agents",
-        "autonomous-agents",
-        "claude",
-        "claude-code"
-      ],
-      "homepage": "https://cognitum.one/ruPro",
-      "url": "https://github.com/ruvnet/ruflo",
-      "summary": "🌊 原始特工安全带。部署智能多人群体、协调自主工作流程并构建对话式人工智能系统。具有自适应记忆、自学习智能、联邦、矢量 RAG 集成以及原生 Claude Code / Codex / Hermes 等集成功能",
-      "judgment": "🌊 原始特工安全带。部署智能多人群体、协调自主工作流程并构建对话式人工智能系统。具有自适应记忆、自学习智能、联邦、矢量 RAG 集成以及原生 Claude Code / Codex / Hermes 等集成功能",
-      "mechanics": [],
-      "scenarios": [],
-      "readmeCN": "**An agent meta-harness for Claude Code and Codex.**\n\n[](https://www.npmjs.com/package/ruflo)\n[](https://opensource.org/licenses/MIT)\n[](https://github.com/ruvnet/ruflo)\n[](https://x.com/rUv)\n\n### ruOS 桌面\n\n**[免费获取 ruOS →](https://ruos.cognitum.one/dashboard/?signup=1&utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-ruos-cta)** · 通过 MCP 将其连接到 ChatGPT 或 Claude：`https://ruos.cognitum.one/mcp`\n\n## 运行你的第一个任务\n\n在您的项目文件夹中运行此命令：\n\n````bash\nnpx ruflo@最新初始化\n````\n\n然后在同一文件夹中打开 Claude Code 并给它一个真正的任务，例如：\n\n````文本\n使用 ruflo swarm 来审查此存储库：找到风险最高的模块，为其编写测试，并总结您更改的内容。\n````\n\n`init` adds ruflo's agents, hooks, memory and MCP server to the project, and Claude Code picks them up on its next start. Codex 和其他 MCP 客户端也可以工作：将它们指向“npx -y ruflo@latest mcp start”。\n\n**检查结果。** 要求代理命名它选择的模块，显示它添加的测试，并报告测试命令和结果。检查项目中的差异。\n\n[第一个任务演练](docs/ruflo-explained.md) · [在 Mission Control 中检查运行](#mission-control) · [其他安装方法](#install-options)\n\n其他安装方式\n\nThere are **two different install paths** with very different surface areas.根据您的需要进行选择（#1744）：\n\n| | **克劳德代码插件** | **CLI 安装（`npx ruflo init`）** |\n\n|它给你什么 |斜线命令 + 一些技能 + 每个插件的代理定义 |完整的 Ruflo 循环 — 98 个代理、60 多个命令、30 种技能、MCP 服务器、钩子、守护进程 |\n|工作区中的文件 | **零** | `.claude/`、`.claude-flow/`、`CLAUDE.md`、帮助器、设置 |\n| MCP服务器注册|仅当安装了`ruflo-core`（它附带了自己的`.mcp.json`） - 大多数其他插件都没有|是的 |\n|挂钩已安装|没有 |是的 |\n|最适合 |尝试单个插件的命令，而无需提交完整安装 |生产使用 - 一切都按记录进行 |\n\n**仅限 Claude Code 插件。** 此路线安装核心工具、可视化控制台和运行时 mod，不向您的项目添加任何文件。它需要 Claude Code **2.1.287 或更高版本**。在克劳德代码中运行：\n\n````文本\n/插件市场添加 ruvnet/ruflo\n/插件安装 ruflo-core@ruflo\n/插件安装 ruflo-console@ruflo\n/插件安装 ruflo-mods@ruflo\n/重新加载插件\n/鲁弗洛\n````\n\n从终端，在 Claude Code 2.1.292 或更高版本上：`claude plugin install ruflo-core@ruflo --marketplace ruvnet/ruflo`。 Mod 需要您帐户的权限才能运行，因此在安装之前请检查其代码。\n\n**Codex 或其他 MCP 客户端，无需项目设置。** 使用 **参数** `[\"-y\", \"ruflo@latest\", \"mcp\", \"start\"]` 配置 **命令** `npx`。要以交互方式设置项目，请运行“npx ruflo@latest init Wizard”。\n\n**普通终端。** 控制台也可以独立运行，无需 Claude 代码：`npx ruflo tui`。添加 `--plain` 来打印脚本的一帧。请参阅[终端 UI 指南](docs/USERGUIDE.md#terminal-ui-optional)。\n\n`ruflo-core` 注册自己的 MCP 服务器。其工具使用“mcp__plugin_ruflo-core_ruflo__”前缀。\n\n### CLI 安装\n\n**macOS / Linux / WSL / Git-Bash：**\n\n````bash\n# 一行安装（仅限 POSIX shell — 请参阅下面的 Windows 注释）\n卷曲-fsSL https://cdn.jsdelivr.net/gh/ruvnet/ruflo@main/scripts/install.sh |巴什\n````\n\n**所有平台（包括本机 Windows PowerShell / cmd）：**\n\n````bash\n# 交互式安装向导 — 在每个设备上都以相同的方式运行"
-    },
-    {
-      "repo": "mksglu/context-mode",
-      "lang": "JavaScript",
-      "desc": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
-      "stars": 35266,
-      "today": "117",
-      "forks": 2435,
-      "created": "2026-02-23",
-      "license": "NOASSERTION",
-      "topics": [
-        "antigravity",
-        "claude",
-        "claude-code",
-        "claude-code-hooks",
-        "claude-code-plugins",
-        "claude-code-skill",
-        "codex",
-        "codex-cli"
-      ],
-      "homepage": "https://contextmode.ai",
-      "url": "https://github.com/mksglu/context-mode",
-      "summary": "Context Mode 是一个免费的本地插件，用于将工具输出从编码代理的上下文窗口中排除，通过沙盒和 SQLite FTS5 搜索，减少上下文窗口中 99% 的字节数。它支持 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 等 11 个编码代理，所有使用数据都保存在您的机器上，零遥测。",
-      "judgment": "如果你需要处理大量工具输出且关注数据隐私，值得尝试使用 Context Mode 插件",
+      "repo": "forcedotcom/sf-skills",
+      "lang": "Python",
+      "desc": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+      "stars": 1262,
+      "today": "4",
+      "forks": 425,
+      "created": "2025-11-07",
+      "license": "Apache-2.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "summary": "这是一个 Salesforce 代理技能和插件库，用于构建应用程序。它包含针对 Agentforce 代理、Lightning 应用、Flow、Apex、SOQL、Lightning Web Components (LWC)、UI bundles、对象和字段、权限集等相关领域的技能。通过命令行工具如 Claude Code 或 Codex CLI，可以自然语言请求生成 Salesforce 应用，并支持多种 AI 工具。",
+      "judgment": "适合 Salesforce 开发者快速构建应用，但需接受高频变更和客户端限制，谨慎参考。",
       "mechanics": [
-        "沙盒执行：在本地沙盒中运行工具，不将完整输出传递给代理",
-        "SQLite FTS5 搜索：使用 SQLite 数据库在本地索引和搜索工具输出",
-        "上下文裁剪：仅将代理请求的部分输出传递给上下文窗口",
-        "本地存储：所有索引和数据处理都存储在用户本地机器上",
-        "零遥测：不发送任何使用数据到外部服务器",
-        "代码模式：代理生成短脚本，仅脚本打印的内容进入上下文"
+        "Agent Skills 规范：遵循开放标准，将可执行工作流、脚本和参考材料打包成自包含目录。",
+        "Model Context Protocol (MCP)：插件与 AI 工具交互的核心协议，用于传递上下文信息。",
+        "插件化架构：通过插件如 Salesforce Development 插件，捆绑技能与构建、测试、部署等能力。",
+        "目录驱动工作流：每个技能以目录形式组织，包含指令、脚本、文档和资源。",
+        "动态更新机制：Agentforce Vibes 自动安装和更新技能，插件支持命令、钩子等扩展功能。",
+        "命令行集成：支持 Claude Code、Codex CLI 等工具，通过终端实现应用开发全流程。",
+        "样本应用同步：samples 目录跟踪 npm 包，提供 React 等技术的示例应用模板。"
       ],
       "scenarios": [
-        "开发者和数据科学家在使用大型语言模型进行代码分析和调试时，希望减少上下文窗口的拥挤",
-        "需要处理大量工具输出，但又不希望这些输出影响模型性能和成本的场景",
-        "对数据隐私有高要求的用户，希望所有数据处理都在本地完成"
+        "Salesforce 开发者：构建 Lightning 应用、Flow 或 Apex 代码，通过自然语言指导开发。",
+        "AI 工具用户：集成 Claude Code、Codex 或 Cursor 等 AI 工具，实现自动化 Salesforce 应用生成。",
+        "Agentforce 用户：技能自动安装并优化适配，快速构建面向代理的应用程序。",
+        "企业开发团队：利用社区贡献的技能，加速 Salesforce 应用的定制和部署流程。"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "PurpleDoubleD/locally-uncensored",
+      "repo": "NousResearch/hermes-agent",
+      "lang": "Python",
+      "desc": "The agent that grows with you",
+      "stars": 269955,
+      "today": "376",
+      "forks": 61639,
+      "created": "2025-07-22",
+      "license": "NOASSERTION",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex"
+      ],
+      "homepage": "https://hermesagent.com",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "summary": "Hermes Agent 是一个自改进的 AI 代理，它能够从经验中学习并创建技能，在使用过程中改进它们，并持续地巩固知识。它支持多种 LLM 模型，并能在 Telegram、Discord、Slack 等平台上运行，提供全功能的终端界面和跨平台对话连续性。",
+      "judgment": "如果你需要强大的自改进 AI 代理和跨平台对话连续性，值得尝试 Hermes Agent。",
+      "mechanics": [
+        "内置学习循环，能够从经验中创建和改进技能",
+        "支持多种 LLM 模型，可通过命令切换",
+        "跨平台对话连续性，支持 Telegram、Discord 等平台",
+        "全功能的终端界面，支持多行编辑、命令自动完成等",
+        "自主技能创建和改进，使用 FTS5 会话搜索和 LLM 摘要",
+        "支持并行工作流，可创建隔离的子代理",
+        "支持服务器less 持久化，降低运行成本",
+        "支持多种终端后端，包括 Docker、SSH、Modal 等"
+      ],
+      "scenarios": [
+        "研究人员和开发者，用于自动化任务和数据分析",
+        "需要跨平台对话连续性的用户，如客服和聊天机器人开发者",
+        "需要自改进 AI 助手的用户，如教育和技术支持"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "hindsightai/hindsight",
+      "lang": "Python",
+      "desc": "Hindsight: Agent Memory That Learns",
+      "stars": 69205,
+      "today": "2236",
+      "forks": 8336,
+      "created": "2025-10-30",
+      "license": "MIT",
+      "topics": [
+        "agentic-ai",
+        "agents",
+        "ai-memory",
+        "memory"
+      ],
+      "homepage": "https://hindsight.ai/oss",
+      "url": "https://github.com/hindsightai/hindsight",
+      "summary": "Hindsight 是一个智能体记忆系统，旨在创建能够随时间学习的更智能的代理。它不仅存储对话历史，还专注于让代理学习。用户可以通过启动服务器并连接客户端来使用它，执行保留（存储信息）、召回（搜索记忆）和反思（生成情境感知响应）等操作，支持多种大型语言模型（LLM）提供商。",
+      "judgment": "如果你需要构建一个能够学习并具有长期记忆能力的智能体，Hindsight 是一个值得考虑的开源解决方案。",
+      "mechanics": [
+        "使用 PostgreSQL 作为后端数据库存储记忆数据",
+        "支持多种 LLM 提供商，包括 OpenAI、Anthropic、Ollama 等，通过环境变量配置",
+        "提供三种核心操作：保留（retain）、召回（recall）和反思（reflect）",
+        "通过 mental models 和 pages 实现记忆的组织和管理",
+        "支持多种部署方式，包括 Docker、Kubernetes、bare metal 和 Hindsight Cloud",
+        "提供 RESTful API 和多种客户端库支持多种编程语言"
+      ],
+      "scenarios": [
+        "在对话式 AI 系统中，用于增强智能体的记忆和学习能力",
+        "在多轮对话中，帮助智能体更好地理解和回应用户的查询",
+        "在编程辅助工具中，用于存储和检索代码相关的上下文信息",
+        "在需要长期记忆和情境感知的应用中，如智能客服、虚拟助手等"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "XiaomingX/ai-money-maker-handbook",
+      "lang": "CSS",
+      "desc": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
+      "stars": 10630,
+      "today": "1193",
+      "forks": 964,
+      "created": "2024-11-12",
+      "license": "Apache-2.0",
+      "topics": [
+        "awesome",
+        "jobleap"
+      ],
+      "homepage": "https://mp.jobleap4u.com/",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "summary": "这是一个关于利用AI进行副业赚钱的指南，提供了多种AI副业项目的思路、方法和资源，包括内容创作、工具开发、自动化流程、自媒体运营等，旨在帮助用户通过AI技术赚取额外收入。",
+      "judgment": "值得尝试，但需结合自身技能和市场情况，谨慎选择合适的AI副业方向。",
+      "mechanics": [
+        "AI内容生成与自动化：利用AI工具进行内容创作、视频制作、图片生成、文案撰写等。",
+        "API聚合与服务：聚合各类AI API，提供便捷的AI服务或开发垂类AI工具。",
+        "SaaS化模式：将AI技术应用于特定行业或开发痛点，提供SaaS解决方案。",
+        "自媒体运营：利用AI脚本、虚拟人直播等技术进行视频内容创作和直播。",
+        "模型训练与定制：为客户进行AI模型训练，提供定制化的AI解决方案。",
+        "开源与社区建设：通过开源项目吸引流量，建立社区，提升影响力。",
+        "跨境与出海策略：针对国外市场，提供符合当地需求的产品和服务。",
+        "数据变现：售卖AI整理的高价值行业数据包，提供利基数据服务。",
+        "AI咨询与顾问：为企业提供AI降本增效的方案咨询与工具部署服务。"
+      ],
+      "scenarios": [
+        "内容创作者和自媒体运营者：利用AI提高内容创作效率，拓展内容形式。",
+        "程序员和开发者：开发垂类AI工具、插件或SaaS产品，提供技术解决方案。",
+        "企业顾问和咨询师：为企业提供AI转型和降本增效的咨询服务。",
+        "创业者和小型企业：利用AI技术降低成本，提高效率，开拓新市场。",
+        "个人开发者：通过开发AI相关工具或服务，实现个人副业和收入增长。"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "zed-industries/gpui",
+      "lang": "Rust",
+      "desc": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+      "stars": 4157,
+      "today": "918",
+      "forks": 101,
+      "created": "2022-06-20",
+      "license": "NOASSERTION",
+      "topics": [
+        "cross-platform",
+        "desktop",
+        "framework",
+        "gpu",
+        "gpu-acceleration",
+        "gpui",
+        "gui",
+        "mobile"
+      ],
+      "homepage": "https://gpui.rs/",
+      "url": "https://github.com/zed-industries/gpui",
+      "summary": "GPUI 是一个基于 Rust 的 GPU 加速开源 UI 框架，结合了即时模式和保留模式，支持 macOS、Windows、Linux 和 WebAssembly（实验性支持 iOS），通过 Rust 代码调用 GPU 绘制 API 实现高性能渲染，并提供类似 Tailwind 的样式系统和类似 React 的声明式视图构建方式。",
+      "judgment": "适合追求高性能和现代 UI 架构的 Rust 开发者，但需接受预发布的不稳定性",
+      "mechanics": [
+        "GPU 加速渲染：利用 Metal、DirectX 11、wgpu 等图形 API 进行硬件加速绘图",
+        "声明式视图：通过更新 Rust 结构体并调用 `cx.notify()` 来触发 UI 更新，无需虚拟 DOM",
+        "保留模式：在内存中维护 UI 树结构，提高重绘效率",
+        "即时模式：直接根据状态变化进行绘制，适用于动态交互场景",
+        "Flexbox 布局：支持类似 Tailwind 的样式系统，通过 Rust 方法调用定义布局和样式",
+        "异步处理：内置异步任务处理机制，支持非阻塞 UI 操作",
+        "跨平台支持：原生运行于多操作系统，并通过 WebAssembly 支持浏览器环境"
+      ],
+      "scenarios": [
+        "需要高性能图形渲染的桌面应用开发",
+        "追求流畅用户体验的跨平台桌面和 Web 应用",
+        "希望使用 Rust 构建现代 UI 界面的开发者",
+        "Zed 和 Delta 项目开发者或需要类似架构的应用"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "koala73/worldmonitor",
       "lang": "TypeScript",
-      "desc": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
-      "stars": 5912,
-      "today": "463",
-      "forks": 921,
-      "created": "2026-03-24",
+      "desc": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "stars": 92057,
+      "today": "104",
+      "forks": 14416,
+      "created": "2026-01-08",
       "license": "AGPL-3.0",
       "topics": [
         "agent",
-        "ai-chat",
-        "ai-studio",
-        "all-in-one",
-        "coding-agent",
-        "desktop-app",
-        "flux",
-        "image-generation"
+        "ai",
+        "dashboard",
+        "gemini-cli-extension",
+        "geopolitics",
+        "mcp",
+        "mcp-server",
+        "monitoring"
       ],
-      "homepage": "https://locallyuncensored.com",
-      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
-      "summary": "Locally Uncensored 是一款桌面应用程序，可以在本地运行 AI 功能，包括聊天、图像和视频生成以及编码代理，无需 Docker、终端或配置文件，支持 Windows、Linux 和 macOS。",
-      "judgment": "适合需要在本地环境中快速体验 AI 功能，且对硬件要求较高的用户，但需要注意 macOS 支持不完善和大型模型需要付费的问题。",
+      "homepage": "https://www.worldmonitor.app",
+      "url": "https://github.com/koala73/worldmonitor",
+      "summary": "World Monitor 是一个开源的实时全球情报仪表板，它集成了地缘政治监控、基础设施追踪、新闻聚合、市场分析和国家风险评估等功能，用户可以通过网页、桌面应用或终端界面访问这些信息，并支持多种语言和定制化视图。",
+      "judgment": "适合需要实时全球情报监控和定制化分析的个人和机构，但需注意开源许可和数据源限制",
       "mechanics": [
-        "基于本地机器运行的 AI 模型，支持多种 AI 功能",
-        "使用 TypeScript 开发，提供图形用户界面",
-        "集成了多种 AI 模型，如聊天、图像生成、视频生成和编码代理",
-        "支持多种操作系统，包括 Windows、Linux 和 macOS",
-        "无需 Docker 或终端，简化了 AI 应用的使用流程"
+        "使用 AI 技术对全球新闻进行聚合和摘要生成",
+        "结合 globe.gl 和 deck.gl 构建 3D 和 2D 地图引擎，实现统一的地图图层管理",
+        "通过 Ollama 本地运行 AI 功能，无需外部 API 密钥",
+        "提供 Country Instability Index (CII) 实时评分和趋势分析",
+        "支持跨多个数据流（军事、经济、灾害等）进行关联分析",
+        "采用 Tauri 技术开发跨平台的桌面应用",
+        "提供多种功能模块和视图（如技术、金融、商品等）的定制化",
+        "支持多语言界面和 RTL 文本方向布局"
       ],
       "scenarios": [
-        "开发者或研究人员需要在本地环境中进行 AI 开发和测试",
-        "对 AI 应用有隐私保护需求，不希望将数据上传到云端",
-        "希望快速体验 AI 功能，无需复杂的配置和设置"
+        "国际关系研究者、分析师和记者需要实时监控全球地缘政治动态",
+        "金融分析师和投资者需要跟踪全球市场、股票、商品和加密货币的实时数据",
+        "企业和政府机构需要评估国家风险和基础设施安全",
+        "开发者和研究人员需要利用其开源 SDK 和 API 进行定制化开发",
+        "教育机构用于教学和演示全球事件和趋势"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "RitOnchain/awesome-claude-trading",
-      "lang": "Python",
-      "desc": "Curated list of awesome Claude trading resources.",
-      "stars": 2770,
-      "today": "",
-      "forks": 396,
-      "created": "2026-12-08",
-      "license": "NOASSERTION",
+      "repo": "MiniMax-AI/minimax-code",
+      "lang": "TypeScript",
+      "desc": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "stars": 2836,
+      "today": "200",
+      "forks": 354,
+      "created": "2026-06-01",
+      "license": "MIT",
       "topics": [
-        "algorithmic-trading",
-        "claude"
+        "coding-agents",
+        "harness",
+        "minimax"
       ],
-      "homepage": "https://x.com/RitOnchain",
-      "url": "https://github.com/RitOnchain/awesome-claude-trading",
-      "summary": "这是一个免费、开源的课程和工具包，带你从了解夏普比率开始，学习如何设计、测试并安全地运行系统化交易策略，所有内容都在 GitHub 内完成，每个页面都可以一键调用 Claude 作为导师、编码器和风险管理师。",
-      "judgment": "适合希望结合 AI 和量化交易学习的开发者、交易员和研究者，值得尝试但需注意实践验证。",
+      "homepage": "https://code.minimax.cn/about",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "summary": "MiniMax Code 是一个开源的智能编码工具，它将交互式终端编码代理与进程内智能运行时结合。用户可以通过终端 TUI、无头 CLI、TypeScript 和 Python SDKs、ACP 服务器以及 Bunny 多工作线协调器来使用它。它支持与 MiniMax 账户或 OpenAI、Anthropic、Google Gemini 等平台的 API 密钥配合使用，可以在交互式终端、CI 管道、Node.js 和 Python 应用程序或 ACP 编辑器中使用。",
+      "judgment": "如果你需要高效的、可扩展的智能编码工具，并且不介意其复杂性，那么 MiniMax Code 值得尝试。",
       "mechanics": [
-        "基于 GitHub 的协作式学习平台",
-        "集成 Claude AI 进行交互式学习和代码辅助",
-        "提供 7 阶段学习地图和 30 天学习计划",
-        "包含 44 种量化交易策略的详细解释",
-        "提供 13 个可运行的 Python 回测代码示例",
-        "使用 Claude Code 进行代码编写和调试",
-        "包含风险管理工具和指标",
-        "链接到 hft.md 进行数学和理论学习"
+        "QuickJS WebAssembly 工具编排 (`run_code`)",
+        "会话 `store` / `load` 和可重用脚本",
+        "缓存友好的自动压缩 (`compactionTriggerAt`)",
+        "多代理执行和并发侧问题 (`/btw`)",
+        "Bunny 协调器（预览版）的持久化工作状态日志",
+        "多模态输入和媒体预算管理",
+        "插件 V1 和钩子机制",
+        "OS 沙箱和远程 MCP OAuth"
       ],
       "scenarios": [
-        "量化交易初学者希望系统学习交易策略和风险管理",
-        "程序员希望了解量化交易并使用 AI 辅助开发",
-        "交易员希望学习量化策略的设计和回测方法",
-        "学生和研究人员希望结合理论和实践进行量化研究",
-        "开发者希望利用 Claude AI 提升量化交易代码开发效率"
+        "软件开发者需要在交互式环境中使用 AI 辅助编码",
+        "CI/CD 管道需要自动化代码生成和审查",
+        "需要将 AI 代理集成到 Node.js 或 Python 应用程序中",
+        "需要使用 ACP 编辑器进行高级代理编程"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "sai2fast/zword",
-      "lang": "Rust",
-      "desc": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
-      "stars": 1696,
+      "repo": "MiniMax-AI/MFlashKV",
+      "lang": "C++",
+      "desc": "",
+      "stars": 2805,
       "today": "",
-      "forks": 204,
-      "created": "2026-12-07",
-      "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "https://zword.to/",
-      "url": "https://github.com/sai2fast/zword",
-      "summary": "Zword 是一个逆向工程引擎，用于快速反编译可执行文件、库、固件和应用程序包，将其机器码转换为易于阅读的 C 语言伪代码，支持在终端或通过 MCP 服务器使用，提供函数、调用者、伪代码和原始字节证据。",
-      "judgment": "对于需要快速获取二进制文件功能和逻辑的 AI 代理或安全分析场景，Zword 是一个值得考虑的高效工具。",
-      "mechanics": [
-        "基于 Rust 开发，提供高性能二进制反编译能力",
-        "使用 MCP 服务器架构，允许多个 AI 代理共享分析资源",
-        "采用原生 MCP 协议，专为 AI 代理设计，支持快速查询和批量分析",
-        "通过执行验证机制，确保反编译结果的准确性，超过 300 个函数会被重新编译和执行",
-        "支持多种文件格式，包括 IPSWs、内核缓存、共享缓存、APKs、IPAs、磁盘映像和控制台包",
-        "提供高度可读的伪代码，减少 `goto` 语句、未知值和占位符名称"
-      ],
-      "scenarios": [
-        "AI 代理在安全分析、恶意软件研究或固件逆向工程中快速获取二进制文件的功能和逻辑",
-        "自动化安全测试和漏洞扫描，支持大规模二进制文件批量分析",
-        "在 CI/CD 流程中集成，用于快速检查软件更新和回归测试",
-        "取证分析，提供详细的反编译结果和原始字节证据"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "QwinkleTee/fastsh",
-      "lang": "Rust",
-      "desc": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
-      "stars": 1281,
-      "today": "",
-      "forks": 80,
-      "created": "2026-12-06",
+      "forks": 281,
+      "created": "2026-12-05",
       "license": "MIT",
       "topics": [],
       "homepage": "",
-      "url": "https://github.com/QwinkleTee/fastsh",
-      "summary": "fastsh 是一个用 Rust 编写的 Windows 原生命令运行器，它可以显著加速 AI 编码代理在 Windows 上的运行速度，通过将命令发送到一个单独运行的 `fastsh` 程序来避免每次命令都启动新的 shell 进程，从而消除了命令启动延迟和后台进程管道挂起问题，并提供内置命令、并行批处理执行和智能网络输出蒸馏功能，具体命令和工作流程包括使用 `run`、`run_batch` 和 `session` 等命令来执行和批处理命令，并通过 `smart_digest` 功能来智能地蒸馏网络输出。",
-      "judgment": "对于需要在 Windows 上运行 AI 编码代理并追求极致性能的用户，值得尝试和使用。",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "summary": "MFlashKV 是一个开源项目，允许加速器内核在 NVMe SSD 上读写 4 KiB 块。它通过创建 NVMe I/O 队列对，并在应用程序中组组请求，然后通过 CUDA 或 Ascend API 提交和完成批次来实现。工作流程包括在 SSD 主机上加载内核模块以接管 NVMe 控制器，然后在应用端使用 CUDA 或 Ascend API 进行读写操作。",
+      "judgment": "如果需要高性能 NVMe SSD 访问且硬件条件满足，值得参考学习",
       "mechanics": [
-        "单实例 shell 进程复用机制：避免每次命令都启动新的 shell 进程，减少启动延迟和资源消耗",
-        "即时命令完成通知机制：命令完成后立即返回输出，避免管道挂起问题",
-        "并行批处理执行机制：允许一次性发送多个独立命令，减少 LLM 通信开销",
-        "智能网络输出蒸馏机制：将大量网络输出压缩为结构化地图，降低 API 成本和上下文大小",
-        "本地缓存机制：缓存网络页面和命令输出，加速后续访问",
-        "严格的三种 MCP 工具设计：`run`、`run_batch`、`session`，简化客户端交互",
-        "本地性能监控面板：通过 `fastsh ui` 或 `fastsh stats` 查看性能提升和成本节约"
+        "NVMe SSD 4 KiB 块级访问",
+        "IoLink 机制，每个 IoLink 拥有一个 NVMe I/O 队列对",
+        "应用程序通过 CUDA 或 Ascend API 组组请求并提交到 NVMe 队列",
+        "GPU warp 驱动本地 NVMe 队列或 RoCEv2 RC 队列对",
+        "Linux 目标拥有控制器并导出其队列、数据槽和门铃",
+        "共享描述符数组在 mflashkv 中管理",
+        "CUDA 和 Ascend API 提供连接设置和内核启动"
       ],
       "scenarios": [
-        "AI 编码代理和开发工具在 Windows 平台上的使用，特别是在需要执行大量命令和工具调用的场景中",
-        "需要加速 AI 代理响应速度和提高开发效率的开发者和研究人员",
-        "使用 Antigravity、Claude Code、Claude Desktop 等集成开发环境的用户，以减少 API 调用次数和成本"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "Covex-Code/covex-neuron",
-      "lang": "Python",
-      "desc": "",
-      "stars": 1260,
-      "today": "",
-      "forks": 651,
-      "created": "2026-12-05",
-      "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/Covex-Code/covex-neuron",
-      "summary": "COVEX Neuron 是一个针对 AWS Trainium 优化的 vLLM-neuron 分支，通过 pip 安装并使用 Neuron SDK，提供比原版 vLLM-neuron 快至少 5% 的推理性能，支持多种大语言模型，并兼容 vLLM 的 API 和配置，可用于模型服务、推理加速等。",
-      "judgment": "如果使用 AWS Trainium 硬件且需要高性能推理，值得尝试 COVEX Neuron。",
-      "mechanics": [
-        "基于 AWS Trainium 硬件进行优化，利用 Neuron SDK 提供的推理加速能力",
-        "采用 tensor parallelism (TP)、sequence parallelism (SP) 等并行计算技术提升吞吐量",
-        "支持 BF16、FP8 等量化技术减少计算资源消耗",
-        "集成 paged KV cache、prefix caching 等缓存机制提高缓存效率",
-        "通过 torch.compile 和 compile cache 优化模型编译过程",
-        "支持连续批处理、流式输出等 serving 功能",
-        "兼容 vLLM 的 API 和配置，提供 OpenAI 兼容的推理接口"
-      ],
-      "scenarios": [
-        "在 AWS Trainium 硬件上部署大语言模型服务，如 API 服务、推理平台等",
-        "需要高性能推理的场景，如实时对话系统、内容生成等",
-        "对模型推理延迟和吞吐量有较高要求的场景，如云服务商提供模型即服务"
+        "需要高性能 NVMe SSD 访问的加速器应用",
+        "CUDA 或 Ascend 平台上的高性能计算和数据分析任务",
+        "需要绕过操作系统文件系统的低级存储操作"
       ],
       "readmeCN": ""
     }
@@ -236,19 +299,92 @@
     {
       "vendor": "Google",
       "model": "Nano Banana 3",
-      "releasedAt": "2026-12-09",
-      "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/",
+      "releasedAt": "2026-12-10",
+      "officialUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3",
       "openSourceUrl": "https://github.com/google-gemini",
       "license": "Apache-2.0",
-      "intro": "Nano Banana 3 brings precise creative control to your images",
-      "results": "Official announcement on December 9, 2026, introducing Nano Banana 3 with enhanced image generation and editing capabilities.",
-      "improvement": "Improved visual quality, typography, and multi-turn consistency compared to previous versions.",
+      "intro": "Nano Banana 3 是一个用于精确和智能图像生成和编辑的模型，基于 Gemini 平台。",
+      "results": "官方未公布具体的评测数据，但提到 Nano Banana 3 在视觉质量、排版和多轮一致性方面有改进。",
+      "improvement": "相比 previousModel，Nano Banana 3 在视觉质量、排版和多轮一致性方面有显著提升，能够更精确地生成和编辑图像。",
       "previousModel": "Nano Banana",
       "openSource": true,
       "coreModel": true,
       "minorVersion": false,
-      "evidence": "https://blog.google/innovation-and-ai/models-and-research/"
+      "evidence": "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3"
     }
   ],
-  "featured": []
+  "featured": [
+    {
+      "repo": "tiann/iDroid",
+      "lang": "C++",
+      "desc": "Open an app. You're in iOS.",
+      "stars": 3805,
+      "today": "0",
+      "forks": 492,
+      "created": "2026-12-09",
+      "license": "GPL-3.0",
+      "topics": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "homepage": "https://idroid.run/",
+      "url": "https://github.com/tiann/iDroid",
+      "featured": true,
+      "summary": "iDroid 是一个在 Android 手机上原生运行未经修改的 iOS 系统的应用程序，无需 Root 或刷机。它通过一个名为 `ikernel` 的程序代替苹果的 XNU 内核，直接在手机的 arm64 CPU 上运行 iOS，支持硬件加速图形、全屏触摸、手势、按键和声音，并允许安装 `.ipa` 应用程序。",
+      "judgment": "如果你是开发者或爱好者，且不介意许可风险和项目不稳定性，iDroid 值得尝试。",
+      "mechanics": [
+        "使用 `ikernel` 代替苹果的 XNU 内核，通过 `seccomp` 捕获并处理系统调用",
+        "每个 iOS 进程作为 Linux 进程运行在 Android 应用的沙盒内，通过共享内存共享内核状态",
+        "在支持的 GPU 上使用 Metal，通过 reims-vgpu 和 metal2vulkan 转换为 Vulkan 进行硬件加速渲染",
+        "直接将 Android 的显示、触摸、音量键和扬声器暴露给 iOS 作为其设备，无需模拟",
+        "从苹果服务器下载 iOS 固件（iOS 27.2.1 for iPhone 14）并在设备上准备"
+      ],
+      "scenarios": [
+        "开发者或爱好者希望在无需 Root 或刷机的条件下体验 iOS 系统和应用程序",
+        "需要进行 iOS 应用测试或开发，且没有可用的 Mac 或 iOS 设备",
+        "对 iOS 系统有浓厚兴趣，希望在 Android 设备上体验原生 iOS 生态"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "51bodila/quant-trading-math",
+      "lang": "Python",
+      "desc": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
+      "stars": 2173,
+      "today": "0",
+      "forks": 514,
+      "created": "2026-12-09",
+      "license": "MIT",
+      "topics": [
+        "algorithmic-trading",
+        "black-scholes",
+        "python",
+        "quant",
+        "quant-interview",
+        "quantitative-finance"
+      ],
+      "homepage": "https://quant-trading-math.fullist.dev",
+      "url": "https://github.com/51bodila/quant-trading-math",
+      "featured": true,
+      "summary": "这是一个开源的Python库，包含了量化交易机器人背后的全部数学知识，分为10个级别，涵盖50个公式和148个经过测试的Python函数，可用于任何交易系统，并提供面试问题的答案。",
+      "judgment": "如果你需要量化交易中的数学工具和函数，值得参考和使用。",
+      "mechanics": [
+        "基于数学公式的量化交易分析",
+        "包含10个级别的数学知识体系",
+        "提供50个核心公式的解释和应用",
+        "包含148个可直接使用的Python函数",
+        "每个公式都有对应的数学解释、应用场景和面试问题",
+        "所有公式都通过205个单元测试验证",
+        "使用numpy和scipy库进行计算"
+      ],
+      "scenarios": [
+        "量化交易开发者用于构建和优化交易机器人",
+        "量化交易研究员用于分析和测试交易策略",
+        "金融学生和从业者用于学习和理解量化交易数学原理",
+        "面试准备，用于复习和练习量化交易相关的数学知识"
+      ],
+      "readmeCN": ""
+    }
+  ]
 }
