@@ -351,6 +351,17 @@ async function translateModelReleaseFields(m) {
   return { ...m, results: results || originalResults, improvement: improvement || originalImprovement };
 }
 
+function hfBaseKey(r) {
+  let key = String(r.id || r.modelId || "").split("/").pop().toLowerCase(); if (!key) return "";
+  const template = /[-_.](?:comfy|comfyui|gguf|fp8|nf4|bf16|int8|int4|mxfp4|safetensors)$/;
+  const quantized = /[-_.](?:gguf|fp8|nf4|bf16|int8|int4|mxfp4)$/;
+  let prev;
+  do { prev = key; key = key.replace(template, ""); } while (key !== prev);
+  prev = ""; while (prev !== key) { prev = key; key = key.replace(quantized, ""); }
+  if (key.endsWith("-dev")) key = key.slice(0, -4); else if (key.endsWith("_dev")) key = key.slice(0, -4); else if (key.endsWith(".dev")) key = key.slice(0, -4);
+  return key;
+}
+
 function extractImageUrls(html, baseUrl, limit = 4) {
   const out = [];
   const seen = new Set();
@@ -407,6 +418,62 @@ async function scanModelReleases(day) {
     }
     out.exampleImages = exampleImages;
     translated.push(out);
+  }
+  return translated;
+}
+
+async function scanHFTrendingModels(limit = 8) {
+  if (!HAS_LLM) return [];
+  const api = await fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=100", { headers: UA, signal: AbortSignal.timeout(30000) });
+  if (!api.ok) throw new Error(`HF API HTTP ${api.status}`);
+  const raw = await api.json(); const groups = new Map();
+  const canonicalScore = (r) => Number(r.trendingScore || 0)
+    + (String(r.id || "").toLowerCase().endsWith("-dev") ? 1000 : 0)
+    - (/comfy|comfyui|gguf|fp8|nf4|quantized|turbo|uncensored/i.test(String(r.id || "")) ? 500 : 0)
+    + (r.library_name === "diffusers" ? 50 : 0);
+  for (const r of Array.isArray(raw) ? raw : []) {
+    const id = String(r.id || r.modelId || ""); if (!id || r.private) continue;
+    const key = hfBaseKey(r); if (!key) continue;
+    const tags = r.tags || []; const licenseTag = tags.find((t) => String(t).startsWith("license:"));
+    const license = r.cardData?.license_name || r.cardData?.license || (licenseTag ? String(licenseTag).slice(8) : "") || "";
+    const hasWeights = (r.siblings || []).some((s) => /\.(safetensors|bin|gguf|pt|pth|ckpt|onnx)$/i.test(String(s.rfilename || s)));
+    let group = groups.get(key); if (!group) { group = { key, rep: r, mergedRepos: [], score: canonicalScore(r), license: "", hasWeights: false }; groups.set(key, group); }
+    group.mergedRepos.push(id); group.score = Math.max(group.score, canonicalScore(r)); group.hasWeights ||= hasWeights; group.license ||= license;
+    if (canonicalScore(r) > canonicalScore(group.rep)) { group.rep = r; }
+  }
+  const top = [...groups.values()].filter((g) => g.hasWeights && g.license).sort((a, b) => b.score - a.score).slice(0, limit);   // 只汇总可获取 weights/source + license 的开放模型
+  const scraped = await Promise.all(top.map(async (g) => {
+    const repo = String(g.rep.id || g.rep.modelId || ""); let readme = "";
+    try { const res = await fetch(`https://huggingface.co/${repo}/resolve/main/README.md`, { headers: { ...UA, accept: "text/plain" }, signal: AbortSignal.timeout(20000) }); if (res.ok) readme = (await res.text()).slice(0, 9000); } catch {}
+    return `### ${repo}\nMerged templates/repositories: ${g.mergedRepos.join(", ")}\nPipeline: ${g.rep.pipeline_tag || ""}\nLicense: ${g.license}\nTrendingScore: ${g.rep.trendingScore ?? ""}\nDownloads: ${g.rep.downloads ?? ""}\nLikes: ${g.rep.likes ?? ""}\nREADME:\n${readme}`;
+  }));
+  const j = await askJSON(
+    "你是严谨的 Hugging Face 热门模型分析师。只依据用户提供的 HF API + 官方 model card/README，不用外部记忆，不猜测，不编造。用**中文**。" +
+    '输出 {"hfTrendingModels":[...]}。字段：model, vendor, pipelineTag, intro, results, improvement, previousModel, speed, quality, replacementAssessment, canReplaceMultimodal, faster, betterQuality, evidence。' +
+    "同一个模型的不同模板/量化/ComfyUI/GGUF/dev 等 repo 必须合并，不分开；modelRepo 名与模型名不要翻译；模型名保留原文。" +
+    "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，不编造；improvement=相比 previousModel 或之前核心版本最重要的核心进步；" +
+    "speed=有无官方速度/latency/throughput 证据，没有则明确说未公布；quality=质量效果；open source/weights + license 保留。" +
+    "replacementAssessment=是否能替换用户当前的多模态模型：指出适用场景；faster/betterQuality 只有与指定前代或当前 baseline 有官方证据才 true，否则 null；" +
+    "不能断言比用户当前模型更快/更好；除非 model card 有证据。精准把握每个模型核心；尤其 Ideogram 4.6 要抓住'在一张图上不断迭代编辑直到满足要求，每次只改要求的部分、其余保持不变，可把上一张作为下一张的输入，也可用一张或多张参考图'的核心差异。" +
+    "intro/results/improvement/replacementAssessment/speed/quality 全部中文；保留 model/repo/product/benchmark 名、数字、单位、license；不翻译 Nano Banana 3。没有可验证内容就说未公布，不凑数。",
+    scraped.join("\n\n").slice(0, 80000), 0.1,
+  );
+  const translated = [];
+  for (const m of (j?.hfTrendingModels || []).slice(0, limit)) {
+    const name = String(m.model || m.sourceRepo || "").trim(); if (!name) continue;
+    const group = [...groups.values()].find((g) => hfBaseKey({ id: String(m.sourceRepo || name) }) === g.key) || [...groups.values()].find((g) => g.mergedRepos.some((x) => x.toLowerCase().endsWith(String(name).toLowerCase())));
+    const repo = String(group?.rep?.id || m.sourceRepo || ""); const url = repo ? `https://huggingface.co/${repo}` : String(m.url || m.officialUrl || "https://huggingface.co/");
+    let out = await translateModelReleaseFields({ ...m, model: name });   // results + improvement
+    const keep = [name, m.vendor, m.previousModel, repo].filter(Boolean);
+    const intro = await translateCNKeepNames(String(m.intro || "").trim(), keep); const speed = await translateCNKeepNames(String(m.speed || "未公布").trim(), keep); const quality = await translateCNKeepNames(String(m.quality || "").trim(), keep); const replacementAssessment = await translateCNKeepNames(String(m.replacementAssessment || "").trim(), keep);
+    translated.push({
+      ...m, ...out, model: name, vendor: m.vendor || repo.split("/")[0] || "Hugging Face", sourceRepo: repo, url, officialUrl: url, openSourceUrl: url,
+      intro: intro || String(m.intro || name), speed: speed || "未公布", quality, replacementAssessment,
+      canReplaceMultimodal: typeof m.canReplaceMultimodal === "boolean" ? m.canReplaceMultimodal : null,
+      faster: typeof m.faster === "boolean" ? m.faster : null, betterQuality: typeof m.betterQuality === "boolean" ? m.betterQuality : null,
+      openSource: true, license: group?.license || m.license || "", mergedRepos: group?.mergedRepos || m.mergedRepos || (repo ? [repo] : []), pipelineTag: m.pipelineTag || group?.rep?.pipeline_tag || "",
+      sectionTitle: "HF 今日热门 · 开放模型",
+    });
   }
   return translated;
 }
@@ -607,6 +674,7 @@ for (const [i, r] of featured.entries()) {
 // ---- 纯计算部分：不需要模型 ----
 const day = new Date().toISOString().slice(0, 10);
 const modelReleases = await scanModelReleases(day).catch((e) => { process.stderr.write(`[大模型发布] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; });
+const hfTrendingModels = await scanHFTrendingModels(8).catch((e) => { process.stderr.write(`[HF热门模型] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; });
 const num = (r) => +(String(r.today ?? "").replace(/,/g, "")) || 0;
 const total = repos.reduce((s, r) => s + num(r), 0);
 const maxed = repos.filter((r) => num(r) >= 2000);
@@ -694,6 +762,7 @@ writeFileSync(join(ROOT, "reports", "latest.json"), JSON.stringify({
     readmeCN: notes[i]?.readmeCN || "",
   })),
   modelReleases,   // 大厂核心大模型：仅当天、已官宣开源、非小版本；无符合则空
+  hfTrendingModels,   // HF 今日热门开放模型：同模型模板合并；中文 intro/results/improvement/替代评估
   // 「新晋潜力」板块：从0快速增长、还没上日榜的新仓库（放文章最后）
   featured: featured.map((r, i) => ({
     ...r,

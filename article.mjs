@@ -466,12 +466,13 @@ function modelSection(m, i) {
   <p style="margin:0 0 12px;font-size:13px;font-weight:800;color:#1a1a1a;line-height:1.4">
     <span style="display:inline-block;line-height:26px;text-align:center;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background-color:#e07ad8;background-image:linear-gradient(135deg,#ff9ad5,#c77dff);color:#fff;font-size:13px;font-weight:900;vertical-align:middle;margin-right:8px">${String(i + 1).padStart(2, "0")}</span>
     <span style="vertical-align:middle;margin-right:8px">🚀 ${esc(m.model)}</span>
-    <span style="color:#c9a0d6;font-weight:500;font-size:12px;vertical-align:middle">${esc(m.vendor)} · 核心大模型 · 今日开源</span>
+    <span style="color:#c9a0d6;font-weight:500;font-size:12px;vertical-align:middle">${esc(m.vendor)} · ${esc(m.sectionTitle || "核心大模型 · 今日开源")}</span>
   </p>
   <div data-block="model-lead-${i}" style="margin:0 0 4px"><p ${p}>${md(m.intro)}</p></div>
   <div data-block="model-case-${i}" style="margin:0 0 12px;padding:12px 14px;background-color:#fdf3fb;border:1px solid #ffe0f3;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("效果")}${md(m.results)}</div>
   ${(m.exampleImages || []).slice(0, 4).map((img) => `<div style="margin:0 0 12px"><img src="${esc(img.url)}" alt="${esc(img.alt || "官方示例图")}" style="max-width:100%;display:block;border-radius:10px;margin:0 auto;box-shadow:0 4px 16px rgba(16,24,40,.08)" /><p style="margin:4px 0 0;font-size:22px;line-height:1.5;color:#9a9a9a;text-align:center">${esc(img.alt || "官方示例图")}</p></div>`).join("")}
   <div data-block="model-core-${i}" style="margin:0 0 12px;padding:12px 14px;background-color:#f6f2ff;border:1px solid #e6dbff;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("相比之前核心进步")}${md(m.improvement + (m.previousModel ? `（对比：${m.previousModel}）` : ""))}</div>
+  ${(m.speed || m.quality || m.replacementAssessment || m.canReplaceMultimodal != null || m.faster != null || m.betterQuality != null || (m.mergedRepos && m.mergedRepos.length > 1)) ? `<div data-block="model-replace-${i}" style="margin:0 0 12px;padding:12px 14px;background-color:#fbf3ff;border:1px solid #e6dbff;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("能否替代当前多模态")}${md([m.replacementAssessment, m.speed ? `速度：${m.speed}` : "", m.quality ? `质量：${m.quality}` : "", `开源：${m.openSource ? "是" : "否"}`, `更快：${m.faster == null ? "未证明" : (m.faster ? "是" : "否")}`, `质量更好：${m.betterQuality == null ? "未证明" : (m.betterQuality ? "是" : "否")}`, m.mergedRepos?.length > 1 ? `已合并同模型模板：${m.mergedRepos.join("、")}` : ""].filter(Boolean).join("；"))}</div>` : ""}
   <div data-block="model-source-${i}" style="margin:0;padding:12px 14px;background-color:#fff4f2;border:1px solid #ffded8;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("来源 / 开源")}${source}</div>
 </div>`;
 }
@@ -479,6 +480,7 @@ function modelSection(m, i) {
 function buildHTML(data, cidMap) {
   const { day, repos: allRepos } = data;
   const modelReleases = data.modelReleases || [];
+  const hfTrendingModels = data.hfTrendingModels || [];
   // 挂件：头部固定 5.png，文末每次从其余几张随机
   // 日榜按原顺序罗列，不做周榜沉底/去重
   const repos = allRepos;
@@ -493,6 +495,7 @@ function buildHTML(data, cidMap) {
     return parts.join("");
   })();
   const modelSections = modelReleases.map((m, i) => modelSection(m, i)).join("");
+  const hfSections = hfTrendingModels.map((m, i) => modelSection(m, i)).join("");
 
   // 文首总览表：一chart表把今天的推荐直接铺开，oneliner 缺了就退回 trending 摘要/官方简介
   const ths = `padding:8px 6px;background-color:#f7f8fa;color:#5a6472;font-size:9px;font-weight:600;letter-spacing:.5px`;
@@ -557,7 +560,7 @@ ${top ? `<div data-block="top" style="background-color:#e07ad8;background-image:
   <div style="display:inline-block;background-color:rgba(255,255,255,.2);border-radius:20px;padding:5px 16px;font-size:23px;font-weight:700">今日 ${fmtStars(top.today)} · 总 ${(top.stars || 0).toLocaleString()} ★</div>
 </div>` : ""}
 
-${sections}${modelSections}
+${sections}${modelSections}${hfSections}
 
 ${(data.featured && data.featured.length) ? `
 <div style="margin:0 0 34px;padding:22px 20px;background-color:#f8f1fb;background-image:linear-gradient(135deg,#fdf3fb,#eef6ff);border-radius:18px;border:2px solid #f3d9ff">
@@ -744,6 +747,24 @@ function buildDocx(data, cidMap) {
       children.push(para(`官方：${m.officialUrl}`, { color: "576B95", size: 19, after: 40 }));
       children.push(para(`开源：${m.openSourceUrl}`, { color: "576B95", size: 19, after: 40 }));
       children.push(para(`License：${clean(m.license)}`, { color: "576B95", size: 19, after: 200 }));
+    });
+  }
+
+  // HF 今日热门开放模型（同模型模板合并；只加内容，空数组不改变原 docx）
+  const hfModels = (data.hfTrendingModels || []).filter((m) => m && m.model);
+  if (hfModels.length) {
+    children.push(para("🚀 HF 今日热门 · 开放模型", { bold: true, size: 26, color: "9B6CFF", before: 320, after: 100 }));
+    hfModels.forEach((m, i) => {
+      children.push(para(`${String(i + 1).padStart(2, "0")} ${m.vendor || ""} · ${m.model}`, { bold: true, size: 26, color: "C77DFF", before: 220, after: 60 }));
+      children.push(para(clean(m.intro)));
+      if (m.results) children.push(para(`效果：${clean(m.results)}`));
+      if (m.improvement) children.push(para(`相比之前核心进步：${clean(m.improvement + (m.previousModel ? `（对比：${m.previousModel}）` : ""))}`));
+      children.push(para(`能否替代当前多模态：${clean(m.replacementAssessment || "未证明；需按你的任务实测")}`));
+      children.push(para(`速度：${clean(m.speed || "未公布")}`, { color: "576B95", size: 19, after: 40 }));
+      if (m.quality) children.push(para(`质量：${clean(m.quality)}`, { color: "576B95", size: 19, after: 40 }));
+      children.push(para(`开源：${m.openSource ? "是" : "否"} · 更快：${m.faster == null ? "未证明" : (m.faster ? "是" : "否")} · 质量更好：${m.betterQuality == null ? "未证明" : (m.betterQuality ? "是" : "否")}${m.license ? ` · License：${m.license}` : ""}`, { color: "576B95", size: 19, after: 40 }));
+      if (m.mergedRepos?.length > 1) children.push(para(`已合并同模型模板：${m.mergedRepos.join("、")}`, { color: "576B95", size: 18, after: 40 }));
+      if (m.officialUrl || m.url || m.openSourceUrl) children.push(para(`地址：${m.officialUrl || m.url || m.openSourceUrl}`, { color: "576B95", size: 19, after: 200 }));
     });
   }
 
