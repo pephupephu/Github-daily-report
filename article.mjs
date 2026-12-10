@@ -470,6 +470,7 @@ function modelSection(m, i) {
   </p>
   <div data-block="model-lead-${i}" style="margin:0 0 4px"><p ${p}>${md(m.intro)}</p></div>
   <div data-block="model-case-${i}" style="margin:0 0 12px;padding:12px 14px;background-color:#fdf3fb;border:1px solid #ffe0f3;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("效果")}${md(m.results)}</div>
+  ${(m.exampleImages || []).slice(0, 4).map((img) => `<div style="margin:0 0 12px"><img src="${esc(img.url)}" alt="${esc(img.alt || "官方示例图")}" style="max-width:100%;display:block;border-radius:10px;margin:0 auto;box-shadow:0 4px 16px rgba(16,24,40,.08)" /><p style="margin:4px 0 0;font-size:22px;line-height:1.5;color:#9a9a9a;text-align:center">${esc(img.alt || "官方示例图")}</p></div>`).join("")}
   <div data-block="model-core-${i}" style="margin:0 0 12px;padding:12px 14px;background-color:#f6f2ff;border:1px solid #e6dbff;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("相比之前核心进步")}${md(m.improvement + (m.previousModel ? `（对比：${m.previousModel}）` : ""))}</div>
   <div data-block="model-source-${i}" style="margin:0;padding:12px 14px;background-color:#fff4f2;border:1px solid #ffded8;border-radius:12px;font-size:26px;line-height:1.9;color:#3a3a3a">${tag("来源 / 开源")}${source}</div>
 </div>`;

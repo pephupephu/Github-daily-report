@@ -317,19 +317,56 @@ function validModelRelease(m, day) {
   return true;
 }
 
+const hasCN = (s) => /[\u4e00-\u9fa5]/.test(String(s || ""));
+
+async function translateCNKeepNames(text, keepNames = []) {
+  let source = String(text || "").trim(); if (!source) return "";
+  const keep = [...new Set(keepNames.filter(Boolean).map(String))].sort((a, b) => b.length - a.length);
+  const saved = [];
+  for (const name of keep) {
+    const token = `__KEEP_${saved.length}__`;
+    if (!source.includes(name)) continue;
+    source = source.split(name).join(token); saved.push([token, name]);
+  }
+  let out = await translate(source).catch(() => "");
+  for (const [token, name] of saved) out = out.split(token).join(name);
+  return out.trim();
+}
+
 async function translateModelReleaseFields(m) {
+  const originalResults = String(m.results || "").trim();
+  const originalImprovement = String(m.improvement || "").trim();
+  const keepNames = [m.model, m.previousModel, m.vendor, "Nano Banana 3", "MiniMax M4", "Opus 5.5", "Fable 5", "DeepSeek", "Moonshot AI", "Kimi", "月之暗面"];
   const j = await askJSON(
     "把用户提供的 results（效果）与 improvement（相比之前核心进步）**内容**翻译成自然中文。" +
     "不翻译/不改名模型名、仓库名、产品名、benchmark 名、Nano Banana 3、MiniMax M4、Opus 5.5、Fable 5；" +
     "保留数字、百分比、单位、指标名；不编造；原文已中文也可润色中文但不改事实。" +
     '输出 {"results":"中文效果","improvement":"中文核心进步"}。',
-    JSON.stringify({ results: m.results || "", improvement: m.improvement || "" }), 0.1,
+    JSON.stringify({ results: originalResults, improvement: originalImprovement }), 0.1,
   ).catch(() => null);
-  return {
-    ...m,
-    results: String(j?.results || m.results || "").trim(),
-    improvement: String(j?.improvement || m.improvement || "").trim(),
-  };
+  let results = String(j?.results || "").trim();
+  let improvement = String(j?.improvement || "").trim();
+  if (!hasCN(results)) results = await translateCNKeepNames(originalResults, keepNames);
+  if (!hasCN(improvement)) improvement = await translateCNKeepNames(originalImprovement, keepNames);
+  return { ...m, results: results || originalResults, improvement: improvement || originalImprovement };
+}
+
+function extractImageUrls(html, baseUrl, limit = 4) {
+  const out = [];
+  const seen = new Set();
+  for (const match of String(html || "").matchAll(/<img\b[^>]*>/gi)) {
+    const tag = match[0];
+    const attr = (name) => ((tag.match(new RegExp(`${name}="([^"]*)"`, "i")) || [])[1] || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+    const raw = attr("src") || attr("data-src"); if (!raw || raw.startsWith("data:")) continue;
+    let url; try { url = new URL(raw, baseUrl).href; } catch { continue; }
+    const hay = `${url} ${attr("alt")} ${attr("class")}`.toLowerCase();
+    if (!/^https?:\/\//.test(url) || /\.svg(?:\?|$)/.test(url)) continue;
+    if (/logo|nav__|nav-|footer|card__img|fill-300x300|super-g|uni-article-hero|uni-article-card/.test(hay)) continue;
+    if (seen.has(url)) continue; seen.add(url);
+    out.push({ url, alt: attr("alt") || attr("title") || "官方示例图", sourceUrl: baseUrl });
+    if (out.length >= limit) break;
+  }
+  return out;
 }
 
 async function scanModelReleases(day) {
@@ -357,7 +394,20 @@ async function scanModelReleases(day) {
     const key = `${vendorOf(m).name}:${m.model}`.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true;
   }).slice(0, 5);
   const translated = [];
-  for (const m of releases) translated.push(await translateModelReleaseFields(m));
+  for (const m of releases) {
+    let exampleImages = [];
+    try {
+      const res = await fetch(m.officialUrl, { headers: UA, signal: AbortSignal.timeout(20000) });
+      if (res.ok) exampleImages = extractImageUrls(await res.text(), m.officialUrl, 4);
+    } catch {}
+    const out = await translateModelReleaseFields(m);
+    for (const img of exampleImages) {
+      const alt = img.alt && img.alt !== "官方示例图" ? await translateCNKeepNames(img.alt, [m.model]) : img.alt;
+      img.alt = alt || img.alt || "官方示例图";
+    }
+    out.exampleImages = exampleImages;
+    translated.push(out);
+  }
   return translated;
 }
 
