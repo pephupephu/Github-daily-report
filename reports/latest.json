@@ -4,293 +4,187 @@
   "mode": "自备 key（2 个轮换）",
   "repos": [
     {
-      "repo": "forcedotcom/sf-skills",
+      "repo": "langbot-app/LangBot",
       "lang": "Python",
-      "desc": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
-      "stars": 1262,
-      "today": "4",
-      "forks": 425,
-      "created": "2025-11-07",
+      "desc": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "stars": 21344,
+      "today": "845",
+      "forks": 1995,
+      "created": "2022-12-07",
       "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/forcedotcom/sf-skills",
-      "summary": "这是一个 Salesforce 代理技能和插件库，用于构建应用程序。它包含针对 Agentforce 代理、Lightning 应用、Flow、Apex、SOQL、Lightning Web Components (LWC)、UI bundles、对象和字段、权限集等相关领域的技能。通过命令行工具如 Claude Code 或 Codex CLI，可以自然语言请求生成 Salesforce 应用，并支持多种 AI 工具。",
-      "judgment": "适合 Salesforce 开发者快速构建应用，但需接受高频变更和客户端限制，谨慎参考。",
-      "mechanics": [
-        "Agent Skills 规范：遵循开放标准，将可执行工作流、脚本和参考材料打包成自包含目录。",
-        "Model Context Protocol (MCP)：插件与 AI 工具交互的核心协议，用于传递上下文信息。",
-        "插件化架构：通过插件如 Salesforce Development 插件，捆绑技能与构建、测试、部署等能力。",
-        "目录驱动工作流：每个技能以目录形式组织，包含指令、脚本、文档和资源。",
-        "动态更新机制：Agentforce Vibes 自动安装和更新技能，插件支持命令、钩子等扩展功能。",
-        "命令行集成：支持 Claude Code、Codex CLI 等工具，通过终端实现应用开发全流程。",
-        "样本应用同步：samples 目录跟踪 npm 包，提供 React 等技术的示例应用模板。"
-      ],
-      "scenarios": [
-        "Salesforce 开发者：构建 Lightning 应用、Flow 或 Apex 代码，通过自然语言指导开发。",
-        "AI 工具用户：集成 Claude Code、Codex 或 Cursor 等 AI 工具，实现自动化 Salesforce 应用生成。",
-        "Agentforce 用户：技能自动安装并优化适配，快速构建面向代理的应用程序。",
-        "企业开发团队：利用社区贡献的技能，加速 Salesforce 应用的定制和部署流程。"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "NousResearch/hermes-agent",
-      "lang": "Python",
-      "desc": "The agent that grows with you",
-      "stars": 269955,
-      "today": "376",
-      "forks": 61639,
-      "created": "2025-07-22",
-      "license": "NOASSERTION",
-      "topics": [
-        "ai",
-        "ai-agent",
-        "ai-agents",
-        "anthropic",
-        "chatgpt",
-        "claude",
-        "claude-code",
-        "codex"
-      ],
-      "homepage": "https://hermesagent.com",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "summary": "Hermes Agent 是一个自改进的 AI 代理，它能够从经验中学习并创建技能，在使用过程中改进它们，并持续地巩固知识。它支持多种 LLM 模型，并能在 Telegram、Discord、Slack 等平台上运行，提供全功能的终端界面和跨平台对话连续性。",
-      "judgment": "如果你需要强大的自改进 AI 代理和跨平台对话连续性，值得尝试 Hermes Agent。",
-      "mechanics": [
-        "内置学习循环，能够从经验中创建和改进技能",
-        "支持多种 LLM 模型，可通过命令切换",
-        "跨平台对话连续性，支持 Telegram、Discord 等平台",
-        "全功能的终端界面，支持多行编辑、命令自动完成等",
-        "自主技能创建和改进，使用 FTS5 会话搜索和 LLM 摘要",
-        "支持并行工作流，可创建隔离的子代理",
-        "支持服务器less 持久化，降低运行成本",
-        "支持多种终端后端，包括 Docker、SSH、Modal 等"
-      ],
-      "scenarios": [
-        "研究人员和开发者，用于自动化任务和数据分析",
-        "需要跨平台对话连续性的用户，如客服和聊天机器人开发者",
-        "需要自改进 AI 助手的用户，如教育和技术支持"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "hindsightai/hindsight",
-      "lang": "Python",
-      "desc": "Hindsight: Agent Memory That Learns",
-      "stars": 69205,
-      "today": "2236",
-      "forks": 8336,
-      "created": "2025-10-30",
-      "license": "MIT",
-      "topics": [
-        "agentic-ai",
-        "agents",
-        "ai-memory",
-        "memory"
-      ],
-      "homepage": "https://hindsight.ai/oss",
-      "url": "https://github.com/hindsightai/hindsight",
-      "summary": "Hindsight 是一个智能体记忆系统，旨在创建能够随时间学习的更智能的代理。它不仅存储对话历史，还专注于让代理学习。用户可以通过启动服务器并连接客户端来使用它，执行保留（存储信息）、召回（搜索记忆）和反思（生成情境感知响应）等操作，支持多种大型语言模型（LLM）提供商。",
-      "judgment": "如果你需要构建一个能够学习并具有长期记忆能力的智能体，Hindsight 是一个值得考虑的开源解决方案。",
-      "mechanics": [
-        "使用 PostgreSQL 作为后端数据库存储记忆数据",
-        "支持多种 LLM 提供商，包括 OpenAI、Anthropic、Ollama 等，通过环境变量配置",
-        "提供三种核心操作：保留（retain）、召回（recall）和反思（reflect）",
-        "通过 mental models 和 pages 实现记忆的组织和管理",
-        "支持多种部署方式，包括 Docker、Kubernetes、bare metal 和 Hindsight Cloud",
-        "提供 RESTful API 和多种客户端库支持多种编程语言"
-      ],
-      "scenarios": [
-        "在对话式 AI 系统中，用于增强智能体的记忆和学习能力",
-        "在多轮对话中，帮助智能体更好地理解和回应用户的查询",
-        "在编程辅助工具中，用于存储和检索代码相关的上下文信息",
-        "在需要长期记忆和情境感知的应用中，如智能客服、虚拟助手等"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "XiaomingX/ai-money-maker-handbook",
-      "lang": "CSS",
-      "desc": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
-      "stars": 10630,
-      "today": "1193",
-      "forks": 964,
-      "created": "2024-11-12",
-      "license": "Apache-2.0",
-      "topics": [
-        "awesome",
-        "jobleap"
-      ],
-      "homepage": "https://mp.jobleap4u.com/",
-      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
-      "summary": "这是一个关于利用AI进行副业赚钱的指南，提供了多种AI副业项目的思路、方法和资源，包括内容创作、工具开发、自动化流程、自媒体运营等，旨在帮助用户通过AI技术赚取额外收入。",
-      "judgment": "值得尝试，但需结合自身技能和市场情况，谨慎选择合适的AI副业方向。",
-      "mechanics": [
-        "AI内容生成与自动化：利用AI工具进行内容创作、视频制作、图片生成、文案撰写等。",
-        "API聚合与服务：聚合各类AI API，提供便捷的AI服务或开发垂类AI工具。",
-        "SaaS化模式：将AI技术应用于特定行业或开发痛点，提供SaaS解决方案。",
-        "自媒体运营：利用AI脚本、虚拟人直播等技术进行视频内容创作和直播。",
-        "模型训练与定制：为客户进行AI模型训练，提供定制化的AI解决方案。",
-        "开源与社区建设：通过开源项目吸引流量，建立社区，提升影响力。",
-        "跨境与出海策略：针对国外市场，提供符合当地需求的产品和服务。",
-        "数据变现：售卖AI整理的高价值行业数据包，提供利基数据服务。",
-        "AI咨询与顾问：为企业提供AI降本增效的方案咨询与工具部署服务。"
-      ],
-      "scenarios": [
-        "内容创作者和自媒体运营者：利用AI提高内容创作效率，拓展内容形式。",
-        "程序员和开发者：开发垂类AI工具、插件或SaaS产品，提供技术解决方案。",
-        "企业顾问和咨询师：为企业提供AI转型和降本增效的咨询服务。",
-        "创业者和小型企业：利用AI技术降低成本，提高效率，开拓新市场。",
-        "个人开发者：通过开发AI相关工具或服务，实现个人副业和收入增长。"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "zed-industries/gpui",
-      "lang": "Rust",
-      "desc": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
-      "stars": 4157,
-      "today": "918",
-      "forks": 101,
-      "created": "2022-06-20",
-      "license": "NOASSERTION",
-      "topics": [
-        "cross-platform",
-        "desktop",
-        "framework",
-        "gpu",
-        "gpu-acceleration",
-        "gpui",
-        "gui",
-        "mobile"
-      ],
-      "homepage": "https://gpui.rs/",
-      "url": "https://github.com/zed-industries/gpui",
-      "summary": "GPUI 是一个基于 Rust 的 GPU 加速开源 UI 框架，结合了即时模式和保留模式，支持 macOS、Windows、Linux 和 WebAssembly（实验性支持 iOS），通过 Rust 代码调用 GPU 绘制 API 实现高性能渲染，并提供类似 Tailwind 的样式系统和类似 React 的声明式视图构建方式。",
-      "judgment": "适合追求高性能和现代 UI 架构的 Rust 开发者，但需接受预发布的不稳定性",
-      "mechanics": [
-        "GPU 加速渲染：利用 Metal、DirectX 11、wgpu 等图形 API 进行硬件加速绘图",
-        "声明式视图：通过更新 Rust 结构体并调用 `cx.notify()` 来触发 UI 更新，无需虚拟 DOM",
-        "保留模式：在内存中维护 UI 树结构，提高重绘效率",
-        "即时模式：直接根据状态变化进行绘制，适用于动态交互场景",
-        "Flexbox 布局：支持类似 Tailwind 的样式系统，通过 Rust 方法调用定义布局和样式",
-        "异步处理：内置异步任务处理机制，支持非阻塞 UI 操作",
-        "跨平台支持：原生运行于多操作系统，并通过 WebAssembly 支持浏览器环境"
-      ],
-      "scenarios": [
-        "需要高性能图形渲染的桌面应用开发",
-        "追求流畅用户体验的跨平台桌面和 Web 应用",
-        "希望使用 Rust 构建现代 UI 界面的开发者",
-        "Zed 和 Delta 项目开发者或需要类似架构的应用"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "koala73/worldmonitor",
-      "lang": "TypeScript",
-      "desc": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
-      "stars": 92057,
-      "today": "104",
-      "forks": 14416,
-      "created": "2026-01-08",
-      "license": "AGPL-3.0",
       "topics": [
         "agent",
-        "ai",
-        "dashboard",
-        "gemini-cli-extension",
-        "geopolitics",
-        "mcp",
-        "mcp-server",
-        "monitoring"
+        "coze",
+        "deepseek",
+        "dify",
+        "dingtalk",
+        "discord",
+        "feishu",
+        "kook"
       ],
-      "homepage": "https://www.worldmonitor.app",
-      "url": "https://github.com/koala73/worldmonitor",
-      "summary": "World Monitor 是一个开源的实时全球情报仪表板，它集成了地缘政治监控、基础设施追踪、新闻聚合、市场分析和国家风险评估等功能，用户可以通过网页、桌面应用或终端界面访问这些信息，并支持多种语言和定制化视图。",
-      "judgment": "适合需要实时全球情报监控和定制化分析的个人和机构，但需注意开源许可和数据源限制",
+      "homepage": "https://space.langbot.app/cloud",
+      "url": "https://github.com/langbot-app/LangBot",
+      "summary": "LangBot 是一个开源的生产级平台，用于构建 AI 驱动的即时消息机器人。它可以将大型语言模型（LLMs）连接到任何聊天平台，使用户能够创建可以对话、执行任务并集成到现有工作流程中的智能代理。它支持多轮对话、工具调用、多模态支持、流式输出，并内置 RAG（知识库），与 Dify、Coze、n8n、Langflow 等深度集成。用户可以通过可视化的工作流编辑器快速构建、调试和部署 AI 机器人到 Slack、Discord、Telegram、WeChat 等平台。",
+      "judgment": "对于需要快速构建和部署多平台 AI 聊天机器人的开发者或企业来说，LangBot 是一个值得考虑的选择。",
       "mechanics": [
-        "使用 AI 技术对全球新闻进行聚合和摘要生成",
-        "结合 globe.gl 和 deck.gl 构建 3D 和 2D 地图引擎，实现统一的地图图层管理",
-        "通过 Ollama 本地运行 AI 功能，无需外部 API 密钥",
-        "提供 Country Instability Index (CII) 实时评分和趋势分析",
-        "支持跨多个数据流（军事、经济、灾害等）进行关联分析",
-        "采用 Tauri 技术开发跨平台的桌面应用",
-        "提供多种功能模块和视图（如技术、金融、商品等）的定制化",
-        "支持多语言界面和 RTL 文本方向布局"
+        "基于 Python 的多平台支持架构，能够统一管理 Discord、Telegram、Slack、LINE、QQ、WeChat 等多个聊天平台",
+        "工作流编排机制，允许用户通过可视化界面创建和部署复杂的工作流程",
+        "插件生态系统，支持 MCP 协议，提供数百种插件和事件驱动架构",
+        "多管道架构，支持不同场景下的多机器人部署和综合监控",
+        "集成的 LLM 集成机制，支持 OpenAI、Anthropic、DeepSeek、Google Gemini 等多种大型语言模型",
+        "生产级功能，包括访问控制、速率限制、敏感词过滤、全面监控和异常处理",
+        "Web 管理面板，提供直观的浏览器界面进行配置、管理和监控"
       ],
       "scenarios": [
-        "国际关系研究者、分析师和记者需要实时监控全球地缘政治动态",
-        "金融分析师和投资者需要跟踪全球市场、股票、商品和加密货币的实时数据",
-        "企业和政府机构需要评估国家风险和基础设施安全",
-        "开发者和研究人员需要利用其开源 SDK 和 API 进行定制化开发",
-        "教育机构用于教学和演示全球事件和趋势"
+        "企业级应用，用于构建内部沟通和自动化流程的智能机器人",
+        "开发者社区，用于快速开发和部署多平台 AI 聊天机器人",
+        "教育机构，用于教学和实验 AI 机器人的构建和集成",
+        "个人用户，用于创建和管理个人或小型的智能聊天机器人"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "MiniMax-AI/minimax-code",
-      "lang": "TypeScript",
-      "desc": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-      "stars": 2836,
-      "today": "200",
-      "forks": 354,
-      "created": "2026-06-01",
-      "license": "MIT",
-      "topics": [
-        "coding-agents",
-        "harness",
-        "minimax"
-      ],
-      "homepage": "https://code.minimax.cn/about",
-      "url": "https://github.com/MiniMax-AI/minimax-code",
-      "summary": "MiniMax Code 是一个开源的智能编码工具，它将交互式终端编码代理与进程内智能运行时结合。用户可以通过终端 TUI、无头 CLI、TypeScript 和 Python SDKs、ACP 服务器以及 Bunny 多工作线协调器来使用它。它支持与 MiniMax 账户或 OpenAI、Anthropic、Google Gemini 等平台的 API 密钥配合使用，可以在交互式终端、CI 管道、Node.js 和 Python 应用程序或 ACP 编辑器中使用。",
-      "judgment": "如果你需要高效的、可扩展的智能编码工具，并且不介意其复杂性，那么 MiniMax Code 值得尝试。",
-      "mechanics": [
-        "QuickJS WebAssembly 工具编排 (`run_code`)",
-        "会话 `store` / `load` 和可重用脚本",
-        "缓存友好的自动压缩 (`compactionTriggerAt`)",
-        "多代理执行和并发侧问题 (`/btw`)",
-        "Bunny 协调器（预览版）的持久化工作状态日志",
-        "多模态输入和媒体预算管理",
-        "插件 V1 和钩子机制",
-        "OS 沙箱和远程 MCP OAuth"
-      ],
-      "scenarios": [
-        "软件开发者需要在交互式环境中使用 AI 辅助编码",
-        "CI/CD 管道需要自动化代码生成和审查",
-        "需要将 AI 代理集成到 Node.js 或 Python 应用程序中",
-        "需要使用 ACP 编辑器进行高级代理编程"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "MiniMax-AI/MFlashKV",
-      "lang": "C++",
-      "desc": "",
-      "stars": 2805,
+      "repo": "atomsprout/vphone-windows",
+      "lang": "Swift",
+      "desc": "Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan.",
+      "stars": 1724,
       "today": "",
-      "forks": 281,
-      "created": "2026-12-05",
-      "license": "MIT",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/MiniMax-AI/MFlashKV",
-      "summary": "MFlashKV 是一个开源项目，允许加速器内核在 NVMe SSD 上读写 4 KiB 块。它通过创建 NVMe I/O 队列对，并在应用程序中组组请求，然后通过 CUDA 或 Ascend API 提交和完成批次来实现。工作流程包括在 SSD 主机上加载内核模块以接管 NVMe 控制器，然后在应用端使用 CUDA 或 Ascend API 进行读写操作。",
-      "judgment": "如果需要高性能 NVMe SSD 访问且硬件条件满足，值得参考学习",
+      "forks": 177,
+      "created": "2026-12-06",
+      "license": "NOASSERTION",
+      "topics": [
+        "arm64",
+        "emulator",
+        "ios",
+        "iphone",
+        "metal",
+        "qemu",
+        "reverse-engineering",
+        "tcg"
+      ],
+      "homepage": "https://atomsprout.com/vphone-windows/",
+      "url": "https://github.com/atomsprout/vphone-windows",
+      "summary": "vphone-windows 可以在 Windows 上的一个窗口中运行完整的 iOS 系统作为普通应用，屏幕通过主机 GPU 渲染。它使用 QEMU 模拟一个虚拟 iPhone，并通过 Vulkan 将 GPU 渲染输出到 Windows。用户可以通过鼠标和键盘与虚拟 iPhone 交互，并可以打开和关闭应用、调整窗口大小、截屏等。",
+      "judgment": "早期版本，性能和稳定性不佳，但功能完整，适合尝鲜和初步测试。",
       "mechanics": [
-        "NVMe SSD 4 KiB 块级访问",
-        "IoLink 机制，每个 IoLink 拥有一个 NVMe I/O 队列对",
-        "应用程序通过 CUDA 或 Ascend API 组组请求并提交到 NVMe 队列",
-        "GPU warp 驱动本地 NVMe 队列或 RoCEv2 RC 队列对",
-        "Linux 目标拥有控制器并导出其队列、数据槽和门铃",
-        "共享描述符数组在 mflashkv 中管理",
-        "CUDA 和 Ascend API 提供连接设置和内核启动"
+        "使用 QEMU 的 TCG JIT 将 arm64 指令翻译成 x86-64 指令以模拟 iOS CPU。",
+        "通过 `apple-gfx` 设备、reims-vgpu、metal2vulkan 技术，将 GPU 渲染输出到 Windows 的 Vulkan 驱动。",
+        "使用 SDL3 库创建窗口，并通过 USB 触摸和键盘进行输入。",
+        "使用 vphone-linux 的 `create-vm.sh` 脚本创建 iOS 虚拟机镜像，但镜像创建仍需在 WSL2 中完成。",
+        "通过 virtio 声音设备在主机端播放 iOS 的声音。",
+        "提供一个命令行工具 `vphone.cmd` 用于启动、停止和管理虚拟 iPhone。",
+        "支持自动检查更新和手动检查更新功能。"
       ],
       "scenarios": [
-        "需要高性能 NVMe SSD 访问的加速器应用",
-        "CUDA 或 Ascend 平台上的高性能计算和数据分析任务",
-        "需要绕过操作系统文件系统的低级存储操作"
+        "开发者或测试人员需要在 Windows 环境下测试 iOS 应用。",
+        "对 iOS 系统感兴趣的用户希望在 Windows 上体验 iOS 系统的功能。",
+        "研究人员需要在一个受控的环境下研究 iOS 系统的行为和特性。",
+        "教育机构或培训机构需要在课堂上展示 iOS 系统的操作和功能。"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "sfumato-ai/tela",
+      "lang": "C++",
+      "desc": "Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 3 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5",
+      "stars": 1652,
+      "today": "",
+      "forks": 188,
+      "created": "2026-11-29",
+      "license": "NOASSERTION",
+      "topics": [],
+      "homepage": "https://huggingface.co/sfumato-ai/MiniMax-H3-INT4",
+      "url": "https://github.com/sfumato-ai/tela",
+      "summary": "tela 是一个基于 C++20 和 CUDA 的裸机推理引擎，专门用于 MiniMax-H3 模型系列，包括视频、音频和 16 MP 静态图像生成。它通过命令行界面 (CLI) 提供高性能推理，支持多种功能如快速冷启动、内置上采样器、Plato Keys 动态编码器调整、3 GB VRAM 流式传输和原生 4-16 MP 静态图像生成。",
+      "judgment": "如果你需要高性能且资源优化的 MiniMax-H3 推理引擎，并且使用的是支持的 NVIDIA GPU，那么值得尝试。",
+      "mechanics": [
+        "C++20 和 CUDA 编程语言，提供高性能裸机推理",
+        "支持多种 MiniMax-H3 模型，包括 Ref2VA、FL2VA、pi-H3 等",
+        "内置 RelayVSR 和 SeedVR2 上采样器，实现 2D/3D 图像和视频上采样",
+        "Plato Keys 机制，允许动态调整文本编码器大小以节省 VRAM",
+        "3 GB VRAM 流式传输和 8 GiB 主 RAM 缩放，优化资源使用",
+        "可选的 4 位低 VRAM 量化，包括 MiniMax-H3-INT4 和 NVFP4 权重",
+        "零链接模型查找和 serving，单二进制文件处理多种任务",
+        "OpenAI 兼容的 HTTP 服务器，支持 /v1/* 端点"
+      ],
+      "scenarios": [
+        "AI 研究人员和开发者，需要高性能视频和图像生成",
+        "内容创作者，需要快速且高效的图像和视频生成工具",
+        "企业级应用，需要部署在 NVIDIA RTX 30/40/50 系列 GPU 上的推理引擎",
+        "学术研究，需要优化资源使用的实验环境"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "datawhalechina/how-agentic",
+      "lang": "Python",
+      "desc": "📚 《从零开始设计智能体》",
+      "stars": 1476,
+      "today": "",
+      "forks": 140,
+      "created": "2026-12-04",
+      "license": "NOASSERTION",
+      "topics": [],
+      "homepage": "http://datawhalechina.github.io/how-agentic/",
+      "url": "https://github.com/datawhalechina/how-agentic",
+      "summary": "How-Agentic 是一本《从零开始设计智能体》的学习手册，通过系统讲解智能体基础知识并配套可动手操作的小实验，帮助读者理解智能体系统设计与取舍。上篇围绕旅行助手实例，讲解 Agent Loop、工具接入、上下文管理、缓存复用、RAG 与记忆等核心机制；下篇则提供记忆、多智能体协作、自进化、Agentic RL、具身智能体与 Agent Infra 六大专题项目，帮助读者深入实践。",
+      "judgment": "适合对智能体感兴趣的初学者和开发者，通过实践学习智能体设计，但需注意部分章节对环境配置的要求",
+      "mechanics": [
+        "Agent Loop：拆解模型、工具与反馈组成持续运行的智能体循环",
+        "Agent Harness：设计容错恢复机制，接入本地工具、MCP 与 Skills 并按需加载",
+        "上下文管理：实现多轮任务状态、输入预算与压缩回读等上下文管理，并剖析 KV 与前缀缓存复用机制",
+        "RAG 与记忆：结合检索重排与跨会话偏好 Memory，兼顾依据溯源与偏好更新",
+        "多智能体协作：编排分镜、制作、审阅与声音成员，构建自动创作与剪辑短片的协作流程",
+        "自进化智能体：实现可交互的智能体小镇小游戏，让智能体在与居民交互和筹备活动中沉淀经验并持续演化技能",
+        "Agentic RL：从计算器 GRPO 闭环到模拟退货环境，用交互轨迹与 GiGPO 直接训练决策策略",
+        "具身智能体：借助 VLA 驱动仿真双臂机器人完成套餐装盘，实践多视角感知、示范学习与闭环控制",
+        "Agent Infra：拆解浏览器可见的沙盒电脑，实现执行隔离、断点恢复、并发调度与预算控制"
+      ],
+      "scenarios": [
+        "AI 爱好者与学习者：通过动手实验深入理解智能体设计原理与实践",
+        "开发者：查阅具体机制或参考完整项目实现自己的智能体应用",
+        "学生与研究人员：系统学习智能体相关知识，并按兴趣深入特定方向",
+        "教育机构：作为教材或参考资料，帮助学生掌握智能体开发技能"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "seeARMS/keystone",
+      "lang": "Python",
+      "desc": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models. By Colin Armstrong.",
+      "stars": 1437,
+      "today": "",
+      "forks": 160,
+      "created": "2026-12-01",
+      "license": "Apache-2.0",
+      "topics": [
+        "ai-key",
+        "ai-port",
+        "computer-vision",
+        "face-recognition",
+        "home-assistant",
+        "homelab",
+        "license-plate-recognition",
+        "local-ai"
+      ],
+      "homepage": "https://keystone.armstr.ng",
+      "url": "https://github.com/seeARMS/keystone",
+      "summary": "Keystone 是一个开源的虚拟 AI 密钥和 AI 端口，用于 UniFi Protect。它提供 plain-English 搜索、事件描述和第三方相机检测，支持本地模型。用户可以通过安装 Keystone 在自己的网络中运行这些功能，无需购买 Ubiquiti 的 AI Key 或 AI Port，也无需数据库修改或云订阅。",
+      "judgment": "对于希望提升 UniFi Protect AI 功能且注重数据隐私的用户，Keystone 是一个值得尝试的开源方案。",
+      "mechanics": [
+        "基于 Python 开发，使用 Docker Compose 或其他方式部署",
+        "利用本地模型进行人脸识别、车牌识别和智能检测",
+        "通过 ONVIF 协议与 UniFi 和第三方相机集成",
+        "使用事件描述技术将模糊的检测结果转化为详细描述",
+        "支持 plain-English 搜索功能，可通过文字或图片进行查询",
+        "与 UniFi Protect 无缝集成，作为虚拟 AI 硬件设备运行",
+        "使用 Home Assistant OS app 或其他安装方式部署"
+      ],
+      "scenarios": [
+        "UniFi Protect 用户希望在不增加硬件成本的情况下提升 AI 功能",
+        "需要本地化 AI 处理，避免数据隐私问题的用户",
+        "希望集成第三方相机并利用 UniFi Protect 功能的用户",
+        "Home Assistant 用户希望将其相机集成到智能家居系统中的用户"
       ],
       "readmeCN": ""
     }
@@ -304,87 +198,15 @@
       "openSourceUrl": "https://github.com/google-gemini",
       "license": "Apache-2.0",
       "intro": "Nano Banana 3 是一个用于精确和智能图像生成和编辑的模型，基于 Gemini 平台。",
-      "results": "官方未公布具体的评测数据，但提到 Nano Banana 3 在视觉质量、排版和多轮一致性方面有改进。",
-      "improvement": "相比 previousModel，Nano Banana 3 在视觉质量、排版和多轮一致性方面有显著提升，能够更精确地生成和编辑图像。",
+      "results": "官方未公布具体的量化效果，但提到在视觉质量、排版和多轮一致性方面有改进。",
+      "improvement": "相比 previousModel，Nano Banana 3 在视觉质量、排版和多轮一致性方面有显著提升。",
       "previousModel": "Nano Banana",
       "openSource": true,
       "coreModel": true,
       "minorVersion": false,
-      "evidence": "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3"
+      "evidence": "https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3",
+      "exampleImages": []
     }
   ],
-  "featured": [
-    {
-      "repo": "tiann/iDroid",
-      "lang": "C++",
-      "desc": "Open an app. You're in iOS.",
-      "stars": 3805,
-      "today": "0",
-      "forks": 492,
-      "created": "2026-12-09",
-      "license": "GPL-3.0",
-      "topics": [
-        "android",
-        "ios",
-        "virtual-machine"
-      ],
-      "homepage": "https://idroid.run/",
-      "url": "https://github.com/tiann/iDroid",
-      "featured": true,
-      "summary": "iDroid 是一个在 Android 手机上原生运行未经修改的 iOS 系统的应用程序，无需 Root 或刷机。它通过一个名为 `ikernel` 的程序代替苹果的 XNU 内核，直接在手机的 arm64 CPU 上运行 iOS，支持硬件加速图形、全屏触摸、手势、按键和声音，并允许安装 `.ipa` 应用程序。",
-      "judgment": "如果你是开发者或爱好者，且不介意许可风险和项目不稳定性，iDroid 值得尝试。",
-      "mechanics": [
-        "使用 `ikernel` 代替苹果的 XNU 内核，通过 `seccomp` 捕获并处理系统调用",
-        "每个 iOS 进程作为 Linux 进程运行在 Android 应用的沙盒内，通过共享内存共享内核状态",
-        "在支持的 GPU 上使用 Metal，通过 reims-vgpu 和 metal2vulkan 转换为 Vulkan 进行硬件加速渲染",
-        "直接将 Android 的显示、触摸、音量键和扬声器暴露给 iOS 作为其设备，无需模拟",
-        "从苹果服务器下载 iOS 固件（iOS 27.2.1 for iPhone 14）并在设备上准备"
-      ],
-      "scenarios": [
-        "开发者或爱好者希望在无需 Root 或刷机的条件下体验 iOS 系统和应用程序",
-        "需要进行 iOS 应用测试或开发，且没有可用的 Mac 或 iOS 设备",
-        "对 iOS 系统有浓厚兴趣，希望在 Android 设备上体验原生 iOS 生态"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "51bodila/quant-trading-math",
-      "lang": "Python",
-      "desc": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
-      "stars": 2173,
-      "today": "0",
-      "forks": 514,
-      "created": "2026-12-09",
-      "license": "MIT",
-      "topics": [
-        "algorithmic-trading",
-        "black-scholes",
-        "python",
-        "quant",
-        "quant-interview",
-        "quantitative-finance"
-      ],
-      "homepage": "https://quant-trading-math.fullist.dev",
-      "url": "https://github.com/51bodila/quant-trading-math",
-      "featured": true,
-      "summary": "这是一个开源的Python库，包含了量化交易机器人背后的全部数学知识，分为10个级别，涵盖50个公式和148个经过测试的Python函数，可用于任何交易系统，并提供面试问题的答案。",
-      "judgment": "如果你需要量化交易中的数学工具和函数，值得参考和使用。",
-      "mechanics": [
-        "基于数学公式的量化交易分析",
-        "包含10个级别的数学知识体系",
-        "提供50个核心公式的解释和应用",
-        "包含148个可直接使用的Python函数",
-        "每个公式都有对应的数学解释、应用场景和面试问题",
-        "所有公式都通过205个单元测试验证",
-        "使用numpy和scipy库进行计算"
-      ],
-      "scenarios": [
-        "量化交易开发者用于构建和优化交易机器人",
-        "量化交易研究员用于分析和测试交易策略",
-        "金融学生和从业者用于学习和理解量化交易数学原理",
-        "面试准备，用于复习和练习量化交易相关的数学知识"
-      ],
-      "readmeCN": ""
-    }
-  ]
+  "featured": []
 }
