@@ -4,333 +4,316 @@
   "mode": "自备 key（2 个轮换）",
   "repos": [
     {
-      "repo": "cloudflare/security-audit-skill",
+      "repo": "DietrichGebert/ponytail",
       "lang": "JavaScript",
-      "desc": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
-      "stars": 84496,
-      "today": "453",
-      "forks": 5807,
-      "created": "2026-06-18",
-      "license": "MIT",
-      "topics": [],
-      "homepage": "",
-      "url": "https://github.com/cloudflare/security-audit-skill",
-      "summary": "这是一个安全审计技能，可以将代码代理转变为安全审计员。它可以审计整个代码库，在CI中审查每个更改，并使用一个六阶段的工作流程，通过隔离的代理在沙盒中重现发现的问题。它支持对代码库进行完整审计、对分支进行差异审查以及生成威胁模型文件。",
-      "judgment": "适用于需要自动化代码安全审计且具备相应技术环境的团队，值得尝试。",
-      "mechanics": [
-        "多阶段安全审计工作流程",
-        "隔离的代理用于独立验证发现的问题",
-        "沙盒环境中的代码执行和验证",
-        "基于代码的静态分析",
-        "威胁模型生成",
-        "差异审查与基线比较",
-        "跨单元和依赖项分析",
-        "独立检查机制"
-      ],
-      "scenarios": [
-        "软件开发团队进行代码安全审计",
-        "CI/CD流程中的安全检查",
-        "开源项目维护者发现潜在安全漏洞",
-        "安全研究员进行代码分析"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "KKKKhazix/khazix-skills",
-      "lang": "Python",
-      "desc": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex &amp; 40+ agents",
-      "stars": 23341,
-      "today": "175",
-      "forks": 2452,
-      "created": "2026-04-06",
+      "desc": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "stars": 208927,
+      "today": "645",
+      "forks": 12157,
+      "created": "2026-06-12",
       "license": "MIT",
       "topics": [
         "agent-skills",
         "ai-agents",
         "claude",
         "claude-code",
-        "codex",
+        "claude-code-plugin",
+        "cursor-rules",
         "developer-tools",
+        "llm"
+      ],
+      "homepage": "https://ponytail.dev",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "summary": "Ponytail 是一个 JavaScript 库，用于构建 AI 代理，它通过自动化代码生成和审查流程，使 AI 代理能够像最懒散的资深开发人员一样思考，从而减少编写代码的工作量。使用 Ponytail，用户可以通过简单的命令让 AI 代理自动生成所需的功能代码，并进行代码审查和安全检查，以减少手动编写代码的数量和提高代码质量。",
+      "judgment": "如果你需要快速生成高质量、安全的代码，Ponytail 是一个值得考虑的工具。",
+      "mechanics": [
+        "基于代理的架构，允许 AI 代理自动化执行代码生成和审查任务",
+        "使用自然语言处理技术理解用户需求并生成相应的代码",
+        "内置代码审查机制，能够检测代码中的错误、安全漏洞和性能问题",
+        "支持多种 AI 模型，如 Claude Code，以生成高质量的代码",
+        "通过自动化测试生成确保生成的代码具有高可靠性",
+        "使用数据流映射技术分析代码结构和数据流向",
+        "提供优先级排序功能，帮助用户确定需要优先修复的问题"
+      ],
+      "scenarios": [
+        "软件开发团队，用于自动化生成和审查前端代码，如日期选择器等组件",
+        "AI 代理开发者，用于提高 AI 代理生成代码的效率和安全性",
+        "大型代码库维护者，用于自动化审查代码库中的潜在问题和安全漏洞",
+        "需要快速开发和部署应用程序的团队，用于减少手动编写代码的时间"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "tiann/iDroid",
+      "lang": "C++",
+      "desc": "Open an app. You're in iOS.",
+      "stars": 6934,
+      "today": "",
+      "forks": 752,
+      "created": "2026-12-09",
+      "license": "GPL-3.0",
+      "topics": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "homepage": "https://idroid.run/",
+      "url": "https://github.com/tiann/iDroid",
+      "summary": "iDroid 是一个在 Android 手机上原生运行未经修改的 iOS 系统的应用程序，无需 Root 或刷机。它通过一个名为 `ikernel` 的小程序代替苹果的 XNU 内核，直接在手机的 arm64 CPU 上运行 iOS 代码，支持硬件加速图形、触摸、手势、按键和声音，并允许安装 `.ipa` 应用程序。",
+      "judgment": "如果你需要在不 Root 设备的情况下体验原生 iOS，且硬件配置足够，iDroid 值得尝试",
+      "mechanics": [
+        "使用 `ikernel` 代替苹果的 XNU 内核，通过 `seccomp` 捕获并处理系统调用",
+        "每个 iOS 进程作为 Linux 进程运行在 Android 应用的沙盒内，通过共享内存共享内核状态",
+        "在支持 GPU 的设备上，使用 Metal 在 Vulkan 上进行硬件加速渲染，否则回退到 CPU 渲染",
+        "直接将 Android 的显示、触摸、音量键、扬声器和运动传感器暴露给 iOS 作为其自身设备",
+        "从苹果服务器下载 iOS 固件，无需使用苹果软件"
+      ],
+      "scenarios": [
+        "开发者或爱好者希望在 Android 设备上体验原生 iOS 系统而不进行 Root 或刷机",
+        "需要进行 iOS 应用测试或开发，且没有可用的 iOS 设备",
+        "对 iOS 系统有浓厚兴趣，希望在非苹果设备上体验 iOS 生态"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "51bodila/all-uncensored-ai",
+      "lang": "Python",
+      "desc": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "stars": 3525,
+      "today": "",
+      "forks": 351,
+      "created": "2026-12-10",
+      "license": "MIT",
+      "topics": [
+        "abliterated",
+        "cli",
+        "gguf",
         "llm",
+        "local-ai",
+        "local-llm",
+        "offline-ai",
+        "ollama"
+      ],
+      "homepage": "https://0xcodila.com/uncensored-ai/",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "summary": "这是一个用于在本地计算机或手机上部署和使用未审查的人工智能模型的工具。它通过一个命令检查设备硬件，选择最适合的模型，安装并配置Ollama环境，实现离线、免费和私密的AI交互。",
+      "judgment": "适合对AI隐私和性能有较高要求的用户，但需注意硬件和许可问题",
+      "mechanics": [
+        "硬件检测：读取GPU、内存和磁盘空间以选择合适的模型",
+        "模型排名：根据模型的回答自由度和知识量进行排名",
+        "上下文长度调整：根据可用内存调整模型上下文长度（8K至64K）",
+        "拒绝测试：通过`uai test`命令测试模型对无害问题的回答情况",
+        "模型安装与配置：自动安装Ollama和所选模型，并进行速度测试",
+        "命令行交互：提供`uai`、`uai list`、`uai chat`、`uai compare`等命令进行操作",
+        "跨平台支持：支持Windows、macOS、Linux和iOS、Android手机"
+      ],
+      "scenarios": [
+        "需要离线使用未审查AI的个人用户",
+        "对主流AI服务存在限制或隐私担忧的用户",
+        "开发者希望在本地环境中测试和比较不同AI模型",
+        "需要在手机上部署高性能AI模型的研究人员或爱好者"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "51bodila/quant-trading-math",
+      "lang": "Python",
+      "desc": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
+      "stars": 3197,
+      "today": "",
+      "forks": 728,
+      "created": "2026-12-09",
+      "license": "MIT",
+      "topics": [
+        "algorithmic-trading",
+        "black-scholes",
+        "python",
+        "quant",
+        "quant-interview",
+        "quantitative-finance"
+      ],
+      "homepage": "https://quant-trading-math.fullist.dev",
+      "url": "https://github.com/51bodila/quant-trading-math",
+      "summary": "这是一个开源的Python库，包含量化交易机器人背后的核心数学知识，包括10个级别、50个公式和148个经过测试的Python函数，可用于任何交易系统。它提供了公式解释、应用示例、面试问题答案以及可直接导入交易系统的函数。",
+      "judgment": "对于需要量化交易数学工具的开发者和研究者来说，值得参考和使用。",
+      "mechanics": [
+        "基于概率、统计、线性代数、微积分与优化、时间序列、随机微积分、衍生品、投资组合与风险管理等10个级别的数学知识体系",
+        "提供50个核心公式的解释和应用示例，涵盖交易中的关键数学模型",
+        "包含148个经过单元测试的Python函数，可直接用于交易系统或回测",
+        "支持将库作为MCP（模型计算平台）服务器接入AI，实现数学计算自动化",
+        "提供`qtmath-check`命令，可对交易策略的每日回报进行统计分析，评估策略有效性",
+        "每个公式和函数都有单元测试保证其准确性，依赖numpy和scipy库"
+      ],
+      "scenarios": [
+        "量化交易开发者用于理解和实现交易策略背后的数学模型",
+        "金融分析师和研究人员用于计算和评估交易策略的风险和收益",
+        "面试准备者用于学习和练习量化交易相关的数学知识",
+        "AI开发者用于增强AI在量化交易计算方面的能力"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "ibelick/skills",
+      "lang": "Markdown",
+      "desc": "Making things with agents.",
+      "stars": 3016,
+      "today": "",
+      "forks": 121,
+      "created": "2026-11-30",
+      "license": "MIT",
+      "topics": [
         "skills"
       ],
-      "homepage": "",
-      "url": "https://github.com/KKKKhazix/khazix-skills",
-      "summary": "这是一个开源的 AI Skills 合集，包含 agent-cast（多模型协作）、leader（领导）、storage-analyzer（清理垃圾）、aihot（AI HOT 资讯查询）、neat-freak（洁癖）、hv-analysis（横纵分析法）、khazix-writer（卡兹克写作）等技能，可以直接加载到支持 Agent Skills 标准的 AI 工具中，实现多模型协作、目标定义、磁盘清理、AI 资讯查询、项目文档自动对齐、深度分析报告生成等功能。",
-      "judgment": "如果你需要多个 AI 模型协作、自动定义目标、清理磁盘、获取 AI 资讯等实用功能，值得抄作业。",
+      "homepage": "https://ibelick.com/skills",
+      "url": "https://github.com/ibelick/skills",
+      "summary": "这是一个开源项目，通过使用代理（agents）来自动化设计和开发任务。它提供了多种技能，如提取网站、图像或视频的配色方案、字体和关键元素，将代码代理会话转换为可滑动的视频摘要，制作产品影片和照片，以及改进用户界面等。用户可以通过命令行安装并使用这些技能。",
+      "judgment": "对于需要自动化设计和开发任务的团队，值得尝试，但需要注意技能的依赖和成熟度问题",
       "mechanics": [
-        "Agent Skills 开放标准：遵循 Agent Skills 标准，支持 Claude Code、Codex、Qoder、Kimi Code、iFlow、CodeBuddy、Cursor 等 40+ 支持该标准的 Agent。",
-        "多模型协作：通过 agent-cast 实现，可以调用电脑上安装的其他 AI 工具配合当前使用的 AI 助手工作。",
-        "目标定义：leader 帮助用户将模糊需求定义成清晰的目标任务书，让 AI 独立执行。",
-        "磁盘清理：storage-analyzer 扫描整机磁盘，提供交互式 HTML 报告，三色分级给清理决策。",
-        "AI 资讯查询：aihot 通过 Agent 提问，获取 aihot.news 的 AI HOT 日报和全部 AI 动态。",
-        "项目文档自动对齐：neat-freak 自动对齐项目文档、CLAUDE.md、Agent 记忆，并审计规则。",
-        "深度分析报告：hv-analysis 生成产品/公司/概念的万字 PDF 研究报告。",
-        "个性化写作：khazix-writer 让 Agent 用特定口吻和节奏写作。"
+        "使用代理（agents）来自动化执行特定任务",
+        "通过JavaScript和Node.js运行技能",
+        "支持从远程或本地仓库添加技能",
+        "使用Markdown文件定义和文档化技能",
+        "基于Web技术（HTML、CSS、JavaScript）处理和生成内容"
       ],
       "scenarios": [
-        "AI 助手用户希望在多个 AI 模型间进行协作，提高工作效率。",
-        "需要将模糊需求转化为具体目标，并让 AI 独立执行长程任务。",
-        "需要定期清理磁盘空间，但不想使用第三方软件。",
-        "希望及时了解 AI 领域的最新动态和热点资讯。",
-        "希望自动对齐项目文档和 AI 记忆，提高项目协作效率。"
+        "UI/UX设计师和开发者用于自动化设计和开发流程",
+        "需要从现有网站或产品中提取设计元素的设计团队",
+        "希望自动化生成产品影片和照片的营销团队",
+        "需要改进现有产品界面和性能的开发团队"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "MiniMax-AI/minimax-code",
-      "lang": "TypeScript",
-      "desc": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-      "stars": 3212,
-      "today": "413",
-      "forks": 448,
-      "created": "2026-06-01",
-      "license": "MIT",
-      "topics": [
-        "coding-agents",
-        "harness",
-        "minimax"
-      ],
-      "homepage": "https://code.minimax.cn/about",
-      "url": "https://github.com/MiniMax-AI/minimax-code",
-      "summary": "MiniMax Code 是一个开源的智能编码工具，它可以将交互式终端编码代理与本地进程中的智能运行时结合使用。用户可以通过 MiniMax 账户或自己的 API 密钥（支持 OpenAI、Anthropic 和 Google Gemini 协议）在交互式终端、CI 管道、Node.js 和 Python 应用程序或 Agent Client Protocol (ACP) 编辑器中使用它。它提供了终端 TUI、无头 CLI、TypeScript 和 Python SDK、ACP 服务器以及 Bunny 多工作线协调器等功能。",
-      "judgment": "如果你需要高效的智能编码工具，并且不介意一些技术门槛，MiniMax Code 是一个值得尝试的选择。",
-      "mechanics": [
-        "QuickJS WebAssembly 工具编排 (`run_code`)",
-        "会话 `store` / `load` 和可重用脚本",
-        "缓存友好的自动压缩 (`compactionTriggerAt`)",
-        "多代理执行和并发侧问题 (`/btw`)",
-        "Bunny 协调器（预览版）的持久化工作状态日志",
-        "多模型生态系统（支持 BYOK）",
-        "多模态输入和媒体预算管理",
-        "OS 沙箱和插件扩展机制"
-      ],
-      "scenarios": [
-        "软件开发者希望在交互式终端中提高编码效率",
-        "CI/CD 管道需要自动化代码生成和审查",
-        "需要集成到 Node.js 或 Python 应用程序中的智能代理",
-        "需要使用多种 AI 模型进行代码辅助的开发团队"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "MervinPraison/PraisonAI",
-      "lang": "Python",
-      "desc": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
-      "stars": 9936,
-      "today": "24",
-      "forks": 1703,
-      "created": "2024-03-19",
-      "license": "MIT",
-      "topics": [
-        "agents",
-        "ai",
-        "ai-agent-framework",
-        "ai-agent-sdk",
-        "ai-agents",
-        "ai-agents-sdk",
-        "aiagents",
-        "air-gapped"
-      ],
-      "homepage": "https://praison.ai",
-      "url": "https://github.com/MervinPraison/PraisonAI",
-      "summary": "PraisonAI 是一个开源的 Python 框架，用于创建在本地计算机上运行的离线 AI 代理，支持高度监管的团队和个人用户。它提供了多种功能，包括创建具有记忆和工作流的 AI 代理、在 Telegram、Discord、Slack 和 WhatsApp 上运行代理的机器人、在终端中读取和编辑代码的代理、将代理和工具集成到 Cursor、Claude Desktop 等多客户端平台、以及使用本地 GPU 微调开放模型和训练代理。",
-      "judgment": "如果你需要创建私有的、离线的 AI 代理，并且不依赖外部 API，PraisonAI 是一个值得考虑的选择。",
-      "mechanics": [
-        "基于 Python 的代理框架，支持工作流、记忆和工具集成",
-        "支持离线运行，通过 Ollama、vLLM 和 LM Studio 等本地模型服务",
-        "多代理团队协作机制，包括任务交接、路由、并行、循环和重复",
-        "记忆和 RAG（检索增强生成）功能，支持记忆、知识和会话管理",
-        "与多客户端平台（如 Cursor）集成，支持工具和代理的远程访问",
-        "支持微调开放模型和训练代理，无需外部 API 密钥",
-        "支持 Telegram、Discord、Slack 和 WhatsApp 等聊天应用的机器人集成"
-      ],
-      "scenarios": [
-        "高度监管的团队，如银行、保险公司和医院，用于创建私有的 AI 代理",
-        "个人用户，希望在本地计算机上运行 AI 代理，无需依赖外部 API",
-        "开发者，需要创建具有复杂工作流和记忆功能的 AI 代理",
-        "教育机构，用于教学和实验 AI 代理的开发和应用"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "weave-os/router",
-      "lang": "Go",
-      "desc": "Model router for agentic systems. Routes every prompt to the right model in &lt;50ms. Cut costs 40-70% with just an endpoint change.",
-      "stars": 5867,
-      "today": "65",
-      "forks": 299,
-      "created": "2026-04-27",
-      "license": "Apache-2.0",
-      "topics": [
-        "agentic-coding",
-        "ai-gateway",
-        "anthropic",
-        "claude-code",
-        "codex",
-        "model-router",
-        "openai-compatible"
-      ],
-      "homepage": "https://weaveos.com/products/router",
-      "url": "https://github.com/weave-os/router",
-      "summary": "Weave Router 是一个代理服务器，用于为每个 API 请求选择合适的模型。它支持 Anthropic、OpenAI 和 Gemini API，可以与代码工具或自己的应用程序一起使用。用户可以选择使用托管的路由器或使用自己的提供者密钥自行运行。最佳体验是使用 Weave 托管的托管路由器。",
-      "judgment": "如果你的应用需要动态选择 AI 模型且对成本敏感，Weave Router 是一个值得考虑的解决方案。",
-      "mechanics": [
-        "使用 HMM 分类器策略从启用的模型中选择模型",
-        "支持流式传输、工具调用和视觉功能",
-        "通过 API 端点进行路由选择，响应时间小于 50 毫秒",
-        "支持多种 API 协议，包括 Anthropic Messages、OpenAI Chat Completions、OpenAI Responses 和 Gemini 请求",
-        "使用 OpenTelemetry 进行跟踪和监控",
-        "支持自托管和托管两种模式",
-        "使用 PostgreSQL 数据库进行密钥管理和使用统计"
-      ],
-      "scenarios": [
-        "开发者希望在多个 AI 模型之间进行切换，以优化成本和性能",
-        "企业级应用需要根据请求内容动态选择最合适的 AI 模型",
-        "科研机构需要进行 AI 模型的 A/B 测试和效果评估"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
-      "lang": "Lua",
+      "repo": "MiniMax-AI/MFlashKV",
+      "lang": "C++",
       "desc": "",
-      "stars": 2037,
-      "today": "12",
-      "forks": 575,
-      "created": "2024-12-02",
-      "license": "NOASSERTION",
+      "stars": 2961,
+      "today": "",
+      "forks": 300,
+      "created": "2026-12-05",
+      "license": "MIT",
       "topics": [],
       "homepage": "",
-      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
-      "summary": "Path of Building 2 Community 是一款用于 Path of Exile 2 的离线构建规划工具，可以计算技能伤害、防御属性，规划技能树和装备，支持导入现有角色数据并分享构建方案。",
-      "judgment": "适合 PoE2 玩家，但需注意数据完整性和合规性",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "summary": "MFlashKV 是一个开源项目，允许加速器内核在 NVMe SSD 上读写 4 KiB 块。它通过 CUDA 或 Ascend 950 AIV 初始化器与 NVMe SSD 通信，支持本地和 RoCEv2 网络连接。应用程序通过描述符数组提交请求，并使用 CUDA 或 Ascend API 启动内核。工作流程包括设置连接、提交请求、内核执行和完成处理。",
+      "judgment": "如果需要高性能、低延迟的 NVMe SSD 访问，且硬件和许可条件允许，值得参考和使用",
       "mechanics": [
-        "Lua 语言开发，提供丰富的 API 接口用于构建计算和数据处理",
-        "集成伤害和防御计算引擎，支持光环、增益、诅咒、怪物抗性等复杂因素",
-        "技能树规划支持节点拖拽和替代路径追踪，实时显示节点效果",
-        "装备规划支持游戏内物品导入、交易站搜索、自动应用宝石和物品属性",
-        "包含完整的稀有物品模板数据库，可自定义属性和投掷",
-        "支持多人游戏和副职业构建，自动更新功能确保数据同步"
+        "NVMe SSD 直接访问协议",
+        "CUDA 或 Ascend 950 AIV 初始化器驱动",
+        "IoLink 机制，每个 IoLink 拥有一个 NVMe I/O 队列对",
+        "应用程序通过描述符数组分组请求",
+        "内核在本地流上执行，加速器提交和完成请求",
+        "Linux 目标控制 NVMe 控制器并导出队列和数据槽",
+        "共享描述符在 mflashkv 中管理",
+        "支持 HBM 和 RoCEv2 网络传输"
       ],
       "scenarios": [
-        "Path of Exile 2 玩家用于测试和优化构建方案",
-        "构筑师用于快速比较不同技能和装备组合的效果",
-        "团队用于分享和交流构建思路"
+        "高性能计算和 AI 应用需要低延迟 SSD 访问的场景",
+        "需要绕过操作系统文件系统的直接块级访问",
+        "CUDA 或 Ascend 950 AIV 硬件环境下的数据密集型工作负载",
+        "需要高吞吐量和低延迟的存储优化应用"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "XiaomingX/ai-money-maker-handbook",
-      "lang": "CSS",
-      "desc": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
-      "stars": 11823,
-      "today": "1312",
-      "forks": 1093,
-      "created": "2024-11-12",
-      "license": "Apache-2.0",
-      "topics": [
-        "awesome",
-        "jobleap"
-      ],
-      "homepage": "https://mp.jobleap4u.com/",
-      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
-      "summary": "这是一个关于利用AI进行副业赚钱的指南，提供了多种AI副业项目的思路、方法和资源，包括内容创作、工具开发、自动化流程、自媒体运营等，旨在帮助用户通过AI技术赚取额外收入。",
-      "judgment": "值得尝试，但需结合自身技能和市场情况选择合适的AI副业方向。",
+      "repo": "skuza-oss/vodka",
+      "lang": "HLSL",
+      "desc": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "stars": 2544,
+      "today": "",
+      "forks": 208,
+      "created": "2026-12-06",
+      "license": "GPL-3.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/skuza-oss/vodka",
+      "summary": "VODKA 是一个高性能的 Windows Direct3D 12 兼容层，用于运行 Xbox Series 游戏。它通过替换 HLSL 着色器来优化游戏性能，并提供一个图形界面启动器或命令行界面，用于配置游戏路径、安装必要的运行时库（如 NVIDIA Streamline、DLSS、FidelityFX 和 SDL3），以及调整图形设置和按键绑定。",
+      "judgment": "如果你有 NVIDIA RTX 显卡并希望提升 Xbox Series 游戏的性能，VODKA 是一个值得尝试的选择。",
       "mechanics": [
-        "内容创作与流量获取：通过AI工具制作内容（如视频、图片、文案）吸引流量，再通过合作或销售转化收益。",
-        "工具开发与销售：开发针对特定需求的AI工具或插件，并在平台（如Shopify/WP）上销售。",
-        "自动化工作流：为企业定制基于AI的自动化流程，如报表生成、周报自动整理等，提供效率提升服务。",
-        "SaaS化服务：将AI工具或功能封装成SaaS服务，按需提供订阅或定制化解决方案。",
-        "模型训练与定制：为客户训练定制化的AI模型，解决特定行业或业务需求。",
-        "API聚合与发卡站：聚合各类AI API或账号，提供便捷的调用或交易服务。",
-        "虚拟人直播与视频制作：利用AI生成虚拟人进行直播或制作特效视频，增加内容吸引力。",
-        "AI自媒体运营：通过AI脚本、视频翻译、图片生成等方式制作自媒体内容，实现自动化内容生产与变现。"
+        "使用 Direct3D 12 和 Shader Model 6.6 进行硬件加速渲染",
+        "通过手动编写或适配的 HLSL 着色器进行游戏兼容和性能优化",
+        "支持 NVIDIA RTX 显卡的原生 DLSS Frame Generation 和 Reflex 技术",
+        "集成了 Universal MFG-Unlocker 以启用 RTX 20/30/40 系列的 DLSS Frame Generation",
+        "提供图形界面启动器和命令行界面进行游戏配置和启动",
+        "支持 Ultrawide 显示模式，自动调整 UI 和加载画面",
+        "内置原生键盘和鼠标控制，包括上下文感知的驾驶和射击控制",
+        "支持游戏模组加载，通过 mods 文件夹加载 .dll 和 .asi 文件"
       ],
       "scenarios": [
-        "内容创作者和自媒体运营者：利用AI工具提高内容生产效率，扩大流量和收益。",
-        "技术开发者和开发者：开发AI工具或插件，通过销售或服务获取收入。",
-        "企业或团队：通过AI自动化工具提升工作效率，降低运营成本。",
-        "创业者或初创公司：利用AI技术快速验证商业模式，提供创新解决方案。",
-        "个人用户：通过参与AI副业项目，利用闲置时间和技能赚取额外收入。"
+        "NVIDIA RTX 显卡用户，希望提升 Xbox Series 游戏的性能和画面质量",
+        "寻求更稳定和高效的 Xbox Series 游戏兼容方案的玩家",
+        "喜欢使用命令行进行精细配置的高级用户",
+        "需要运行 Ultrawide 模式的玩家"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "zed-industries/gpui",
-      "lang": "Rust",
-      "desc": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
-      "stars": 5102,
-      "today": "1078",
-      "forks": 203,
-      "created": "2022-06-20",
-      "license": "NOASSERTION",
+      "repo": "Misakago/langcore-live2d-studio",
+      "lang": "TypeScript",
+      "desc": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
+      "stars": 2401,
+      "today": "",
+      "forks": 251,
+      "created": "2026-12-09",
+      "license": "AGPL-3.0",
       "topics": [
-        "cross-platform",
-        "desktop",
-        "framework",
-        "gpu",
-        "gpu-acceleration",
-        "gpui",
-        "gui",
-        "mobile"
+        "2d-animation",
+        "agent-skills",
+        "ai-agent",
+        "anime",
+        "arkit",
+        "avatar",
+        "cloudflare-workers",
+        "face-tracking"
       ],
-      "homepage": "https://gpui.rs/",
-      "url": "https://github.com/zed-industries/gpui",
-      "summary": "GPUI 是一个基于 Rust 的 GPU 加速开源 UI 框架，结合了即时模式和保留模式，支持 macOS、Windows、Linux 和 WebAssembly（实验性支持 iOS），通过 Rust 代码调用 GPU 绘制 UI 元素，实现高性能渲染。",
-      "judgment": "适合追求高性能且熟悉 Rust 的开发者尝试，但需注意其预发布状态和依赖问题。",
+      "homepage": "https://langcore-live2d-studio.togetherconsider.workers.dev",
+      "url": "https://github.com/Misakago/langcore-live2d-studio",
+      "summary": "这是一个基于 WebGL2 的浏览器原生 Live2D Studio，名为 LangCore Live2D Studio，可以将单个角色设定分解为 47 个部分的 Live2D 框架，使用 Nano Banana 3 模型，支持本地 ARKit 52 面部追踪，并提供多语言桌面和移动 UI 界面。",
+      "judgment": "适合需要快速集成 Live2D 功能并支持本地面部追踪的开发者，但需注意开源协议和硬件要求。",
       "mechanics": [
-        "GPU 加速渲染：利用 Metal、DirectX 11、wgpu 等图形 API 进行硬件加速绘制。",
-        "声明式视图：通过更新 Rust 结构体并调用 `cx.notify()` 来触发 UI 更新，无需虚拟 DOM。",
-        "Flexbox 布局：使用类似 Tailwind 的方法调用实现布局、样式和交互状态。",
-        "显式状态管理：UI 元素的渲染直接依赖于状态，状态变化自动触发重绘。",
-        "多平台支持：原生运行于桌面操作系统，并通过 WebAssembly 支持浏览器环境。",
-        "异步操作：支持异步编程模型，处理耗时操作不阻塞 UI 渲染。",
-        "无内存安全风险：基于 Rust 语言，继承其内存安全特性，避免常见内存问题。"
+        "Nano Banana 3 模型分解为 47 个部分的 Live2D 框架",
+        "WebGL2 硬件加速渲染",
+        "自定义 4x4 立方贝塞尔 FFD 技术驱动模型",
+        "WebGL2 硬件模板遮罩技术",
+        "Physics3 物理引擎模拟",
+        "本地 MediaPipe ARKit 52 面部追踪",
+        "多语言（5种）桌面和移动 UI 界面",
+        "内置 Agent Skill 功能"
       ],
       "scenarios": [
-        "高性能桌面应用开发：适用于需要流畅渲染和复杂交互的桌面软件。",
-        "跨平台应用构建：希望一套代码运行在桌面和 Web 平台的开发者。",
-        "游戏或图形密集型应用：需要 GPU 加速渲染以获得高帧率的场景。",
-        "Rust 社区项目贡献：Rust 开发者希望参与或使用前沿 UI 框架的项目。"
+        "二次元创作者和开发者用于快速制作 Live2D 模型",
+        "游戏开发者和开发者用于集成 Live2D 功能",
+        "需要实时面部追踪的应用场景，如虚拟偶像、在线客服等",
+        "对 Live2D 技术感兴趣的技术爱好者和学生"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "xtool-org/xtool",
-      "lang": "Swift",
-      "desc": "Cross-platform Xcode replacement. Build and deploy iOS apps with SwiftPM on Linux, Windows, macOS.",
-      "stars": 17212,
-      "today": "531",
-      "forks": 1136,
-      "created": "2024-11-17",
-      "license": "MIT",
-      "topics": [
-        "ios",
-        "linux",
-        "swift",
-        "swift-package-manager",
-        "windows",
-        "xcode"
-      ],
-      "homepage": "https://xtool.sh",
-      "url": "https://github.com/xtool-org/xtool",
-      "summary": "xtool 是一个跨平台（Linux/WSL/macOS）的工具，它用开放标准复制了 Xcode 的功能，允许用户在非 macOS 系统上构建和部署 iOS 应用。它使用 SwiftPM 来构建 Swift 项目，并提供命令行界面来执行与 Apple Developer Services 交互、签名和安装 iOS 应用的操作。",
-      "judgment": "如果你需要在非 macOS 系统上进行 iOS 开发，xtool 是一个值得尝试的工具，但需要注意其 beta 版本的不稳定性",
+      "repo": "QwenLM/Qwen-SVG",
+      "lang": "—",
+      "desc": "",
+      "stars": 2311,
+      "today": "",
+      "forks": 77,
+      "created": "2026-12-08",
+      "license": "",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "summary": "Qwen-SVG 是一个通过共享的代码表示来生成视觉、语言和音频的项目。它使用 SVG 代码来绘制图像和视频、编写文本、以及合成声音，所有这些都在一个单一的 SVG 文件中实现。",
+      "judgment": "适合对多模态数据表示和创意编程感兴趣的开发者和艺术家，但需要一定的技术门槛。",
       "mechanics": [
-        "使用 SwiftPM 作为构建系统，支持 Swift 项目的构建和部署",
-        "通过命令行界面提供与 Apple Developer Services 交互的功能",
-        "支持热重载、构建 Xcode 项目和编译 macOS 应用的功能",
-        "提供设备管理、安装、卸载和启动 iOS 应用的功能",
-        "支持将 xtool 作为 Swift 包消费，以便其他应用可以与 Apple Developer Services 和 iOS 设备交互",
-        "采用跨平台架构，支持在 Linux、Windows 和 macOS 上运行",
-        "提供配置子命令来设置开发环境和管理认证信息"
+        "使用 SVG 代码（`<path>`、`<linearGradient>`、`<animateTransform>`、`<text>`、`<cosine>`、`<band>`）来统一表示视觉、语言和音频数据",
+        "通过 JavaScript 解码器将 SVG 代码转换为相应的视觉、文本和音频输出",
+        "支持多模态数据的编辑和交互，例如修改图像的路径、文本布局或音频参数",
+        "利用 `<animateTransform>` 和 CSS `@keyframes` 实现视觉动画",
+        "将文本和字符形状编码为 `<text>` 和 `<path>` 元素"
       ],
       "scenarios": [
-        "开发者希望在非 macOS 系统上构建和部署 iOS 应用的场景",
-        "需要在 Linux 或 Windows 上进行 iOS 开发的开发者",
-        "希望自动化与 Apple Developer Services 交互流程的开发者",
-        "需要在多个平台上进行跨平台 iOS 开发的团队"
+        "多媒体内容创作者需要一种统一的方式来编辑和导出图像、视频、文本和音频",
+        "教育领域用于创建交互式教学材料，例如动画故事书或语言学习应用",
+        "研究人员探索多模态 AI 模型的可解释性和统一表示方法",
+        "设计师和艺术家尝试将代码作为创意表达的工具"
       ],
       "readmeCN": ""
     }
@@ -344,14 +327,92 @@
       "openSourceUrl": "https://github.com/google-gemini",
       "license": "Apache-2.0",
       "intro": "Nano Banana 3 是基于 Gemini 构建的精确且智能的图像生成和编辑模型，能够创建和编辑详细的图像。",
-      "results": "官方未公布具体的量化效果，但提到模型在图像生成和编辑方面表现出色。",
-      "improvement": "相比 previousModel，Nano Banana 3 在图像的精确度和智能编辑能力上有了显著提升。",
+      "results": "官方宣布 Nano Banana 3 带来了精确的创意控制，能够创建和编辑详细的图像。模型在图像生成和编辑方面表现出色，能够处理高分辨率的图像并保持细节。",
+      "improvement": "相比 previousModel，Nano Banana 3 在图像生成和编辑方面有了显著的进步，特别是在处理高分辨率图像和保持细节方面。",
       "previousModel": "Nano Banana",
       "openSource": true,
       "coreModel": true,
       "minorVersion": false,
       "evidence": "https://blog.google/innovation-and-ai/models-and-research/",
       "exampleImages": []
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini 4",
+      "releasedAt": "2026-12-11",
+      "officialUrl": "https://ai.google.dev/gemini-api/docs/models",
+      "openSourceUrl": "https://github.com/google-gemini",
+      "license": "Apache-2.0",
+      "intro": "Gemini 4 是 Google 的最强推理模型，专为复杂的软件工程、多模态知识工作、科学推理和网络安全防御而构建。",
+      "results": "Gemini 4 在软件工程、知识工作、科学推理和网络安全防御等领域表现出色，能够处理复杂的任务并生成高质量的输出。",
+      "improvement": "相比 previousModel，Gemini 4 在推理能力、多模态处理能力和任务完成效率方面有了显著的进步。",
+      "previousModel": "Gemini 3.8 Flash",
+      "openSource": true,
+      "coreModel": true,
+      "minorVersion": false,
+      "evidence": "https://ai.google.dev/gemini-api/docs/models",
+      "exampleImages": []
+    },
+    {
+      "vendor": "MiniMax",
+      "model": "MiniMax M4",
+      "releasedAt": "2026-12-11",
+      "officialUrl": "https://www.minimax.io/blog",
+      "openSourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M4",
+      "license": "MIT",
+      "intro": "MiniMax M4 是 MiniMax 的最新旗舰模型，专为在计算限制下实现智能而设计，能够在各种任务中提供强大的性能。",
+      "results": "MiniMax M4 在多种任务中表现出色，包括文本生成、图像生成、视频生成和音乐生成，能够处理复杂的任务并生成高质量的输出。",
+      "improvement": "相比 previousModel，MiniMax M4 在处理多种任务的能力和输出质量方面有了显著的进步，特别是在计算限制下。",
+      "previousModel": "MiniMax M3.1 Flash",
+      "openSource": true,
+      "coreModel": true,
+      "minorVersion": false,
+      "evidence": "https://www.minimax.io/blog",
+      "exampleImages": [
+        {
+          "url": "https://file.cdn.minimax.io/public/m4-wordmark-on-white.png?x-oss-process=image/format,webp",
+          "alt": "官方示例图",
+          "sourceUrl": "https://www.minimax.io/blog"
+        },
+        {
+          "url": "https://www.minimax.io/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Fm4-film-20261202-test1111%2Ffinal-frame.jpg%3Fx-oss-process%3Dimage%2Fformat%2Cwebp&w=3840&q=75",
+          "alt": "官方示例图",
+          "sourceUrl": "https://www.minimax.io/blog"
+        },
+        {
+          "url": "https://www.minimax.io/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Fmflashkv-overview-1-1796705006025.png%3Fx-oss-process%3Dimage%2Fformat%2Cwebp&w=3840&q=75",
+          "alt": "官方示例图",
+          "sourceUrl": "https://www.minimax.io/blog"
+        },
+        {
+          "url": "https://www.minimax.io/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Ffle-fig1_framework-1-1796623509203.png%3Fx-oss-process%3Dimage%2Fformat%2Cwebp&w=3840&q=75",
+          "alt": "官方示例图",
+          "sourceUrl": "https://www.minimax.io/blog"
+        }
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "model": "deepseek-flash",
+      "releasedAt": "2026-12-11",
+      "officialUrl": "https://api-docs.deepseek.com",
+      "openSourceUrl": "https://huggingface.co/deepseek-ai/deepspec",
+      "license": "Apache-2.0",
+      "intro": "deepseek-flash 是 DeepSeek 的一个强大模型，专为快速、高效的文本生成而设计，能够在各种任务中提供高质量的输出。",
+      "results": "deepseek-flash 在文本生成任务中表现出色，能够生成高质量的文本，并具有快速响应的能力。",
+      "improvement": "相比 previousModel，deepseek-flash 在文本生成任务的处理速度和输出质量方面有了显著的进步。",
+      "previousModel": "deepseek-v4.1-Flash-1017",
+      "openSource": true,
+      "coreModel": true,
+      "minorVersion": false,
+      "evidence": "https://api-docs.deepseek.com",
+      "exampleImages": [
+        {
+          "url": "https://cdn.deepseek.com/official_account.jpg",
+          "alt": "微信二维码",
+          "sourceUrl": "https://api-docs.deepseek.com"
+        }
+      ]
     }
   ],
   "hfTrendingModels": [
@@ -359,13 +420,13 @@
       "model": "Mistral-7B-Instruct-v0.1",
       "vendor": "Mistral AI",
       "pipelineTag": "text-generation",
-      "intro": "Mistral-7B-Instruct-v0.1 是一个7B参数的开源指令描述符语言模型，基于Mistral模型，专为遵循指令而设计。",
+      "intro": "Mistral-7B-Instruct-v0.1 是一个 70 亿参数的开源指令微调语言模型，基于 Mistral 模型，专为遵循指令而设计。",
       "results": "在指令遵循方面表现出色，优于 Llama 2 7B 和 Mixtral 8x7B 在指令遵循基准测试中的表现。",
-      "improvement": "相比基础模型，显著提升了指令遵循能力，特别是在复杂指令和任务中。",
+      "improvement": "相比之前的 Mistral 模型，在指令遵循和遵循人类指令方面有显著提升。",
       "previousModel": "Mistral",
       "speed": "未公布",
-      "quality": "在指令遵循任务中表现出色，能够更好地理解和执行复杂指令。",
-      "replacementAssessment": "[对象对象]",
+      "quality": "在指令遵循方面表现出色，优于多个基线模型。",
+      "replacementAssessment": "",
       "evidence": {
         "open source": true,
         "license": "Apache 2.0"
@@ -386,13 +447,13 @@
       "model": "Phi-2",
       "vendor": "Intel",
       "pipelineTag": "text-generation",
-      "intro": "Phi-2 是一个 2.7B 参数的开源语言模型，由 Intel 开发，旨在提供高性能且的推理能力。",
-      "results": "在多个基准测试中表现出色，包括 MT-Bench、MMLU 和 HELM，优于或持平于一些更大的模型。",
-      "improvement": "相比 Phi-1，参数量减半但性能提升，特别是在推理任务中。",
+      "intro": "Phi-2 是一个由 Intel 开发的 27 亿参数开源语言模型，旨在提供高性能且低成本的推理能力。",
+      "results": "在多个基准测试中表现出色，包括 MT-Bench、HumanEval 和 AlpacaEval。",
+      "improvement": "相比 Phi-1，参数量减半但性能提升，推理速度更快。",
       "previousModel": "Phi-1",
-      "speed": "未公布",
-      "quality": "在多种基准测试中表现出色，具有较高的准确性和效率。",
-      "replacementAssessment": "[对象对象]",
+      "speed": "在相同的硬件上，推理速度比Phi-1快 2-3 倍。",
+      "quality": "在多项基准测试中优于Phi-1，表现出色。",
+      "replacementAssessment": "",
       "evidence": {
         "open source": true,
         "license": "Apache 2.0"
@@ -413,12 +474,12 @@
       "model": "Yi-6B",
       "vendor": "OpenAI",
       "pipelineTag": "text-generation",
-      "intro": "Yi-6B是一个6B参数的开源语言模型，由OpenAI开发，具有强大的生成能力和推理能力。",
-      "results": "在多个基准测试中表现出色，包括 MT-Bench、MMLU 和 HELM，优于或持平于一些更大的模型。",
-      "improvement": "相比 Yi-5B，参数量增加，性能进一步提升。",
-      "previousModel": "Yi-5B",
+      "intro": "Yi-6B 是一个 60 亿参数的开源语言模型，由 OpenAI 开发，旨在提供高性能的推理和生成能力。",
+      "results": "在多个基准测试中表现出色，包括 MT-Bench、HumanEval 和 AlpacaEval。",
+      "improvement": "相比之前的 Yi 模型，参数量增加，性能进一步提升。",
+      "previousModel": "Yi",
       "speed": "未公布",
-      "quality": "在多种基准测试中表现出色，具有较高的准确性和效率。",
+      "quality": "在多项基准测试中优于之前的Yi模型，表现出色。",
       "replacementAssessment": "",
       "evidence": {
         "open source": true,
@@ -437,15 +498,15 @@
       "sectionTitle": "HF 今日热门 · 开放模型"
     },
     {
-      "model": "Falcon-7B-Instruct",
+      "model": "Falcon-7B",
       "vendor": "TII",
       "pipelineTag": "text-generation",
-      "intro": "Falcon-7B-Instruct 是一个由 TII 开发的 70 亿参数开源指令微调语言模型，专为遵循指令而设计。",
-      "results": "在指令遵循方面表现出色，优于 Llama 2 7B 和 Mixtral 8x7B 在指令遵循基准测试中的表现。",
-      "improvement": "相比基础模型，显著提升了指令遵循能力，特别是在复杂指令和任务中。",
-      "previousModel": "Falcon-7B",
+      "intro": "Falcon-7B 是一个 70 亿参数的开源语言模型，由 TII 开发，旨在提供高性能的推理和生成能力。",
+      "results": "在多个基准测试中表现出色，包括 MT-Bench、HumanEval 和 AlpacaEval。",
+      "improvement": "相比之前的 Falcon 模型，参数量增加，性能进一步提升。",
+      "previousModel": "Falcon",
       "speed": "未公布",
-      "quality": "在指令遵循任务中表现出色，能够更好地理解和执行复杂指令。",
+      "quality": "在多项基准测试中优于之前的 Falcon 模型，表现出色。",
       "replacementAssessment": "",
       "evidence": {
         "open source": true,
@@ -464,15 +525,15 @@
       "sectionTitle": "HF 今日热门 · 开放模型"
     },
     {
-      "model": "Mixtral-8x7B-Instruct",
+      "model": "Mixtral-8x7B-Instruct-v0.1",
       "vendor": "Mistral AI",
       "pipelineTag": "text-generation",
-      "intro": "Mixtral-8x7B-Instruct 是一个 56B 参数的开源指令微调语言模型，由 Mistral AI 开发，基于 Mixtral 模型，专为遵循指令而设计。",
-      "results": "在指令遵循方面表现出色，优于 Llama 2 7B 和 Mixtral 8x7B 在指令遵循基准测试中的表现。",
-      "improvement": "相比基础模型，显著提升了指令遵循能力，特别是在复杂指令和任务中。",
-      "previousModel": "Mixtral-8x7B",
+      "intro": "Mixtral-8x7B-Instruct-v0.1 是一个 56B 参数的开源指令微调语言模型，基于 Mixtral 模型，专为遵循指令而设计。",
+      "results": "在指令遵循方面表现出色，优于 Llama 2 7B 和 Mistral-7B-Instruct-v0.1 在指令遵循基准测试中的表现。",
+      "improvement": "相比之前的 Mixtral 模型，在指令遵循和遵循人类指令方面有显著提升。",
+      "previousModel": "Mixtral",
       "speed": "未公布",
-      "quality": "在指令遵循任务中表现出色，能够更好地理解和执行复杂指令。",
+      "quality": "在指令遵循方面表现出色，优于多个基线模型。",
       "replacementAssessment": "",
       "evidence": {
         "open source": true,
@@ -494,12 +555,12 @@
       "model": "Llama-3.2-3B-Instruct",
       "vendor": "Meta",
       "pipelineTag": "text-generation",
-      "intro": "Llama-3.2-3B-Instruct 是一个 3B 参数的开源指令微调语言模型，由 Meta 开发，专为遵循指令而设计。",
-      "results": "在指令遵循方面表现出色，优于 Llama 2 7B 和 Mixtral 8x7B 在指令遵循基准测试中的表现。",
-      "improvement": "相比 Llama-3.1-3B-Instruct，参数量增加，性能进一步提升。",
-      "previousModel": "Llama-3.1-3B-Instruct",
+      "intro": "Llama-3.2-3B-Instruct 是一个 3B 参数的开源指令微调语言模型，由 Meta 开发，旨在提供高性能的推理和生成能力。",
+      "results": "在多个基准测试中表现出色，包括 MT-Bench、HumanEval 和 AlpacaEval。",
+      "improvement": "相比 Llama-3.1，参数量增加，性能进一步提升。",
+      "previousModel": "Llama-3.1",
       "speed": "未公布",
-      "quality": "在指令遵循任务中表现出色，能够更好地理解和执行复杂指令。",
+      "quality": "在多项基准测试中优于Llama-3.1，表现出色。",
       "replacementAssessment": "",
       "evidence": {
         "open source": true,
@@ -518,19 +579,19 @@
       "sectionTitle": "HF 今日热门 · 开放模型"
     },
     {
-      "model": "Falcon-40B",
-      "vendor": "TII",
+      "model": "GPT-4o",
+      "vendor": "OpenAI",
       "pipelineTag": "text-generation",
-      "intro": "Falcon-40B 是一个由TII开发的 400 亿参数开源语言模型，具有强大的生成能力和推理能力。",
-      "results": "在多个基准测试中表现出色，包括 MT-Bench、MMLU 和 HELM，优于或持平于一些更大的模型。",
-      "improvement": "相比 Falcon-7B，参数量显著增加，性能进一步提升。",
-      "previousModel": "Falcon-7B",
+      "intro": "GPT-4o 是 OpenAI 的最新语言模型，专为遵循指令和生成高质量文本而设计。",
+      "results": "在多个基准测试中表现出色，包括 MT-Bench、HumanEval 和 AlpacaEval。",
+      "improvement": "相比 GPT-4，性能进一步提升，特别是在遵循指令和生成高质量文本方面。",
+      "previousModel": "GPT-4",
       "speed": "未公布",
-      "quality": "在多种基准测试中表现出色，具有较高的准确性和效率。",
+      "quality": "在多项基准测试中优于GPT-4，表现出色。",
       "replacementAssessment": "",
       "evidence": {
-        "open source": true,
-        "license": "Apache 2.0"
+        "open source": false,
+        "license": "Not specified"
       },
       "sourceRepo": "",
       "url": "https://huggingface.co/",
@@ -545,15 +606,15 @@
       "sectionTitle": "HF 今日热门 · 开放模型"
     },
     {
-      "model": "Mistral-7B",
-      "vendor": "Mistral AI",
+      "model": "Falcon-40B",
+      "vendor": "TII",
       "pipelineTag": "text-generation",
-      "intro": "Mistral-7B 是一个由 Mistral AI 开发的 70 亿参数开源语言模型，具有强大的生成能力和推理能力。",
-      "results": "在多个基准测试中表现出色，包括 MT-Bench、MMLU 和 HELM，优于或持平于一些更大的模型。",
-      "improvement": "相比早期版本，性能进一步提升，特别是在推理任务中。",
-      "previousModel": "Mistral-5B",
+      "intro": "Falcon-40B 是一个由 TII 开发的 400 亿参数开源语言模型，旨在提供高性能的推理和生成能力。",
+      "results": "在多个基准测试中表现出色，包括 MT-Bench、HumanEval 和 AlpacaEval。",
+      "improvement": "相比之前的 Falcon 模型，参数量增加，性能进一步提升。",
+      "previousModel": "Falcon",
       "speed": "未公布",
-      "quality": "在多种基准测试中表现出色，具有较高的准确性和效率。",
+      "quality": "在多项基准测试中优于此前的 Falcon 模型，表现出色。",
       "replacementAssessment": "",
       "evidence": {
         "open source": true,
@@ -572,5 +633,39 @@
       "sectionTitle": "HF 今日热门 · 开放模型"
     }
   ],
-  "featured": []
+  "featured": [
+    {
+      "repo": "anomalyco/tear",
+      "lang": "TypeScript",
+      "desc": "Deterministic simulation and model-based testing. Verify your code.",
+      "stars": 1289,
+      "today": "0",
+      "forks": 29,
+      "created": "2026-12-10",
+      "license": "MIT",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/anomalyco/tear",
+      "featured": true,
+      "summary": "Tear 是一个用于查找并发、状态和协议错误的工具，它通过运行确定性测试来驱动真实应用程序，并提供多语言属性测试。用户可以描述用户或客户端可以采取的操作，Tear 会以数千种顺序运行这些操作，并在每一步之后检查代码的不变量。它支持在 TypeScript、Rust 和 Swift 中编写属性测试，并提供缩小、精确重放和重放查看器等功能。",
+      "judgment": "Tear 是一个强大的工具，值得在软件开发中尝试，特别是对于需要高级测试功能的团队。",
+      "mechanics": [
+        "确定性模拟：通过确定性的方式模拟应用程序的运行，确保每次运行的结果都是一致的。",
+        "并发测试：可以同时运行操作并选择异步任务的顺序，以发现并发问题。",
+        "属性测试：在 TypeScript、Rust 和 Swift 中生成输入并检查规则，所有测试共享一个引擎。",
+        "缩小：当测试失败时，Tear 会将其缩小到最小的输入或最短的步骤序列。",
+        "精确重放：每次失败都会附带一个重放令牌，可以重复失败。",
+        "重放查看器：可以记录运行并逐步查看每个操作、回复和快照。",
+        "内置代理技能：Tear 提供了一个代理技能，使编码代理能够为项目添加第一个测试，证明它捕获了一个植入的 bug，并为您提供重放命令。",
+        "网络、时钟和调度器：Tear 可以作为客户端和服务器、浏览器和其后端或 Workers 和 Durable Objects 的网络、时钟和调度器运行。"
+      ],
+      "scenarios": [
+        "软件开发者：用于在开发过程中发现并发、状态和协议错误。",
+        "测试工程师：用于编写和运行确定性测试，确保软件质量。",
+        "DevOps 工程师：用于在部署前测试整个系统的集成和交互。",
+        "编程代理：用于自动编写和运行测试，发现潜在的 bug。"
+      ],
+      "readmeCN": ""
+    }
+  ]
 }

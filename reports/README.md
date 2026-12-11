@@ -103,3 +103,4 @@
 - [daily-2026-12-10](./daily-2026-12-10.md) — 榜首 langbot-app/LangBot (+845)
 - [daily-2026-12-11](./daily-2026-12-11.md) — 榜首 koala73/worldmonitor (+673)
 - [daily-2026-12-11](./daily-2026-12-11.md) — 榜首 cloudflare/security-audit-skill (+453)
+- [daily-2026-12-11](./daily-2026-12-11.md) — 榜首 DietrichGebert/ponytail (+645)
