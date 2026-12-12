@@ -104,3 +104,4 @@
 - [daily-2026-12-11](./daily-2026-12-11.md) — 榜首 koala73/worldmonitor (+673)
 - [daily-2026-12-11](./daily-2026-12-11.md) — 榜首 cloudflare/security-audit-skill (+453)
 - [daily-2026-12-11](./daily-2026-12-11.md) — 榜首 DietrichGebert/ponytail (+645)
+- [daily-2026-12-12](./daily-2026-12-12.md) — 榜首 koala73/worldmonitor (+675)
