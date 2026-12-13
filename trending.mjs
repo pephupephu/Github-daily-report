@@ -56,7 +56,7 @@ async function searchFallback(exclude = new Set(), per = 25) {
   if (process.env.GITHUB_TOKEN) h.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const sinceDays = since === "weekly" ? 14 : 2; // 周榜放宽到近两周
   const from = new Date(Date.now() - sinceDays * 864e5).toISOString().slice(0, 10);
-  // 候选池和主榜一致放宽到 180 天：新仓库不够时才有货可补，避免列表缩水
+  // 候选池和主榜一致：只补 90 天内新建的仓库，避免为了凑数把常青树塞回来
   const created = new Date(Date.now() - OLD_MS).toISOString().slice(0, 10);
   const q = encodeURIComponent(`pushed:>${from} created:>${created} stars:>50`);
   const url = `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=${per * 2}`;
@@ -80,8 +80,8 @@ function descJaccard(a, b) {
 const STOPWORDS = new Set(["github", "repo", "repository", "with", "for", "and", "the", "that", "this", "you", "your", "use", "using", "used", "from", "into", "which", "their", "what", "library", "project", "tool", "open", "source"]);
 // 新锐门槛：首次发布时间(created)距今超过 2 周(14 天)的仓库不进推送
 const FRESH_MS = 14 * 864e5;
-// 老仓库门槛：创建超过 180 天的不再推（即使今天还在涨）
-const OLD_MS = 180 * 864e5;
+// 老仓库门槛：创建超过 90 天的不再推（即使今天还在涨；deepseek-harness 这类常青树已超期）
+const OLD_MS = 90 * 864e5;
 // 今日增长数据是否已知且非零：带真实"今日 +N"的仓库优先保留，不被新锐门槛/去重剔除
 function hasToday(r) { const v = String(r.today ?? "").replace(/,/g, "").trim(); return v !== "" && v !== "0"; }
 
@@ -90,19 +90,24 @@ function hasToday(r) { const v = String(r.today ?? "").replace(/,/g, "").trim();
 async function dedupeAndFill(list, prevSet, count) {
   const kept = list.filter((r) => !prevSet.has(r.repo));   // 剔昨天推过的，保证每天新面孔（不被 hasToday 短路）
   const filtered = [];
+  const seen = new Set();
   for (const r of kept) {
+    if (seen.has(r.repo)) continue;
     const dup = filtered.find((k) => descJaccard(k.desc, r.desc) >= 0.45);
     if (dup) {
       process.stderr.write(`[去重] ${r.repo} 与 ${dup.repo} 简介相似，剔除\n`);
       continue;
     }
+    seen.add(r.repo);
     filtered.push(r);
   }
   if (filtered.length >= count) return filtered.slice(0, count);
   const exclude = new Set([...prevSet, ...filtered.map((r) => r.repo)]);
   const fill = await searchFallback(exclude, count - filtered.length).catch(() => []);
   for (const r of fill) {
+    if (seen.has(r.repo)) continue;
     Object.assign(r, await meta(r.repo).catch(() => ({})));
+    seen.add(r.repo);
     filtered.push(r);
     if (filtered.length >= count) break;
   }
@@ -289,7 +294,7 @@ async function askJSON(system, user, temperature = 0.3) {
 
 // 大厂“核心大模型”扫描：只读官方源；只收当天、真开源、非小版本、带效果与核心进步的核心模型
 const MODEL_VENDORS = [
-  { name: "Google", aliases: ["google deepmind", "deepmind"], official: ["https://blog.google", "https://deepmind.google", "https://ai.google.dev"], source: ["https://github.com/google", "https://github.com/google-gemini", "https://huggingface.co/google"], pages: ["https://blog.google/innovation-and-ai/models-and-research/", "https://deepmind.google/models/", "https://ai.google.dev/gemini-api/docs/models", "https://github.com/google-gemini"] },
+  { name: "Google", aliases: ["google deepmind", "deepmind"], official: ["https://blog.google", "https://deepmind.google", "https://ai.google.dev"], source: ["https://github.com/google", "https://github.com/google-gemini", "https://huggingface.co/google", "https://huggingface.co/google-deepmind"], pages: ["https://blog.google/innovation-and-ai/models-and-research/", "https://deepmind.google/models/", "https://ai.google.dev/gemini-api/docs/models", "https://github.com/google-gemini"] },
   { name: "Anthropic", aliases: ["claude"], official: ["https://www.anthropic.com", "https://anthropic.com", "https://claude.com", "https://docs.claude.com", "https://platform.claude.com"], source: ["https://github.com/anthropics", "https://huggingface.co/anthropic"], pages: ["https://www.anthropic.com/news", "https://www.anthropic.com/research", "https://github.com/anthropics"] },
   { name: "MiniMax", aliases: ["minimax ai"], official: ["https://www.minimax.io", "https://minimax.io", "https://www.minimaxi.com", "https://minimaxi.com"], source: ["https://github.com/MiniMax-AI", "https://github.com/minimax-ai", "https://huggingface.co/MiniMaxAI", "https://huggingface.co/minimaxai"], pages: ["https://www.minimax.io/blog", "https://github.com/MiniMax-AI", "https://huggingface.co/MiniMaxAI"] },
   { name: "DeepSeek", aliases: ["deepseek ai"], official: ["https://www.deepseek.com", "https://deepseek.com", "https://api-docs.deepseek.com"], source: ["https://github.com/deepseek-ai", "https://huggingface.co/deepseek-ai"], pages: ["https://api-docs.deepseek.com", "https://github.com/deepseek-ai", "https://huggingface.co/deepseek-ai"] },
@@ -318,6 +323,50 @@ function validModelRelease(m, day) {
   if (!hasPrefix(m.officialUrl, vendor.official)) return false;
   if (!hasPrefix(m.openSourceUrl, vendor.source)) return false;
   return true;
+}
+
+const normName = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const HF_ORGS = {
+  google: ["google", "google-deepmind", "deepmind"],
+  anthropic: ["anthropic"],
+  minimax: ["minimaxai", "minimax"],
+  deepseek: ["deepseek-ai", "deepseek"],
+  "moonshot ai": ["moonshotai", "moonshot-ai", "moonshot"],
+};
+
+// 用 HF 官方组织当天新建的仓库反查模型：LLM 会凭记忆把老模型写成"今天发布"，
+// 只有官方 HF 仓库的 createdAt 才算数，顺带拿到真实 license 和权重地址。
+async function findOfficialHFModel(m, day) {
+  const vendor = vendorOf(m); if (!vendor) return null;
+  const orgs = HF_ORGS[vendor.name.toLowerCase()] || [];
+  const target = normName(m.model); if (!target || !orgs.length) return null;
+  const fields = ["createdAt", "lastModified", "tags", "siblings", "cardData", "private"].map((f) => `expand[]=${f}`).join("&");
+  for (const org of orgs) {
+    const url = `https://huggingface.co/api/models?author=${encodeURIComponent(org)}&search=${encodeURIComponent(m.model)}&sort=createdAt&direction=-1&limit=50&${fields}`;
+    const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) });
+    if (!res.ok) continue;
+    const items = await res.json();
+    const hit = (Array.isArray(items) ? items : []).find((it) => {
+      const repo = String(it.id || "").split("/")[1] || "";
+      if (!repo || it.private) return false;
+      const idn = normName(repo);
+      return idn === target || (target.length >= 3 && idn.includes(target)) || (target.length >= 6 && target.startsWith(idn) && idn.length >= 4);
+    });
+    if (!hit) continue;
+    const created = String(hit.createdAt || "").slice(0, 10);
+    if (created !== day) continue;
+    const hasWeights = (hit.siblings || []).some((s) => /\.(safetensors|bin|gguf|pt|pth|ckpt|onnx)$/i.test(String(s.rfilename || s)));
+    if (!hasWeights) continue;
+    const tags = hit.tags || [];
+    const licenseTag = tags.find((t) => String(t).startsWith("license:"));
+    return {
+      repo: hit.id,
+      url: `https://huggingface.co/${hit.id}`,
+      created,
+      license: hit.cardData?.license_name || hit.cardData?.license || (licenseTag ? String(licenseTag).slice(8) : ""),
+    };
+  }
+  return null;
 }
 
 const hasCN = (s) => /[\u4e00-\u9fa5]/.test(String(s || ""));
@@ -365,6 +414,10 @@ function hfBaseKey(r) {
   return key;
 }
 
+// 量化/微调/ComfyUI 模板不算新模型：它们常常是几个月前老模型今天新传的副本
+const DERIVATIVE_RE = /(?:^|[-_.])(gguf|fp8|fp4|nvfp4|nf4|bf16|int8|int4|mxfp4|awq|gptq|exl2|exl3|mlx|onnx|comfy|comfyui|uncensored|abliterated|heretic|quantized|turbo)(?:$|[-_.])/i;
+const baseLikeModel = (id) => !DERIVATIVE_RE.test(String(id || "").split("/").pop().toLowerCase());
+
 function extractImageUrls(html, baseUrl, limit = 4) {
   const out = [];
   const seen = new Set();
@@ -398,15 +451,28 @@ async function scanModelReleases(day) {
     "你是严谨的模型发布核查员。只依据用户提供的官方网页原文判断，不用外部记忆，不猜测。用**中文**。" +
     '输出 {"modelReleases":[...]}。每个条目字段：vendor, model, releasedAt, officialUrl, openSourceUrl, license, intro, results, improvement, previousModel, openSource, coreModel, minorVersion, evidence。' +
     "只收录 releasedAt===用户指定的今天、官方在今天宣布/发布、真正开源（weights/source + license + 官方 openSourceUrl，不只是 API）、核心旗舰/基础大模型、不是小版本迭代/小补丁/子产品的条目。" +
-    "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，绝不编造；improvement=相比 previousModel 或之前核心版本最重要的核心进步；evidence=官方页面证据。" +
+    "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，绝不编造；improvement=相比 previousModel 或之前核心版本具体提升了什么（能力/速度/上下文/模态/评测数字），没有官方对比就写\"官方未公布与上一代的直接对比\"，不要写\"显著提升\"这类空话；evidence=官方页面证据。" +
     "intro/results/improvement 内容必须用中文；results 要翻译并说清官方效果/评测/样例，improvement 要翻译并说清相比之前核心的进步；保留模型名、仓库名、产品名、benchmark 名、数字、单位，不翻译 Nano Banana 3。" +
     "你要关注 Google(Nano Banana 3 等)、Anthropic(Opus 5.5 / Fable 5 等)、MiniMax(M4 等)、DeepSeek、Moonshot AI(Kimi/月之暗面)、以及其它大厂，但过滤规则不能放宽。没有符合的就 {\"modelReleases\":[]}.",
     `今天=${day}\n\n${scraped.join("\n\n").slice(0, 80000)}`, 0.1,
   );
   const seen = new Set();
-  const releases = (j?.modelReleases || []).filter((m) => validModelRelease(m, day)).filter((m) => {
-    const key = `${vendorOf(m).name}:${m.model}`.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true;
-  }).slice(0, 5);
+  const releases = [];
+  for (const m of j?.modelReleases || []) {
+    if (!m || !m.model || m.releasedAt !== day) continue;
+    const hf = await findOfficialHFModel(m, day).catch(() => null);
+    if (!hf) {
+      process.stderr.write(`[大模型发布] ${m.model} 在 HF 官方组织查不到当天新建的开源仓库 → 丢弃\n`);
+      continue;
+    }
+    const verified = { ...m, openSourceUrl: hf.url, license: hf.license, releasedAt: hf.created };
+    if (!validModelRelease(verified, day)) continue;
+    const key = `${vendorOf(verified).name}:${verified.model}`.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    releases.push(verified);
+    if (releases.length >= 5) break;
+  }
   const translated = [];
   for (const m of releases) {
     let exampleImages = [];
@@ -427,28 +493,32 @@ async function scanModelReleases(day) {
 
 async function scanHFTrendingModels(limit = 8) {
   if (!HAS_LLM) return [];
-  const api = await fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=100", { headers: UA, signal: AbortSignal.timeout(30000) });
+  // HF 默认列表不带 createdAt，显式 expand 才能过滤掉 Mistral-7B 这类老模型
+  const fields = ["createdAt", "lastModified", "trendingScore", "pipeline_tag", "library_name", "tags", "siblings", "cardData", "downloads", "likes", "private"].map((f) => `expand[]=${f}`).join("&");
+  const api = await fetch(`https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=100&${fields}`, { headers: UA, signal: AbortSignal.timeout(30000) });
   if (!api.ok) throw new Error(`HF API HTTP ${api.status}`);
   const raw = await api.json(); const groups = new Map();
   const canonicalScore = (r) => Number(r.trendingScore || 0)
     + (String(r.id || "").toLowerCase().endsWith("-dev") ? 1000 : 0)
     - (/comfy|comfyui|gguf|fp8|nf4|quantized|turbo|uncensored/i.test(String(r.id || "")) ? 500 : 0)
     + (r.library_name === "diffusers" ? 50 : 0);
+  const NEW_MODEL_MS = 30 * 864e5;
   for (const r of Array.isArray(raw) ? raw : []) {
-    // 只保留最近 6 个月内有更新的模型，过滤掉已经很久没更新的（如 deepseek-flash 这类久远开源模型）
-    const lastMod = r.lastModified ? new Date(r.lastModified) : null;
-    const SIX_MONTH_MS = 180 * 864e5;
-    if (lastMod && Date.now() - lastMod.getTime() > SIX_MONTH_MS) continue;
+    // 只保留 30 天内新建的模型；缺 createdAt 的宁可不要，Mistral-7B/Phi-2 这类老模型会反复刷榜
+    const born = r.createdAt ? new Date(r.createdAt) : null;
+    if (!born || isNaN(born) || Date.now() - born.getTime() > NEW_MODEL_MS) continue;
     const id = String(r.id || r.modelId || ""); if (!id || r.private) continue;
     const key = hfBaseKey(r); if (!key) continue;
     const tags = r.tags || []; const licenseTag = tags.find((t) => String(t).startsWith("license:"));
     const license = r.cardData?.license_name || r.cardData?.license || (licenseTag ? String(licenseTag).slice(8) : "") || "";
     const hasWeights = (r.siblings || []).some((s) => /\.(safetensors|bin|gguf|pt|pth|ckpt|onnx)$/i.test(String(s.rfilename || s)));
-    let group = groups.get(key); if (!group) { group = { key, rep: r, mergedRepos: [], score: canonicalScore(r), license: "", hasWeights: false }; groups.set(key, group); }
+    let group = groups.get(key); if (!group) { group = { key, rep: r, mergedRepos: [], score: canonicalScore(r), license: "", hasWeights: false, created: String(r.createdAt).slice(0, 10) }; groups.set(key, group); }
     group.mergedRepos.push(id); group.score = Math.max(group.score, canonicalScore(r)); group.hasWeights ||= hasWeights; group.license ||= license;
-    if (canonicalScore(r) > canonicalScore(group.rep)) { group.rep = r; }
+    const betterRep = (baseLikeModel(r.id) && !baseLikeModel(group.rep.id))
+      || (baseLikeModel(r.id) === baseLikeModel(group.rep.id) && canonicalScore(r) > canonicalScore(group.rep));
+    if (betterRep) { group.rep = r; group.created = String(r.createdAt).slice(0, 10); }
   }
-  const top = [...groups.values()].filter((g) => g.hasWeights && g.license).sort((a, b) => b.score - a.score).slice(0, limit);   // 只汇总可获取 weights/source + license 的开放模型
+  const top = [...groups.values()].filter((g) => g.hasWeights && g.license && baseLikeModel(g.rep.id)).sort((a, b) => b.score - a.score).slice(0, limit);   // 只汇总可获取 weights/source + license 的开放模型，且代表仓库必须是基座模型
   const scraped = await Promise.all(top.map(async (g) => {
     const repo = String(g.rep.id || g.rep.modelId || ""); let readme = "";
     try { const res = await fetch(`https://huggingface.co/${repo}/resolve/main/README.md`, { headers: { ...UA, accept: "text/plain" }, signal: AbortSignal.timeout(20000) }); if (res.ok) readme = (await res.text()).slice(0, 9000); } catch {}
@@ -458,7 +528,7 @@ async function scanHFTrendingModels(limit = 8) {
     "你是严谨的 Hugging Face 热门模型分析师。只依据用户提供的 HF API + 官方 model card/README，不用外部记忆，不猜测，不编造。用**中文**。" +
     '输出 {"hfTrendingModels":[...]}。字段：model, vendor, pipelineTag, intro, results, improvement, previousModel, speed, quality, replacementAssessment, canReplaceMultimodal, faster, betterQuality, evidence。' +
     "同一个模型的不同模板/量化/ComfyUI/GGUF/dev 等 repo 必须合并，不分开；modelRepo 名与模型名不要翻译；模型名保留原文。" +
-    "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，不编造；improvement=相比 previousModel 或之前核心版本最重要的核心进步；" +
+    "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，不编造；improvement=相比 previousModel 或之前核心版本具体提升了什么（能力/速度/上下文/模态/评测数字），没有官方对比就写\"官方未公布与上一代的直接对比\"，不要写\"显著提升\"这类空话；" +
     "speed=有无官方速度/latency/throughput 证据，没有则明确说未公布；quality=质量效果；open source/weights + license 保留。" +
     "replacementAssessment=是否能替换用户当前的多模态模型：指出适用场景；faster/betterQuality 只有与指定前代或当前 baseline 有官方证据才 true，否则 null；" +
     "不能断言比用户当前模型更快/更好；除非 model card 有证据。精准把握每个模型核心；尤其 Ideogram 4.6 要抓住'在一张图上不断迭代编辑直到满足要求，每次只改要求的部分、其余保持不变，可把上一张作为下一张的输入，也可用一张或多张参考图'的核心差异。" +
@@ -469,13 +539,20 @@ async function scanHFTrendingModels(limit = 8) {
   for (const m of (j?.hfTrendingModels || []).slice(0, limit)) {
     const name = String(m.model || m.sourceRepo || "").trim(); if (!name) continue;
     const group = [...groups.values()].find((g) => hfBaseKey({ id: String(m.sourceRepo || name) }) === g.key) || [...groups.values()].find((g) => g.mergedRepos.some((x) => x.toLowerCase().endsWith(String(name).toLowerCase())));
-    const repo = String(group?.rep?.id || m.sourceRepo || ""); const url = repo ? `https://huggingface.co/${repo}` : String(m.url || m.officialUrl || "https://huggingface.co/");
+    // LLM 可能凭记忆补一个不在候选池里的老模型：只认本次 30 天候选池中的基座模型
+    if (!group || !top.includes(group)) {
+      process.stderr.write(`[HF热门模型] ${name} 不在本次 30 天候选池 → 丢弃\n`);
+      continue;
+    }
+    const repo = String(group.rep.id);
+    const url = `https://huggingface.co/${repo}`;
     let out = await translateModelReleaseFields({ ...m, model: name });   // results + improvement
     const keep = [name, m.vendor, m.previousModel, repo].filter(Boolean);
     const intro = await translateCNKeepNames(String(m.intro || "").trim(), keep); const speed = await translateCNKeepNames(String(m.speed || "未公布").trim(), keep); const quality = await translateCNKeepNames(String(m.quality || "").trim(), keep); const replacementAssessment = await translateCNKeepNames(String(m.replacementAssessment || "").trim(), keep);
     translated.push({
       ...m, ...out, model: name, vendor: m.vendor || repo.split("/")[0] || "Hugging Face", sourceRepo: repo, url, officialUrl: url, openSourceUrl: url,
       intro: intro || String(m.intro || name), speed: speed || "未公布", quality, replacementAssessment,
+      releasedAt: group?.created || String(group?.rep?.createdAt || "").slice(0, 10),
       canReplaceMultimodal: typeof m.canReplaceMultimodal === "boolean" ? m.canReplaceMultimodal : null,
       faster: typeof m.faster === "boolean" ? m.faster : null, betterQuality: typeof m.betterQuality === "boolean" ? m.betterQuality : null,
       openSource: true, license: group?.license || m.license || "", mergedRepos: group?.mergedRepos || m.mergedRepos || (repo ? [repo] : []), pipelineTag: m.pipelineTag || group?.rep?.pipeline_tag || "",
@@ -613,9 +690,11 @@ repos = repos.filter((r) => !r.created || new Date(r.created).getTime() >= Date.
 // 历史仓库（最近 15 天推过的主榜+黑马）：latest.json + 过去 15 天 daily-*.md 合并，保证不重复
 const REPORTS = join(ROOT, "reports");
 let prev = [];
+let prevModels = [];
 try {
   const j = JSON.parse(readFileSync(join(REPORTS, "latest.json"), "utf8"));
   prev = [...(j.repos || []), ...(j.featured || [])].map((r) => r.repo).filter(Boolean);
+  prevModels = [...(j.modelReleases || []), ...(j.hfTrendingModels || [])].map((m) => m?.model).filter(Boolean);
 } catch {}
 const MONTH_MS = 15 * 864e5;   // 最近 15 天已推过的不重复
 const monthAgo = Date.now() - MONTH_MS;
@@ -658,9 +737,10 @@ if (HAS_LLM) {
         if (dropSet.has(repos[i].repo)) { removed.push([repos[i], notes[i]]); repos.splice(i, 1); notes.splice(i, 1); }
       }
       if (repos.length < origCount) {
-        const exclude = new Set([...prevSet, ...repos.map((r) => r.repo)]);
+        const exclude = new Set([...prevSet, ...repos.map((r) => r.repo), ...removed.map(([r]) => r.repo)]);
         const fill = await searchFallback(exclude, origCount - repos.length).catch(() => []);
         for (const f of fill) {
+          if (repos.some((r) => r.repo === f.repo)) continue;
           Object.assign(f, await meta(f.repo).catch(() => ({})));
           repos.push(f);
           notes.push(await analyze(f).catch(() => ({})));
@@ -670,6 +750,7 @@ if (HAS_LLM) {
       // 补不满就把被剔除的放回去：宁可留一个近似仓库，也不让列表缩水
       while (repos.length < origCount && removed.length) {
         const [r, n] = removed.pop();
+        if (repos.some((x) => x.repo === r.repo)) continue;
         repos.push(r); notes.push(n);
       }
       process.stderr.write(`[LLM去重] 剔除 ${drop.join("、")}，补齐到 ${repos.length} 个\n`);
@@ -688,19 +769,23 @@ for (const [i, r] of featured.entries()) {
 
 // ---- 纯计算部分：不需要模型 ----
 const day = new Date().toISOString().slice(0, 10);
-const modelReleases = await scanModelReleases(day).catch((e) => { process.stderr.write(`[大模型发布] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; });
-const hfTrendingModels = await scanHFTrendingModels(8).catch((e) => { process.stderr.write(`[HF热门模型] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; });
+const prevModelKeys = new Set(prevModels.map(normName));
+const modelReleases = (await scanModelReleases(day).catch((e) => { process.stderr.write(`[大模型发布] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; }))
+  .filter((m) => !prevModelKeys.has(normName(m.model)));
+const coreModelKeys = new Set(modelReleases.map((m) => normName(m.model)));
+const hfTrendingModels = (await scanHFTrendingModels(8).catch((e) => { process.stderr.write(`[HF热门模型] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; }))
+  .filter((m) => !prevModelKeys.has(normName(m.model)) && !coreModelKeys.has(normName(m.model)));
 const num = (r) => +(String(r.today ?? "").replace(/,/g, "")) || 0;
 const total = repos.reduce((s, r) => s + num(r), 0);
 const maxed = repos.filter((r) => num(r) >= 2000);
-const fresh = repos.filter((r) => r.created && (new Date(day) - new Date(r.created)) / 864e5 < 120);
+const fresh = repos.filter((r) => r.created && (new Date(day) - new Date(r.created)) / 864e5 < 90);
 
 // 和昨天比：哪些是新面孔
 const newcomers = repos.map((r) => r.repo).filter((n) => !prevSet.has(n));
 
 const stats = [
   `在榜项目 **${repos.length}** 个，今日新增 ★ 合计 **+${total.toLocaleString()}**`,
-  fresh.length ? `**${fresh.length}/${repos.length}** 是 120 天内新建的仓库（${fresh.map((r) => r.repo.split("/")[1]).join("、")}）—— 冷启动极快` : "在榜项目全部已存在超过半年，没有新项目冒头",
+  fresh.length ? `**${fresh.length}/${repos.length}** 是 90 天内新建的仓库（${fresh.map((r) => r.repo.split("/")[1]).join("、")}）—— 冷启动极快` : "在榜项目全部已存在超过 90 天，没有新项目冒头",
   maxed.length ? `**${maxed.length}** 个项目单日破 2000 ★：${maxed.map((r) => `${r.repo}（+${r.today}）`).join("、")}` : "无单日破 2000 的爆发项目",
   prev.length ? (newcomers.length ? `对比上次榜单，**新面孔 ${newcomers.length}** 个：${newcomers.join("、")}` : "与上次榜单完全一致，无新项目") : "首次生成，下次起会做对比",
   `语言分布：${Object.entries(repos.reduce((m, r) => ((m[r.lang] = (m[r.lang] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(" · ")}`,
