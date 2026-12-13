@@ -56,7 +56,8 @@ async function searchFallback(exclude = new Set(), per = 25) {
   if (process.env.GITHUB_TOKEN) h.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const sinceDays = since === "weekly" ? 14 : 2; // 周榜放宽到近两周
   const from = new Date(Date.now() - sinceDays * 864e5).toISOString().slice(0, 10);
-  const created = new Date(Date.now() - FRESH_MS).toISOString().slice(0, 10);
+  // 候选池和主榜一致放宽到 180 天：新仓库不够时才有货可补，避免列表缩水
+  const created = new Date(Date.now() - OLD_MS).toISOString().slice(0, 10);
   const q = encodeURIComponent(`pushed:>${from} created:>${created} stars:>50`);
   const url = `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=${per * 2}`;
   const res = await fetch(url, { headers: h, signal: AbortSignal.timeout(30000) });
@@ -652,8 +653,9 @@ if (HAS_LLM) {
     const drop = await llmDedupe(repos, notes);
     if (drop.length) {
       const dropSet = new Set(drop);
+      const removed = [];
       for (let i = repos.length - 1; i >= 0; i--) {
-        if (dropSet.has(repos[i].repo)) { repos.splice(i, 1); notes.splice(i, 1); }
+        if (dropSet.has(repos[i].repo)) { removed.push([repos[i], notes[i]]); repos.splice(i, 1); notes.splice(i, 1); }
       }
       if (repos.length < origCount) {
         const exclude = new Set([...prevSet, ...repos.map((r) => r.repo)]);
@@ -664,6 +666,11 @@ if (HAS_LLM) {
           notes.push(await analyze(f).catch(() => ({})));
           if (repos.length >= origCount) break;
         }
+      }
+      // 补不满就把被剔除的放回去：宁可留一个近似仓库，也不让列表缩水
+      while (repos.length < origCount && removed.length) {
+        const [r, n] = removed.pop();
+        repos.push(r); notes.push(n);
       }
       process.stderr.write(`[LLM去重] 剔除 ${drop.join("、")}，补齐到 ${repos.length} 个\n`);
     }
