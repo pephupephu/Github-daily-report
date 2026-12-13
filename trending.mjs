@@ -79,6 +79,8 @@ function descJaccard(a, b) {
 const STOPWORDS = new Set(["github", "repo", "repository", "with", "for", "and", "the", "that", "this", "you", "your", "use", "using", "used", "from", "into", "which", "their", "what", "library", "project", "tool", "open", "source"]);
 // 新锐门槛：首次发布时间(created)距今超过 2 周(14 天)的仓库不进推送
 const FRESH_MS = 14 * 864e5;
+// 老仓库门槛：创建超过 180 天的不再推（即使今天还在涨）
+const OLD_MS = 180 * 864e5;
 // 今日增长数据是否已知且非零：带真实"今日 +N"的仓库优先保留，不被新锐门槛/去重剔除
 function hasToday(r) { const v = String(r.today ?? "").replace(/,/g, "").trim(); return v !== "" && v !== "0"; }
 
@@ -432,6 +434,10 @@ async function scanHFTrendingModels(limit = 8) {
     - (/comfy|comfyui|gguf|fp8|nf4|quantized|turbo|uncensored/i.test(String(r.id || "")) ? 500 : 0)
     + (r.library_name === "diffusers" ? 50 : 0);
   for (const r of Array.isArray(raw) ? raw : []) {
+    // 只保留最近 6 个月内有更新的模型，过滤掉已经很久没更新的（如 deepseek-flash 这类久远开源模型）
+    const lastMod = r.lastModified ? new Date(r.lastModified) : null;
+    const SIX_MONTH_MS = 180 * 864e5;
+    if (lastMod && Date.now() - lastMod.getTime() > SIX_MONTH_MS) continue;
     const id = String(r.id || r.modelId || ""); if (!id || r.private) continue;
     const key = hfBaseKey(r); if (!key) continue;
     const tags = r.tags || []; const licenseTag = tags.find((t) => String(t).startsWith("license:"));
@@ -600,6 +606,8 @@ for (const r of repos) Object.assign(r, await meta(r.repo).catch(() => ({})));
 // 新锐门槛：首次发布超 2 周的主榜仓库剔除，dedupeAndFill 会用 fresh 的 searchFallback 补回原数量
 const targetCount = Math.max(repos.length, 1);
 repos = repos.filter((r) => hasToday(r) || !r.created || new Date(r.created).getTime() >= Date.now() - FRESH_MS);
+// 老仓库直接不收：创建超过 180 天的不进主榜，避免每天都是同一批常青树
+repos = repos.filter((r) => !r.created || new Date(r.created).getTime() >= Date.now() - OLD_MS);
 
 // 历史仓库（最近 15 天推过的主榜+黑马）：latest.json + 过去 15 天 daily-*.md 合并，保证不重复
 const REPORTS = join(ROOT, "reports");
@@ -673,8 +681,8 @@ for (const [i, r] of featured.entries()) {
 
 // ---- 纯计算部分：不需要模型 ----
 const day = new Date().toISOString().slice(0, 10);
-const modelReleases = await scanModelReleases(day).catch((e) => { process.stderr.write(`[大模型发布] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; });
-const hfTrendingModels = await scanHFTrendingModels(8).catch((e) => { process.stderr.write(`[HF热门模型] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; });
+const modelReleases = [];
+const hfTrendingModels = [];
 const num = (r) => +(String(r.today ?? "").replace(/,/g, "")) || 0;
 const total = repos.reduce((s, r) => s + num(r), 0);
 const maxed = repos.filter((r) => num(r) >= 2000);
