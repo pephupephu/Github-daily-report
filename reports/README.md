@@ -113,3 +113,4 @@
 - [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 deepseek-ai/deepseek-harness (+)
 - [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 deepseek-ai/DeepInfer (+)
 - [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 storytold/photocraft (+)
+- [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 deepseek-ai/DeepInfer (+)
