@@ -7,12 +7,35 @@ on:
 permissions:
   contents: write
 
+# 整个 workflow 串行：手动补跑和定时任务不会同时写同一批文件
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
 jobs:
+  # 定时任务兜底：今天已经生成过报告就跳过，避免和 08:00 的本地触发重复发信
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          day=$(date -u +%F)
+          if node -e "process.exit(require('./reports/latest.json').day === process.argv[1] ? 0 : 1)" "$day"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   report:
-    # 同一时间只允许一个运行；改成排队不互杀，避免连点/并发把正在跑的运行杀掉导致前功尽弃
-    concurrency:
-      group: daily-report
-      cancel-in-progress: false
+    needs: gate
+    if: always() && needs.gate.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
