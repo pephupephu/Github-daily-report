@@ -109,3 +109,4 @@
 - [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 koala73/worldmonitor (+607)
 - [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 anomalyco/blood (+)
 - [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 koala73/worldmonitor (+607)
+- [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 nvdriver/nvdriver-windows (+)
