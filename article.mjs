@@ -741,7 +741,6 @@ function buildDocx(data, cidMap) {
       children.push(para(`${String(i + 1).padStart(2, "0")} ${m.vendor} · ${m.model}`, { bold: true, size: 26, color: "C77DFF", before: 220, after: 60 }));
       children.push(para(clean(m.intro)));
       if (m.results) children.push(para(`效果：${clean(m.results)}`));
-      if (m.improvement) children.push(para(`相比之前核心进步：${clean(m.improvement + (m.previousModel ? `（对比：${m.previousModel}）` : ""))}`));
       children.push(para(`官方：${m.officialUrl}`, { color: "576B95", size: 19, after: 40 }));
       children.push(para(`开源：${m.openSourceUrl}`, { color: "576B95", size: 19, after: 40 }));
       children.push(para(`License：${clean(m.license)}`, { color: "576B95", size: 19, after: 200 }));
@@ -756,11 +755,7 @@ function buildDocx(data, cidMap) {
       children.push(para(`${String(i + 1).padStart(2, "0")} ${m.vendor || ""} · ${m.model}`, { bold: true, size: 26, color: "C77DFF", before: 220, after: 60 }));
       children.push(para(clean(m.intro)));
       if (m.results) children.push(para(`效果：${clean(m.results)}`));
-      if (m.improvement) children.push(para(`相比之前核心进步：${clean(m.improvement + (m.previousModel ? `（对比：${m.previousModel}）` : ""))}`));
-      children.push(para(`能否替代当前多模态：${clean(m.replacementAssessment || "未证明；需按你的任务实测")}`));
-      children.push(para(`速度：${clean(m.speed || "未公布")}`, { color: "576B95", size: 19, after: 40 }));
-      if (m.quality) children.push(para(`质量：${clean(m.quality)}`, { color: "576B95", size: 19, after: 40 }));
-      children.push(para(`开源：${m.openSource ? "是" : "否"} · 更快：${m.faster == null ? "未证明" : (m.faster ? "是" : "否")} · 质量更好：${m.betterQuality == null ? "未证明" : (m.betterQuality ? "是" : "否")}${m.license ? ` · License：${m.license}` : ""}`, { color: "576B95", size: 19, after: 40 }));
+      children.push(para(`开源：${m.openSource ? "是" : "否"}${m.license ? ` · License：${m.license}` : ""}`, { color: "576B95", size: 19, after: 40 }));
       if (m.mergedRepos?.length > 1) children.push(para(`已合并同模型模板：${m.mergedRepos.join("、")}`, { color: "576B95", size: 18, after: 40 }));
       if (m.officialUrl || m.url || m.openSourceUrl) children.push(para(`地址：${m.officialUrl || m.url || m.openSourceUrl}`, { color: "576B95", size: 19, after: 200 }));
     });
@@ -791,9 +786,6 @@ function buildDocx(data, cidMap) {
 let data;
 try { data = JSON.parse(readFileSync(join(ROOT, "reports", "latest.json"), "utf8")); }
 catch { console.error("找不到 reports/latest.json —— 先跑 node trending.mjs"); process.exit(1); }
-// 只推仓库：历史 latest.json 里残留的模型数组一律丢弃，HTML/DOCX 都不会再出现模型段落
-data.modelReleases = [];
-data.hfTrendingModels = [];
 
 console.error(`[文章] 处理 ${data.repos.length} 个项目…`);
 if (!LLM) console.error("[警告] 未配置 OPENAI_API_KEY —— 本次为简版文章。去 GitHub 仓库 Settings > Secrets > Actions 添加 OPENAI_API_KEY");
