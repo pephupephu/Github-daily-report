@@ -106,3 +106,4 @@
 - [daily-2026-12-11](./daily-2026-12-11.md) — 榜首 DietrichGebert/ponytail (+645)
 - [daily-2026-12-12](./daily-2026-12-12.md) — 榜首 koala73/worldmonitor (+675)
 - [daily-2026-12-12](./daily-2026-12-12.md) — 榜首 zed-industries/gpui (+648)
+- [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 koala73/worldmonitor (+607)
