@@ -453,6 +453,7 @@ async function scanModelReleases(day) {
   }));
   const j = await askJSON(
     "你是严谨的模型发布核查员。只依据用户提供的官方网页原文判断，不用外部记忆，不猜测。用**中文**。" +
+    "硬性规则：intro/results/improvement 里只能引用官方网页原文出现过的数字；没有就写“未公布”，不要估算、换算或编造倍数/百分比/参数/上下文长度。" +
     '输出 {"modelReleases":[...]}。每个条目字段：vendor, model, releasedAt, officialUrl, openSourceUrl, license, intro, results, improvement, previousModel, openSource, coreModel, minorVersion, evidence。' +
     "只收录 releasedAt===用户指定的今天、官方在今天宣布/发布、真正开源（weights/source + license + 官方 openSourceUrl，不只是 API）、核心旗舰/基础大模型、不是小版本迭代/小补丁/子产品的条目。" +
     "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，绝不编造；improvement=相比 previousModel 或之前核心版本具体提升了什么（能力/速度/上下文/模态/评测数字），没有官方对比就写\"官方未公布与上一代的直接对比\"，不要写\"显著提升\"这类空话；evidence=官方页面证据。" +
@@ -550,6 +551,7 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
   }));
   const j = await askJSON(
     "你是严谨的 Hugging Face 热门模型分析师。只依据用户提供的 HF API + 官方 model card/README，不用外部记忆，不猜测，不编造。用**中文**。" +
+    "硬性规则：intro/results/improvement/speed/quality 里只能引用上面 README/API 原文出现过的数字；没有就写“未公布”，不要估算、换算或编造倍数/百分比/参数/上下文长度。" +
     '输出 {"hfTrendingModels":[...]}。字段：model, vendor, pipelineTag, intro, results, improvement, previousModel, speed, quality, replacementAssessment, canReplaceMultimodal, faster, betterQuality, evidence。' +
     "同一个模型的不同模板/量化/ComfyUI/GGUF/dev 等 repo 必须合并，不分开；modelRepo 名与模型名不要翻译；模型名保留原文。" +
     "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，不编造；improvement=相比 previousModel 或之前核心版本具体提升了什么（能力/速度/上下文/模态/评测数字），没有官方对比就写\"官方未公布与上一代的直接对比\"，不要写\"显著提升\"这类空话；" +
@@ -587,6 +589,7 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
 }
 
 const ANALYST = "你是开源情报分析师。读项目的 README 后用**中文**解释它，不要翻译 tagline，要讲清实际工作流程、核心技术机制、谁在用、有什么坑。\n"
+  + "硬性规则：正文里不得出现 README 和仓库简介中没有的具体数字、倍数、百分比、对象数量、性能数据；不要估算、不要换算、不要编造性能倍数或对象数量。版本号、模型名、协议名、文件名里的数字可以保留。没有原文数据就只写定性描述。\n"
   + '输出 JSON，字段固定为：{"是什么":"3-5句，讲清打开它之后具体能干什么，具体到功能/命令/工作流层面",'
   + '"核心机制":["4-8条，每条一个技术要点，具体到协议/架构/算法名词"],'
   + '"使用场景":["3-5条，谁在什么情况下用"],'
@@ -594,6 +597,34 @@ const ANALYST = "你是开源情报分析师。读项目的 README 后用**中�
   + '"一句话判断":"值不值得抄作业，一句话"}';
 
 const EMPTY = { 是什么: "", 核心机制: [], 使用场景: [], 坑: [], 一句话判断: "", readmeCN: "" };
+
+// LLM 会凭空补“3295 个对象”“快 100 倍”这类 README 里没有的数字。
+// 只保留原文出现过的数字；查不到就丢掉整句，宁可少说也不编。
+function numericTokens(text) {
+  const out = new Set();
+  const s = String(text || "").replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0));
+  for (const m of s.matchAll(/(?<![\w.+\-])(\d[\d,]*(?:\.\d+)?)(?![\w.\-])/g)) {
+    const n = m[1].replace(/,/g, "");
+    if (/^(?:19|20)\d{2}$/.test(n)) continue; // 年份不算数据
+    out.add(n);
+  }
+  return out;
+}
+// 原文里任何位置出现过的数字都算证据（如 “2x” 支撑 “快 2 倍”），
+// 生成文里的数字则用严格边界识别，避免把版本号/模型名当成数据。
+function sourceNumbers(text) {
+  const out = new Set();
+  const s = String(text || "").replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0));
+  for (const m of s.matchAll(/\d[\d,]*(?:\.\d+)?/g)) out.add(m[0].replace(/,/g, ""));
+  return out;
+}
+function keepSupportedSentences(text, sourceNums) {
+  return String(text || "").split(/(?<=[。！？；!?;])/).map((s) => s.trim()).filter(Boolean)
+    .filter((s) => [...numericTokens(s)].every((n) => sourceNums.has(n))).join("");
+}
+function firstSentence(text) {
+  return String(text || "").split(/(?<=[。！？；!?;])/).map((s) => s.trim()).filter(Boolean)[0] || "";
+}
 
 // 新晋潜力仓库：近期新建、从0涨起来的（还没上日榜），放文章最后单独展示
 async function risingRepos(max = 5) {
@@ -651,13 +682,18 @@ async function analyze(repo) {
   }
   try {
     const j = await askJSON(ANALYST, `仓库：${repo.repo}\n语言：${repo.lang}\n简介：${repo.desc}\n\nREADME 摘录：\n${md}`);
+    const sourceNums = sourceNumbers([repo.repo, repo.desc, md, ...(repo.topics || [])].join("\n"));
+    const clean = (v) => keepSupportedSentences(v, sourceNums);
+    const cleanList = (v) => (Array.isArray(v) ? v : [v]).filter(Boolean).map(clean).filter(Boolean);
+    const what = clean(j.是什么);
+    const judge = clean(j.一句话判断);
     return {
       ...EMPTY,
-      是什么: j.是什么 || "",
-      核心机制: Array.isArray(j.核心机制) ? j.核心机制 : [j.核心机制].filter(Boolean),
-      使用场景: Array.isArray(j.使用场景) ? j.使用场景 : [j.使用场景].filter(Boolean),
-      坑: Array.isArray(j.坑) ? j.坑 : [j.坑].filter(Boolean),
-      一句话判断: j.一句话判断 || "",
+      是什么: what || repo.desc || "",
+      核心机制: cleanList(j.核心机制),
+      使用场景: cleanList(j.使用场景),
+      坑: cleanList(j.坑),
+      一句话判断: judge || firstSentence(what) || "值得关注，具体数据以仓库说明为准",
     };
   } catch (e) {
     // LLM 限流/失败时降级到机翻，别让该仓库变成无内容被质量门槛剔除——保证文章不单薄
@@ -685,6 +721,7 @@ async function themes(repos, notes) {
   try {
     return await askJSON(
       "用中文总结这批 GitHub 热门项目反映出的趋势和可抄作业的机会。\n"
+      + "硬性规则：不要写上面列表里没有的具体数字、倍数、百分比；需要举例就用项目名。\n"
       + '输出 JSON，字段固定为：{"信号":["3-5条，每条说明一个可利用的趋势信号"],"可抄作业":["3-5条具体的、能动手做的小项目 idea"]}',
       `今天 GitHub ${since} 榜：\n${list}`,
       0.5,

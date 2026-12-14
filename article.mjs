@@ -56,7 +56,7 @@ const AI_PROMPT = `你是资深公众号科技编辑，为一个 GitHub 热门�
 README 摘录：
 {readme}
 
-本期已用过的开头角度：{used}
+其他仓库本期已用过的开头（只用来避免句式雷同；它们讲的是别的仓库，严禁把这些仓库的对象、功能、数字写进本文）：{used}
 hook（开头）是全文胜负手：读者看完这一句才决定要不要往下读。从该仓库自身找一个具体抓手——一个扎眼的数字、一个真实痛点、一个反常识的设计决策，或者一句感慨——像人随口跟朋友说话那样写出来，有画面、有悬念，但不是标题党。禁止以“分享一个”“爆火”“上榜”“今天看到”这类套话开头，禁止喊口号和排比。
 
 只输出 JSON（不要代码块、不要任何解释）：
@@ -66,9 +66,9 @@ hook（开头）是全文胜负手：读者看完这一句才决定要不要往�
 
 禁止 AI 腔套话，一次都不许出现：值得注意的是、总的来说、总而言之、不可否认、在当今、极大地、深入地、一站式、赋能、致力于、旨在、此外、然而、因此、从而、无缝衔接。写具体事、具体数字、具体动作。整篇各个仓库的写法要各不相同，绝不允许两篇开头相似、结构雷同，每个仓库都要有它自己的开头和展开方式。严禁空洞废话——像"它不是一个又大又全的东西，而是小而精""功能强大、性能优秀""它是为解决XX而生"这类不落地的形容一概不要，要说就说出它到底小在哪、精在哪、哪个具体点强，用能感知的细节或数字说话。
 
-在 what / case / core 的内容里，把关键名词、数字、量化收益用 **双星号** 包起来标黑（如 **7 美元**、**3295 个可编辑对象**、**一块 ESP32-S3 开发板**），每段 1 到 3 处，不要整句加粗。
+在 what / case / core 的内容里，把关键名词、数字、量化收益用 **双星号** 包起来标黑（格式示例：**一个价格**、**一个数量**、**一个型号**；示例只是格式说明，绝对不要把示例里的词或数字写进正文），每段 1 到 3 处，不要整句加粗。
 
-绝对红线（违反即失败）：① 所有数字、百分比、金额、时间、规模，必须出自上面给出的 README/简介原文，README 里没出现的具体数字（如"省100倍""一次改3295个对象""一天能下800首"）一律不许写——不确定就只写定性描述，不编造量级；② 案例（case）一律不写任何具体数字、百分比、金额、人名、机构名，只描述"在什么场景下它能帮上什么"，不带量级——即使 README 有数字，case 也不要引用具体量级，让案例讲"用法和场景"而非"报数字"；③ hook/what 必须是你从该仓库的 README 事实里读出来的，禁止凭空想象功能、禁止把一个仓库的能力套到另一个仓库上、禁止两个仓库写成同一段话；④ 如果 README 太短、提炼不出一个带数字的具体亮点，hook 就老实写"这是个做什么的仓库"，不要硬凑一个看似具体的数字。
+绝对红线（违反即失败）：① 所有数字、百分比、金额、时间、规模，必须出自上面给出的 README/简介原文，README 里没出现的具体数字（如编造性能倍数、对象数量、下载量）一律不许写——不确定就只写定性描述，不编造量级；禁止复用本提示词里的任何示例词、示例数字；② 案例（case）一律不写任何具体数字、百分比、金额、人名、机构名，只描述"在什么场景下它能帮上什么"，不带量级——即使 README 有数字，case 也不要引用具体量级，让案例讲"用法和场景"而非"报数字"；③ hook/what 必须是你从该仓库的 README 事实里读出来的，禁止凭空想象功能、禁止把一个仓库的能力套到另一个仓库上、禁止两个仓库写成同一段话；④ 如果 README 太短、提炼不出一个带数字的具体亮点，hook 就老实写"这是个做什么的仓库"，不要硬凑一个看似具体的数字。
 
 写每个仓库前，先在心里想清楚它区别于同类工具的**那个独一份的优势**到底是什么（性能、上手门槛、开箱即用程度、适用范围、生态、数据来源、成本），再用读者的视角把它讲出来——不是堆特性清单，而是让读者看完能明白"同样干这个事，我为啥用这个而不是别的"。这个优势要能从 README 的细节里读出来，靠你自己读出来，不能靠猜，也不能为了显得厉害硬套一个它没有的优势；不同仓库优势各不相同，绝不允许所有仓库写成同一种"很厉害"的模板腔。`;
 
@@ -123,6 +123,29 @@ async function callAI(prompt) {
 // 智谱免费档限流特征：HTTP 429 / code 1302(账户频率) / 1305(模型过载)，退避重试有效
 const RATE_LIMITED = /HTTP 429|1302|1305|速率|访问量过大/;
 
+// LLM 会复用提示词里的示例数字，也会凭空补 README 没有的数字。
+// 生成文里的数字用严格边界识别，只保留该仓库 README/简介原文出现过的。
+function numericTokens(text) {
+  const out = new Set();
+  const s = String(text || "").replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0));
+  for (const m of s.matchAll(/(?<![\w.+\-])(\d[\d,]*(?:\.\d+)?)(?![\w.\-])/g)) {
+    const n = m[1].replace(/,/g, "");
+    if (/^(?:19|20)\d{2}$/.test(n)) continue;
+    out.add(n);
+  }
+  return out;
+}
+function sourceNumbers(text) {
+  const out = new Set();
+  const s = String(text || "").replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0));
+  for (const m of s.matchAll(/\d[\d,]*(?:\.\d+)?/g)) out.add(m[0].replace(/,/g, ""));
+  return out;
+}
+function keepSupportedSentences(text, sourceNums) {
+  return String(text || "").split(/(?<=[。！？；!?;])/).map((s) => s.trim()).filter(Boolean)
+    .filter((s) => [...numericTokens(s)].every((n) => sourceNums.has(n))).join("");
+}
+
 async function analyzeOne(r, md, usedHooks = []) {
   if (!LLM) return null;
   const prompt = AI_PROMPT
@@ -131,7 +154,14 @@ async function analyzeOne(r, md, usedHooks = []) {
     .replace("{desc}", r.desc || "").replace("{readme}", md.slice(0, 4000));
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
-      return await callAI(prompt);
+      const out = await callAI(prompt);
+      const source = [r.repo, r.desc, md.slice(0, 4000), ...(r.topics || []), r.stars, r.today].filter(Boolean).join("\n");
+      const nums = sourceNumbers(source);
+      for (const k of ["hook", "oneliner", "what", "core", "who"]) out[k] = keepSupportedSentences(out[k], nums);
+      out.case = keepSupportedSentences(out.case, new Set());   // case 本来就不许出现任何具体数字
+      // 数字句全被删掉时，退回 trending 已核对过的中文摘要，别让整个仓库变空壳
+      if (!out.what) out.what = String(r.summary || r.desc || "").trim();
+      return out;
     } catch (e) {
       if (attempt < 3 && (RATE_LIMITED.test(e.message) || /aborted|timeout/i.test(e.message))) {
         const wait = [25000, 60000, 120000][attempt];
