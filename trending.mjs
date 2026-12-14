@@ -749,12 +749,14 @@ repos = repos.filter((r) => hasToday(r) || !r.created || new Date(r.created).get
 repos = repos.filter((r) => !r.created || new Date(r.created).getTime() >= Date.now() - OLD_MS);
 
 // 历史仓库（最近 15 天推过的主榜+黑马）：latest.json + 过去 15 天 daily-*.md 合并，保证不重复
+// 但当天自己的报告不算历史——否则白天重跑一次，可推荐的仓库被自己挤掉，只剩两三个
 const REPORTS = join(ROOT, "reports");
+const today = new Date().toISOString().slice(0, 10);
 let prev = [];
 let prevModelEntries = [];
 try {
   const j = JSON.parse(readFileSync(join(REPORTS, "latest.json"), "utf8"));
-  prev = [...(j.repos || []), ...(j.featured || [])].map((r) => r.repo).filter(Boolean);
+  prev = j.day === today ? [] : [...(j.repos || []), ...(j.featured || [])].map((r) => r.repo).filter(Boolean);
   prevModelEntries = [...(j.modelReleases || []), ...(j.hfTrendingModels || [])];
 } catch {}
 const MONTH_MS = 15 * 864e5;   // 最近 15 天已推过的不重复
@@ -763,7 +765,7 @@ try {
   const files = existsSync(REPORTS) ? readdirSync(REPORTS) : [];
   for (const f of files) {
     const m = f.match(/^daily-(\d{4}-\d{2}-\d{2})\.md$/);
-    if (!m) continue;
+    if (!m || m[1] === today) continue;
     const t = new Date(m[1]).getTime();
     if (isNaN(t) || t < monthAgo) continue;   // 只看最近 15 天
     const txt = readFileSync(join(REPORTS, f), "utf8");
