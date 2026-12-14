@@ -115,3 +115,4 @@
 - [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 storytold/photocraft (+)
 - [daily-2026-12-13](./daily-2026-12-13.md) — 榜首 deepseek-ai/DeepInfer (+)
 - [daily-2026-12-14](./daily-2026-12-14.md) — 榜首 Ebony-Vinyl/dsh-our-free-model (+)
+- [daily-2026-12-14](./daily-2026-12-14.md) — 榜首 Gathin23/cleanyourtv (+)
