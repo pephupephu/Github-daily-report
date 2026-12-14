@@ -272,9 +272,13 @@ async function askJSON(system, user, temperature = 0.3) {
       const text = await res.text();
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 150)}`);
       try {
-        return extractJSON(JSON.parse(text).choices?.[0]?.message?.content);
+        const body = JSON.parse(text);
+        const content = body.choices?.[0]?.message?.content;
+        if (typeof content !== "string" || !content.trim())
+          throw new Error(`空回复（finish_reason: ${body.choices?.[0]?.finish_reason || "-"}）`);
+        return extractJSON(content);
       } catch (e) {
-        throw new Error(`后端未返回预期 JSON（content-type: ${res.headers.get("content-type")}, 开头: ${JSON.stringify(text.slice(0, 40))}）`);
+        throw new Error(`后端未返回预期 JSON（${e.message.slice(0, 80)}；content-type: ${res.headers.get("content-type")}，开头: ${JSON.stringify(text.slice(0, 60))}）`);
       }
     } catch (e) {
       lastErr = e;
@@ -549,8 +553,7 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
     try { const res = await fetch(`https://huggingface.co/${repo}/resolve/main/README.md`, { headers: { ...UA, accept: "text/plain" }, signal: AbortSignal.timeout(20000) }); if (res.ok) readme = (await res.text()).slice(0, 9000); } catch {}
     return `### ${repo}\nMerged templates/repositories: ${g.mergedRepos.join(", ")}\nPipeline: ${g.rep.pipeline_tag || ""}\nLicense: ${g.license}\nTrendingScore: ${g.rep.trendingScore ?? ""}\nDownloads: ${g.rep.downloads ?? ""}\nLikes: ${g.rep.likes ?? ""}\nREADME:\n${readme}`;
   }));
-  const j = await askJSON(
-    "你是严谨的 Hugging Face 热门模型分析师。只依据用户提供的 HF API + 官方 model card/README，不用外部记忆，不猜测，不编造。用**中文**。" +
+  const HF_SYS = "你是严谨的 Hugging Face 热门模型分析师。只依据用户提供的 HF API + 官方 model card/README，不用外部记忆，不猜测，不编造。用**中文**。" +
     "硬性规则：intro/results/improvement/speed/quality 里只能引用上面 README/API 原文出现过的数字；没有就写“未公布”，不要估算、换算或编造倍数/百分比/参数/上下文长度。" +
     '输出 {"hfTrendingModels":[...]}。字段：model, vendor, pipelineTag, intro, results, improvement, previousModel, speed, quality, replacementAssessment, canReplaceMultimodal, faster, betterQuality, evidence。' +
     "同一个模型的不同模板/量化/ComfyUI/GGUF/dev 等 repo 必须合并，不分开；modelRepo 名与模型名不要翻译；模型名保留原文。" +
@@ -558,9 +561,20 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
     "speed=有无官方速度/latency/throughput 证据，没有则明确说未公布；quality=质量效果；open source/weights + license 保留。" +
     "replacementAssessment=是否能替换用户当前的多模态模型：指出适用场景；faster/betterQuality 只有与指定前代或当前 baseline 有官方证据才 true，否则 null；" +
     "不能断言比用户当前模型更快/更好；除非 model card 有证据。精准把握每个模型核心；尤其 Ideogram 4.6 要抓住'在一张图上不断迭代编辑直到满足要求，每次只改要求的部分、其余保持不变，可把上一张作为下一张的输入，也可用一张或多张参考图'的核心差异。" +
-    "intro/results/improvement/replacementAssessment/speed/quality 全部中文；保留 model/repo/product/benchmark 名、数字、单位、license；不翻译 Nano Banana 3。没有可验证内容就说未公布，不凑数。",
-    scraped.join("\n\n").slice(0, 80000), 0.1,
-  );
+    "intro/results/improvement/replacementAssessment/speed/quality 全部中文；保留 model/repo/product/benchmark 名、数字、单位、license；不翻译 Nano Banana 3。没有可验证内容就说未公布，不凑数。";
+  // 一次要 8 个模型的完整字段，回复很容易被截断成半截 JSON；失败就拆成两批、再不行四批
+  const askHf = async (list) => (await askJSON(HF_SYS, list.join("\n\n").slice(0, 40000), 0.1))?.hfTrendingModels || [];
+  let hfRaw = [];
+  try { hfRaw = await askHf(scraped); }
+  catch (e) {
+    process.stderr.write(`[HF热门模型] 合并请求失败（${String(e.message || e).slice(0, 80)}）→ 拆成两批重试\n`);
+    const mid = Math.ceil(scraped.length / 2);
+    for (const part of [scraped.slice(0, mid), scraped.slice(mid)]) {
+      if (!part.length) continue;
+      try { hfRaw.push(...await askHf(part)); } catch (e2) { process.stderr.write(`[HF热门模型] 分批仍失败：${String(e2.message || e2).slice(0, 80)}\n`); }
+    }
+  }
+  const j = { hfTrendingModels: hfRaw };
   const translated = [];
   for (const m of (j?.hfTrendingModels || []).slice(0, limit)) {
     const name = String(m.model || m.sourceRepo || "").trim(); if (!name) continue;
