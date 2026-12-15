@@ -1,7 +1,7 @@
 name: daily report + email
 on:
   schedule:
-    - cron: "0 0 * * *"   # 每天 UTC 00:00（北京时间 08:00）
+    - cron: "0 20 * * *"   # 每天 UTC 20:00（北京时间次日 04:00）
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 定时任务兜底：今天已经生成过报告就跳过，避免和 08:00 的本地触发重复发信
+  # 定时任务兜底：今天已经生成过报告就跳过，避免和 04:00 的本地触发重复发信
   gate:
     runs-on: ubuntu-latest
     outputs:
@@ -26,7 +26,7 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          day=$(date -u +%F)
+          day=$(date -u -d '+8 hours' +%F)   # 北京时间日期，和 trending.mjs 的报告日期一致
           if node -e "process.exit(require('./reports/latest.json').day === process.argv[1] ? 0 : 1)" "$day"; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
@@ -98,7 +98,7 @@ jobs:
           git add reports out shots
           # 内容和上次一样就跳过，别让空提交把整个 job 变成失败
           if git diff --staged --quiet; then echo "报告无变化，跳过提交"; exit 0; fi
-          git commit -q -m "report: $(date -u +%F)"
+          git commit -q -m "report: $(date -u -d '+8 hours' +%F)"
           # 定时任务和本地推送会撞车，必须 rebase 后再推，否则 non-fast-forward
           for i in 1 2 3; do
             if git push; then exit 0; fi

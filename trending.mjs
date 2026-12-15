@@ -9,6 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const since = process.argv[2] || "daily";
+// 报告日期按北京时间算：推送在 04:00（UTC 20:00）时 UTC 还是前一天，用 UTC 日期会把两天的报告算成同一天
+const cnDay = (d = new Date()) => new Date(d.getTime() + 8 * 3600e3).toISOString().slice(0, 10);
 
 // 分析后端：自备 key（唯一可靠的 LLM 路径）。没 key 就降级到机器翻译。
 // 支持多 key 轮换（OPENAI_API_KEY / _2 / _3 …）：智谱免费档单账号限流，多账号轮流用摊平负载，减少 1305
@@ -64,8 +66,16 @@ async function searchFallback(exclude = new Set(), per = 25) {
   const created = new Date(Date.now() - OLD_MS).toISOString().slice(0, 10);
   const q = encodeURIComponent(`pushed:>${from} created:>${created} stars:>50`);
   const url = `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=${per * 2}`;
-  const res = await fetch(url, { headers: h, signal: AbortSignal.timeout(30000) });
-  if (!res.ok) throw new Error(`搜索 API HTTP ${res.status}`);
+  let res, lastErr;
+  for (let i = 0; i < 3; i++) {
+    try {
+      res = await fetch(url, { headers: h, signal: AbortSignal.timeout(30000) });
+      if (res.ok) break;
+      lastErr = new Error(`搜索 API HTTP ${res.status}`);
+    } catch (e) { lastErr = e; }
+    await new Promise((r) => setTimeout(r, 4000 * (i + 1)));
+  }
+  if (!res?.ok) throw lastErr || new Error("搜索 API 无响应");
   const j = await res.json();
   return (j.items || [])
     .map((it) => ({ repo: it.full_name, lang: it.language || "—", desc: it.description || "", today: "", url: `https://github.com/${it.full_name}` }))
@@ -107,7 +117,8 @@ async function dedupeAndFill(list, prevSet, count) {
   }
   if (filtered.length >= count) return filtered.slice(0, count);
   const exclude = new Set([...prevSet, ...filtered.map((r) => r.repo)]);
-  const fill = await searchFallback(exclude, count - filtered.length).catch(() => []);
+  const fill = await searchFallback(exclude, count - filtered.length).catch((e) => { process.stderr.write(`[去重] 搜索补齐失败：${String(e.message || e).slice(0, 80)}\n`); return []; });
+  if (!fill.length) process.stderr.write(`[去重] 只够 ${filtered.length} 个仓库（目标 ${count}），搜索补齐为空\n`);
   for (const r of fill) {
     if (seen.has(r.repo)) continue;
     Object.assign(r, await meta(r.repo).catch(() => ({})));
@@ -757,7 +768,7 @@ let repos = await (async () => {
 })();
 for (const r of repos) Object.assign(r, await meta(r.repo).catch(() => ({})));
 // 新锐门槛：首次发布超 2 周的主榜仓库剔除，dedupeAndFill 会用 fresh 的 searchFallback 补回原数量
-const targetCount = Math.max(repos.length, 1);
+const targetCount = Math.max(repos.length, 10);
 repos = repos.filter((r) => hasToday(r) || !r.created || new Date(r.created).getTime() >= Date.now() - FRESH_MS);
 // 老仓库直接不收：创建超过 180 天的不进主榜，避免每天都是同一批常青树
 repos = repos.filter((r) => !r.created || new Date(r.created).getTime() >= Date.now() - OLD_MS);
@@ -765,7 +776,7 @@ repos = repos.filter((r) => !r.created || new Date(r.created).getTime() >= Date.
 // 历史仓库（最近 15 天推过的主榜+黑马）：latest.json + 过去 15 天 daily-*.md 合并，保证不重复
 // 但当天自己的报告不算历史——否则白天重跑一次，可推荐的仓库被自己挤掉，只剩两三个
 const REPORTS = join(ROOT, "reports");
-const today = new Date().toISOString().slice(0, 10);
+const today = cnDay();
 let prev = [];
 let prevModelEntries = [];
 try {
@@ -845,7 +856,7 @@ for (const [i, r] of featured.entries()) {
 }
 
 // ---- 纯计算部分：不需要模型 ----
-const day = new Date().toISOString().slice(0, 10);
+const day = cnDay();
 // 名字、仓库、URL 都归一化：只看名字会在推荐了 Qwen4 后又推 ukisai/Swift-Qwen4 这类同底座的微调仓库
 const prevModelKeys = new Set();
 for (const m of prevModelEntries) {
