@@ -430,6 +430,72 @@ async function translateModelReleaseFields(m) {
   return { ...m, results: results || originalResults, improvement: improvement || originalImprovement };
 }
 
+// ---- 模型介绍字段去重：效果/进步不能互相照抄，不同模型不能出现重复句 ----
+const splitModelSentences = (text) => (String(text || "").match(/[^。！？；!?;\n]+(?:[。！？；!?;]+|$)/g) || []).map((s) => s.trim()).filter(Boolean);
+const modelSimText = (text) => String(text || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+function modelBigrams(text) {
+  const s = modelSimText(text); const set = new Set();
+  for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2));
+  return set;
+}
+function modelCoverage(sentence, reference) {
+  const a = modelBigrams(sentence), b = modelBigrams(reference);
+  if (!a.size || !b.size) return 0;
+  let hit = 0; for (const g of a) if (b.has(g)) hit++;
+  return hit / a.size;
+}
+function nearDupModelSent(a, b, minBoth = 0.72) {
+  const na = modelSimText(a), nb = modelSimText(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  if (na.length >= 6 && nb.includes(na)) return true;
+  if (nb.length >= 6 && na.includes(nb)) return true;
+  if (na.length < 12 || nb.length < 12) return false;
+  return modelCoverage(a, b) >= minBoth && modelCoverage(b, a) >= minBoth;
+}
+function dedupeModelSentences(text, minBoth = 0.72) {
+  const kept = [];
+  for (const s of splitModelSentences(text)) {
+    if (kept.some((k) => nearDupModelSent(s, k, minBoth))) continue;
+    kept.push(s);
+  }
+  return kept.join("");
+}
+function normalizeModelFields(models) {
+  const seenAcross = [];
+  const isDelta = (s) => /相比|对比|提升|改进|增强|优化|降低|减少|缩短|提高|优于|超过|快于|compared|improve|outperform|faster|better|reduce/i.test(s);
+  for (const m of models) {
+    if (!m || typeof m !== "object") continue;
+    const shortName = String(m.model || "").split("/").pop() || "该模型";
+    const origIntro = dedupeModelSentences(m.intro, 0.45);
+    const introSents = splitModelSentences(origIntro);
+    let resSents = splitModelSentences(dedupeModelSentences(m.results));
+    const impBefore = splitModelSentences(dedupeModelSentences(m.improvement));
+    // “相比前代”的句子归进步：results 里混入的删掉，让两栏不再重复
+    resSents = resSents.filter((s) => !(isDelta(s) && impBefore.some((i) => nearDupModelSent(s, i))));
+    resSents = resSents.filter((s) => !introSents.some((r) => nearDupModelSent(s, r) || modelCoverage(s, r) >= 0.65) && !(modelSimText(s).length >= 14 && modelCoverage(s, origIntro) >= 0.82));
+    let results = resSents.join("");
+    const baseRefs = [...introSents, ...splitModelSentences(results)];
+    const impSents = impBefore.filter((s) => !baseRefs.some((r) => nearDupModelSent(s, r)) && !(modelSimText(s).length >= 14 && modelCoverage(s, `${origIntro} ${results}`) >= 0.82));
+    let improvement = impSents.join("");
+    // 清洗后为空或只有通用“未公布”套话：写成带本模型名的句子，避免多个模型出现一模一样的文案
+    if (!results.trim() || /^官方未公布[。.!！]?\s*$/.test(results.trim())) results = `官方未公布 ${shortName} 的公开评测数据`;
+    if (!improvement.trim() || (/官方未公布/.test(improvement) && /(上一代|前代|之前版本|对比)/.test(improvement) && !improvement.includes(shortName))) improvement = `官方未公布 ${shortName} 与前代的直接对比`;
+    // 跨模型去重：别的模型已经说过的句子，本模型不再复述
+    const stripAcross = (text) => splitModelSentences(text).filter((s) => {
+      const ns = modelSimText(s);
+      if (/未公布/.test(s) || ns.length < 8) return true;
+      return !seenAcross.some((p) => nearDupModelSent(s, p));
+    }).join("");
+    const intro = stripAcross(origIntro) || origIntro;
+    results = stripAcross(results) || `官方未公布 ${shortName} 的公开评测数据`;
+    improvement = stripAcross(improvement) || `官方未公布 ${shortName} 与前代的直接对比`;
+    for (const field of [intro, results, improvement]) for (const s of splitModelSentences(field)) seenAcross.push(s);
+    m.intro = intro; m.results = results; m.improvement = improvement;
+  }
+  return models;
+}
+
 function hfBaseKey(r) {
   let key = String(r.id || r.modelId || "").split("/").pop().toLowerCase(); if (!key) return "";
   const template = /[-_.](?:comfy|comfyui|gguf|fp8|nf4|bf16|int8|int4|mxfp4|safetensors)$/;
@@ -479,7 +545,7 @@ async function scanModelReleases(day) {
     "硬性规则：intro/results/improvement 里只能引用官方网页原文出现过的数字；没有就写“未公布”，不要估算、换算或编造倍数/百分比/参数/上下文长度。" +
     '输出 {"modelReleases":[...]}。每个条目字段：vendor, model, releasedAt, officialUrl, openSourceUrl, license, intro, results, improvement, previousModel, openSource, coreModel, minorVersion, evidence。' +
     "只收录 releasedAt===用户指定的今天、官方在今天宣布/发布、真正开源（weights/source + license + 官方 openSourceUrl，不只是 API）、核心旗舰/基础大模型、不是小版本迭代/小补丁/子产品的条目。" +
-    "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，绝不编造；improvement=相比 previousModel 或之前核心版本具体提升了什么（能力/速度/上下文/模态/评测数字），没有官方对比就写\"官方未公布与上一代的直接对比\"，不要写\"显著提升\"这类空话；evidence=官方页面证据。" +
+    "intro=模型介绍（只讲是什么、做什么、核心机制，不写评测成绩）；results=官方公布的效果/评测/样例（不要抄 intro，不要写相比前代提升），没有可验证数字就只写官方定性效果，绝不编造；improvement=相比 previousModel 或之前核心版本具体提升了什么（能力/速度/上下文/模态/评测数字），不要抄 intro 或 results，没有官方对比就写\"官方未公布<模型名>与前代的直接对比\"，不要写\"显著提升\"这类空话；previousModel 只有官方页面明确提到同系列前代名称时才填，否则留空；不同模型条目之间禁止出现相同句子；evidence=官方页面证据。" +
     "intro/results/improvement 内容必须用中文；results 要翻译并说清官方效果/评测/样例，improvement 要翻译并说清相比之前核心的进步；保留模型名、仓库名、产品名、benchmark 名、数字、单位，不翻译 Nano Banana 3。" +
     "你要关注 Google(Nano Banana 3 等)、Anthropic(Opus 5.5 / Fable 5 等)、MiniMax(M4 等)、DeepSeek、Moonshot AI(Kimi/月之暗面)、以及其它大厂，但过滤规则不能放宽。没有符合的就 {\"modelReleases\":[]}.",
     `今天=${day}\n\n${scraped.join("\n\n").slice(0, 80000)}`, 0.1,
@@ -570,16 +636,20 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
   const scraped = await Promise.all(top.map(async (g) => {
     const repo = String(g.rep.id || g.rep.modelId || ""); let readme = "";
     try { const res = await fetch(`https://huggingface.co/${repo}/resolve/main/README.md`, { headers: { ...UA, accept: "text/plain" }, signal: AbortSignal.timeout(20000) }); if (res.ok) readme = (await res.text()).slice(0, 9000); } catch {}
+    g.readme = readme;
     return `### ${repo}\nMerged templates/repositories: ${g.mergedRepos.join(", ")}\nPipeline: ${g.rep.pipeline_tag || ""}\nLicense: ${g.license}\nTrendingScore: ${g.rep.trendingScore ?? ""}\nDownloads: ${g.rep.downloads ?? ""}\nLikes: ${g.rep.likes ?? ""}\nREADME:\n${readme}`;
   }));
   const HF_SYS = "你是严谨的 Hugging Face 热门模型分析师。只依据用户提供的 HF API + 官方 model card/README，不用外部记忆，不猜测，不编造。用**中文**。" +
     "硬性规则：intro/results/improvement/speed/quality 里只能引用上面 README/API 原文出现过的数字；没有就写“未公布”，不要估算、换算或编造倍数/百分比/参数/上下文长度。" +
     '输出 {"hfTrendingModels":[...]}。字段：model, vendor, pipelineTag, intro, results, improvement, previousModel, speed, quality, replacementAssessment, canReplaceMultimodal, faster, betterQuality, evidence。' +
     "同一个模型的不同模板/量化/ComfyUI/GGUF/dev 等 repo 必须合并，不分开；modelRepo 名与模型名不要翻译；模型名保留原文。" +
-    "intro=模型介绍；results=官方公布的效果/评测/样例，没有可验证数字就只写官方定性效果，不编造；improvement=相比 previousModel 或之前核心版本具体提升了什么（能力/速度/上下文/模态/评测数字），没有官方对比就写\"官方未公布与上一代的直接对比\"，不要写\"显著提升\"这类空话；" +
-    "speed=有无官方速度/latency/throughput 证据，没有则明确说未公布；quality=质量效果；open source/weights + license 保留。" +
+    "intro=模型介绍（只讲本模型是什么、做什么、核心机制，不写评测分数，不写相比前代提升）；" +
+    "results=仅写本模型官方公布的评测/效果/样例（不要抄 intro，不要写“相比前代”的句子）；" +
+    "improvement=仅写本模型 README 明确给出的相比 previousModel 或之前核心版本的具体提升（能力/速度/上下文/模态/评测数字），不要抄 intro 或 results；没有官方对比就写“官方未公布<模型名>与前代的直接对比”，不要写“显著提升”这类空话；" +
+    "每个模型的 intro/results/improvement 必须只基于该模型自己的 README，不同模型之间禁止出现相同句子或相同套话；previousModel 只有 README 明确提到同系列前代名称时才填，否则留空，禁止拿其它候选模型或不相关模型充当前代；" +
+    "speed=有无官方速度/latency/throughput 证据，没有则明确说未公布；quality=对官方效果的简短定性评价，不要整段照抄 results；open source/weights + license 保留。" +
     "replacementAssessment=是否能替换用户当前的多模态模型：指出适用场景；faster/betterQuality 只有与指定前代或当前 baseline 有官方证据才 true，否则 null；" +
-    "不能断言比用户当前模型更快/更好；除非 model card 有证据。精准把握每个模型核心；尤其 Ideogram 4.6 要抓住'在一张图上不断迭代编辑直到满足要求，每次只改要求的部分、其余保持不变，可把上一张作为下一张的输入，也可用一张或多张参考图'的核心差异。" +
+    "不能断言比用户当前模型更快/更好；除非 model card 有证据。精准把握每个模型核心差异。" +
     "intro/results/improvement/replacementAssessment/speed/quality 全部中文；保留 model/repo/product/benchmark 名、数字、单位、license；不翻译 Nano Banana 3。没有可验证内容就说未公布，不凑数。";
   // 一次要 8 个模型的完整字段，回复很容易被截断成半截 JSON；失败就拆成两批、再不行四批
   const askHf = async (list) => (await askJSON(HF_SYS, list.join("\n\n").slice(0, 40000), 0.1))?.hfTrendingModels || [];
@@ -605,11 +675,17 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
     }
     const repo = String(group.rep.id);
     const url = `https://huggingface.co/${repo}`;
-    let out = await translateModelReleaseFields({ ...m, model: name });   // results + improvement
-    const keep = [name, m.vendor, m.previousModel, repo].filter(Boolean);
+    const modelCard = String(group.readme || "").toLowerCase();
+    let previousModel = String(m.previousModel || "").trim();
+    if (previousModel) {
+      const prevBase = previousModel.split("/").pop().toLowerCase();
+      if (prevBase.length < 3 || !(modelCard.includes(previousModel.toLowerCase()) || modelCard.includes(prevBase))) previousModel = "";
+    }
+    let out = await translateModelReleaseFields({ ...m, model: name, previousModel });   // results + improvement
+    const keep = [name, m.vendor, previousModel, repo].filter(Boolean);
     const intro = await translateCNKeepNames(String(m.intro || "").trim(), keep); const speed = await translateCNKeepNames(String(m.speed || "未公布").trim(), keep); const quality = await translateCNKeepNames(String(m.quality || "").trim(), keep); const replacementAssessment = await translateCNKeepNames(String(m.replacementAssessment || "").trim(), keep);
     translated.push({
-      ...m, ...out, model: name, vendor: m.vendor || repo.split("/")[0] || "Hugging Face", sourceRepo: repo, url, officialUrl: url, openSourceUrl: url,
+      ...m, ...out, model: name, previousModel, vendor: m.vendor || repo.split("/")[0] || "Hugging Face", sourceRepo: repo, url, officialUrl: url, openSourceUrl: url,
       intro: intro || String(m.intro || name), speed: speed || "未公布", quality, replacementAssessment,
       releasedAt: group?.created || String(group?.rep?.createdAt || "").slice(0, 10),
       canReplaceMultimodal: typeof m.canReplaceMultimodal === "boolean" ? m.canReplaceMultimodal : null,
@@ -880,6 +956,7 @@ const modelReleases = (await scanModelReleases(utcDay).catch((e) => { process.st
 const coreModelKeys = new Set(modelReleases.map((m) => normName(m.model)));
 const hfTrendingModels = (await scanHFTrendingModels(8, prevModelKeys).catch((e) => { process.stderr.write(`[HF热门模型] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; }))
   .filter((m) => !isPrevModel(m) && !coreModelKeys.has(normName(m.model)));
+normalizeModelFields([...modelReleases, ...hfTrendingModels]);
 const num = (r) => +(String(r.today ?? "").replace(/,/g, "")) || 0;
 const total = repos.reduce((s, r) => s + num(r), 0);
 const maxed = repos.filter((r) => num(r) >= 2000);
