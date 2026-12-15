@@ -65,21 +65,29 @@ async function searchFallback(exclude = new Set(), per = 25) {
   // 候选池和主榜一致：只补 90 天内新建的仓库，避免为了凑数把常青树塞回来
   const created = new Date(Date.now() - OLD_MS).toISOString().slice(0, 10);
   const q = encodeURIComponent(`pushed:>${from} created:>${created} stars:>50`);
-  const url = `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=${per * 2}`;
-  let res, lastErr;
-  for (let i = 0; i < 3; i++) {
-    try {
-      res = await fetch(url, { headers: h, signal: AbortSignal.timeout(30000) });
-      if (res.ok) break;
-      lastErr = new Error(`搜索 API HTTP ${res.status}`);
-    } catch (e) { lastErr = e; }
-    await new Promise((r) => setTimeout(r, 4000 * (i + 1)));
+  const out = [];
+  // shortcut: 最多翻 5 页（500 条）；只要第一页的话前排全是近 15 天已推过的常客，补不满
+  for (let page = 1; page <= 5 && out.length < per; page++) {
+    const url = `https://api.github.com/search/repositories?q=${q}&sort=stars&order=desc&per_page=100&page=${page}`;
+    let res, lastErr;
+    for (let i = 0; i < 3; i++) {
+      try {
+        res = await fetch(url, { headers: h, signal: AbortSignal.timeout(30000) });
+        if (res.ok) break;
+        lastErr = new Error(`搜索 API HTTP ${res.status}`);
+      } catch (e) { lastErr = e; }
+      await new Promise((r) => setTimeout(r, 4000 * (i + 1)));
+    }
+    if (!res?.ok) throw lastErr || new Error("搜索 API 无响应");
+    const items = (await res.json()).items || [];
+    for (const it of items) {
+      if (!it.full_name || exclude.has(it.full_name)) continue;
+      out.push({ repo: it.full_name, lang: it.language || "—", desc: it.description || "", today: "", url: `https://github.com/${it.full_name}` });
+      if (out.length >= per) break;
+    }
+    if (items.length < 100) break;
   }
-  if (!res?.ok) throw lastErr || new Error("搜索 API 无响应");
-  const j = await res.json();
-  return (j.items || [])
-    .map((it) => ({ repo: it.full_name, lang: it.language || "—", desc: it.description || "", today: "", url: `https://github.com/${it.full_name}` }))
-    .filter((r) => r.repo && !exclude.has(r.repo));
+  return out;
 }
 
 // 描述相似度：用去停用词后的词袋 Jaccard。两篇简介共用词占比高 → 判为"介绍重复"。
@@ -118,7 +126,6 @@ async function dedupeAndFill(list, prevSet, count) {
   if (filtered.length >= count) return filtered.slice(0, count);
   const exclude = new Set([...prevSet, ...filtered.map((r) => r.repo)]);
   const fill = await searchFallback(exclude, count - filtered.length).catch((e) => { process.stderr.write(`[去重] 搜索补齐失败：${String(e.message || e).slice(0, 80)}\n`); return []; });
-  if (!fill.length) process.stderr.write(`[去重] 只够 ${filtered.length} 个仓库（目标 ${count}），搜索补齐为空\n`);
   for (const r of fill) {
     if (seen.has(r.repo)) continue;
     Object.assign(r, await meta(r.repo).catch(() => ({})));
@@ -126,6 +133,7 @@ async function dedupeAndFill(list, prevSet, count) {
     filtered.push(r);
     if (filtered.length >= count) break;
   }
+  if (filtered.length < count) process.stderr.write(`[去重] 只够 ${filtered.length} 个仓库（目标 ${count}）\n`);
   return filtered;
 }
 
@@ -857,6 +865,8 @@ for (const [i, r] of featured.entries()) {
 
 // ---- 纯计算部分：不需要模型 ----
 const day = cnDay();
+// 模型发布按 UTC 当天校验：北京时间 04:00 时 UTC 还是前一天，用北京日期会永远查不到当天新建的 HF 仓库
+const utcDay = new Date().toISOString().slice(0, 10);
 // 名字、仓库、URL 都归一化：只看名字会在推荐了 Qwen4 后又推 ukisai/Swift-Qwen4 这类同底座的微调仓库
 const prevModelKeys = new Set();
 for (const m of prevModelEntries) {
@@ -865,7 +875,7 @@ for (const m of prevModelEntries) {
   if (base) prevModelKeys.add(base);
 }
 const isPrevModel = (m) => [m?.model, m?.sourceRepo, m?.openSourceUrl, m?.url].some((s) => prevModelKeys.has(normName(s)));
-const modelReleases = (await scanModelReleases(day).catch((e) => { process.stderr.write(`[大模型发布] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; }))
+const modelReleases = (await scanModelReleases(utcDay).catch((e) => { process.stderr.write(`[大模型发布] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; }))
   .filter((m) => !prevModelKeys.has(normName(m.model)));
 const coreModelKeys = new Set(modelReleases.map((m) => normName(m.model)));
 const hfTrendingModels = (await scanHFTrendingModels(8, prevModelKeys).catch((e) => { process.stderr.write(`[HF热门模型] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; }))
