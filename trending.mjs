@@ -467,7 +467,7 @@ function normalizeModelFields(models) {
   for (const m of models) {
     if (!m || typeof m !== "object") continue;
     const shortName = String(m.model || "").split("/").pop() || "该模型";
-    const origIntro = dedupeModelSentences(m.intro, 0.45);
+    let origIntro = dedupeModelSentences(m.intro, 0.45);
     const introSents = splitModelSentences(origIntro);
     let resSents = splitModelSentences(dedupeModelSentences(m.results));
     const impBefore = splitModelSentences(dedupeModelSentences(m.improvement));
@@ -483,13 +483,35 @@ function normalizeModelFields(models) {
     const baseRefs = [...introSents, ...splitModelSentences(results)];
     const impSents = impBefore.filter((s) => !baseRefs.some((r) => nearDupModelSent(s, r)) && !(modelSimText(s).length >= 14 && modelCoverage(s, `${origIntro} ${results}`) >= 0.82));
     let improvement = impSents.join("");
-    const prevShort = String(m.previousModel || "").split("/").pop().trim();
+    // 介绍里如果又写了一遍“相比前代/改进”的效果句，删掉，避免和效果/进步栏重复
+    const baseFacts = [...splitModelSentences(improvement), ...splitModelSentences(results)];
+    const introTrimmed = introSents.filter((s) => !baseFacts.some((r) => {
+      if (nearDupModelSent(s, r)) return true;
+      const a = modelCoverage(s, r), b = modelCoverage(r, s);
+      return Math.min(a, b) >= 0.35 && Math.max(a, b) >= 0.55;
+    })).join("");
+    if (introTrimmed.trim()) origIntro = introTrimmed;
+    let prevShort = String(m.previousModel || "").split("/").pop().trim();
+    const shareFamily = (a, b) => {
+      const na = modelSimText(a), nb = modelSimText(b);
+      if (!na || !nb) return false;
+      const min = Math.min(na.length, nb.length);
+      let i = 0; while (i < min && na[i] === nb[i]) i++;
+      return i >= Math.max(4, Math.min(6, min));
+    };
+    if (prevShort && !shareFamily(prevShort, shortName)) {
+      prevShort = "";
+      m.previousModel = "";
+    }
     const noCompareLine = prevShort && prevShort.toLowerCase() !== shortName.toLowerCase()
       ? `官方未公布 ${shortName} 与前代 ${prevShort} 的直接对比`
       : `官方未公布 ${shortName} 与前代的直接对比`;
+    // 去掉“具体分数请参考官方文档”这类跨模型重复的模板尾巴
+    results = results.replace(/[，,；;]?\s*(?:具体|详细)?(?:分数|性能|评测|数据|结果|内容)[^。！？；;!?]*请参考官方[^。！？；;!?]*/g, "")
+      .replace(/[，,；;]\s*(?=[。！？])/g, "").trim();
     // 清洗后为空或只有通用“未公布”套话：写成带本模型名的句子，避免多个模型出现一模一样的文案
-    if (!results.trim() || /^官方未公布[。.!！]?\s*$/.test(results.trim())) results = `官方未公布 ${shortName} 的公开评测数据`;
-    if (!improvement.trim() || (/官方未公布/.test(improvement) && /(上一代|前代|之前版本|对比)/.test(improvement) && !improvement.includes(shortName))) improvement = noCompareLine;
+    if (!results.trim() || !/[\p{L}\p{N}]/u.test(results) || /^官方未公布[。.!！]?\s*$/.test(results.trim())) results = `官方未公布 ${shortName} 的公开评测数据`;
+    if (!improvement.trim() || /^官方未公布[。.!！]?\s*$/.test(improvement.trim()) || (/官方未公布/.test(improvement) && /(上一代|前代|之前版本|对比)/.test(improvement) && !improvement.includes(shortName))) improvement = noCompareLine;
     // 跨模型去重：别的模型已经说过的句子，本模型不再复述
     const stripAcross = (text) => splitModelSentences(text).filter((s) => {
       const ns = modelSimText(s);
