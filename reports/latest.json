@@ -7,9 +7,9 @@
       "repo": "KnifeLemon/Filee",
       "lang": "C#",
       "desc": "Free, open-source file converter. Convert 300+ formats offline by drag & drop — images, PDF, Word, Excel, PowerPoint, HWP/HWPX, video, audio, e-books and archives. No upload, no Office needed..",
-      "stars": 36446,
+      "stars": 36455,
       "today": "",
-      "forks": 2063,
+      "forks": 2064,
       "created": "2026-09-29",
       "license": "MIT",
       "topics": [
@@ -24,20 +24,20 @@
       ],
       "homepage": "https://filee.sh",
       "url": "https://github.com/KnifeLemon/Filee",
-      "summary": "Filee 是一款免费的、开源的文件转换工具，用户通过拖放操作即可将文件转换为300多种格式，支持图片、PDF、Word、Excel、PowerPoint、HWP/HWPX、视频、音频、电子书和压缩文件等。它无需上传文件，也不需要安装Office或其他办公软件，转换后的文件会保存在本地。",
-      "judgment": "如果你需要一个功能强大且易于使用的离线文件转换工具，Filee是一个值得尝试的选择。",
+      "summary": "Filee 是一款免费的、开源的文件转换工具，用户通过拖放操作即可将文件转换为300多种格式，支持图片、PDF、Word、Excel、PowerPoint、HWP/HWPX、视频、音频、电子书和压缩文件等多种类型。它无需上传文件，也不需要安装Office或其他办公软件，转换后的文件会保存在本地。",
+      "judgment": "如果你需要一个功能强大且隐私安全的离线文件转换工具，Filee是一个值得考虑的选择。",
       "mechanics": [
         "基于C#开发的图形化界面应用程序",
-        "通过拖放操作触发文件格式转换",
-        "内置多种文件格式转换引擎",
-        "支持离线转换，无需网络连接",
-        "自动识别并显示可转换的文件格式"
+        "通过拖放操作选择文件和目标格式",
+        "内置多种格式转换引擎，支持离线转换",
+        "采用MIT开源许可证，源代码开放",
+        "支持命令行操作和便携式模式"
       ],
       "scenarios": [
-        "个人用户在日常工作中需要频繁转换文件格式",
-        "设计师和开发者需要处理多种类型的文件格式",
-        "教育机构和学生需要转换学习资料和作业文件",
-        "企业内部需要统一文件格式以提高协作效率"
+        "个人用户在日常工作中需要频繁转换文件格式时使用",
+        "设计师、开发者等需要处理多种文件格式的专业人士使用",
+        "教育机构或企业内部需要批量转换文件的场景",
+        "对文件隐私有较高要求的用户，因为文件不会上传到云端"
       ],
       "readmeCN": ""
     },
@@ -47,7 +47,7 @@
       "desc": "Non-autoregressive System 1 decision engine. Typed choice, score and yes/no decisions over any text in a single forward pass, in 100+ languages, with a router that picks the right checkpoint per request.",
       "stars": 36364,
       "today": "",
-      "forks": 3259,
+      "forks": 3258,
       "created": "2026-09-18",
       "license": "Apache-2.0",
       "topics": [
@@ -62,19 +62,20 @@
       ],
       "homepage": "https://huggingface.co/convaiinnovations/laya",
       "url": "https://github.com/NandhaKishorM/laya",
-      "summary": "这是一个非自回归的决策引擎，可以在单次前向传递中对任何文本进行类型化选择、评分和是/否决策，支持100多种语言。它使用一个路由器来为每个请求选择正确的检查点，适用于需要快速、确定型决策的场景。用户可以通过命令行或Python代码调用该引擎，传入文本、图像、音频或视频数据，并获取决策结果，包括决策选项、概率、预测集、拒绝标志和分布外标志等信息。工作流程包括初始化引擎、传入数据、获取决策结果和根据结果进行后续处理。",
-      "judgment": "这是一个非自回归的决策引擎，可以在单次前向传递中对任何文本进行类型化选择、评分和是/否决策，支持100多种语言。",
+      "summary": "这是一个非自回归的决策引擎，可以在单次前向传递中对任何文本进行类型化选择、评分和是/否决策，支持100多种语言。它使用一个路由器来为每个请求选择正确的检查点，适用于需要快速、确定型决策的场景。用户可以通过命令行或Python代码调用该引擎，传入文本、图像、音频或视频数据，并获取决策结果及其置信度、预测集等信息。",
+      "judgment": "适用于需要快速、确定型决策且对资源要求不高的场景，值得尝试。",
       "mechanics": [
-        "非自回归决策机制：在单次前向传递中完成决策，无需生成文本",
-        "物理模拟机制：将每个候选答案视为山谷，输入数据作为粒子，粒子最终停留在某个山谷中，对应决策结果及其概率",
+        "非自回归决策机制：无需生成文本，直接进行决策",
+        "物理模拟决策：将每个候选答案视为山谷，输入数据如粒子在这些山谷间滚动并最终停留在一个山谷中，决定答案及其概率",
         "路由器机制：根据请求选择合适的预训练语言模型进行检查点选择",
-        "类型化决策：支持选择、评分和是/否等多种决策类型",
-        "预测集和拒绝标志：提供决策的置信区间和拒绝决策的可能性"
+        "类型化决策支持：可以执行选择、评分和是/否等多种类型的决策",
+        "符合性保证：提供 abstain 和 unbound 机制来处理不确定或未知的情况"
       ],
       "scenarios": [
-        "AI代理和工作流自动化：用于快速、确定性地处理文本、图像、音频和视频数据，并根据决策结果执行相应的操作",
-        "自然语言处理应用：用于文本分类、情感分析、意图识别等任务，提供更可靠的决策支持",
-        "多语言支持：适用于需要处理多种语言的应用场景，如跨语言信息检索、机器翻译等"
+        "AI代理和工作流自动化：用于需要根据输入文本快速做出决策的场景，如客户服务、内容审核等",
+        "自然语言处理应用：在需要快速判断文本意图或情感的场景中使用",
+        "多语言支持：适用于需要处理多种语言文本的国际化应用",
+        "低资源环境：在资源受限的设备上也能进行高效的决策处理"
       ],
       "readmeCN": ""
     },
@@ -82,9 +83,9 @@
       "repo": "ersinkoc/phonebox",
       "lang": "JavaScript",
       "desc": "Turn an old Android phone into a customizable desk panel and touch control deck for Windows, Linux and macOS. 124 widgets and 30 templates for system stats, AI coding, media and automation, in 13 languages. USB or paired Wi-Fi. No cloud required.",
-      "stars": 16654,
+      "stars": 16676,
       "today": "",
-      "forks": 1657,
+      "forks": 1659,
       "created": "2026-11-07",
       "license": "MIT",
       "topics": [
@@ -99,20 +100,22 @@
       ],
       "homepage": "https://ersinkoc.github.io/phonebox/",
       "url": "https://github.com/ersinkoc/phonebox",
-      "summary": "PhoneBox 是一个将旧安卓手机变成可定制电脑桌面的工具，可以显示电脑状态、AI 编码、媒体播放和触控控制等功能，支持 Windows、Linux 和 macOS，无需 Root、PhoneBox 账户或云服务。用户通过浏览器中的可视化编辑器创建面板，包含多种组件和模板，可通过 USB 或 Wi-Fi 连接电脑。",
-      "judgment": "如果手头有旧安卓手机且需要电脑辅助功能，值得尝试",
+      "summary": "PhoneBox 是一个将旧安卓手机变成可定制电脑桌面的工具，通过浏览器可视化编辑器创建面板，支持PC监控、AI编码、触摸控制、日常使用和自动化等功能，无需root、账户或云服务，可通过USB或Wi-Fi连接。",
+      "judgment": "如果你有旧安卓手机且需要电脑辅助控制面板，值得尝试但要注意兼容性问题",
       "mechanics": [
-        "基于安卓应用和桌面代理的架构，实现手机与电脑的联动",
-        "使用浏览器内可视化编辑器设计桌面面板，支持163种组件和34种模板",
-        "通过 USB 或 Wi-Fi 协议实现手机与电脑的连接和数据传输",
-        "支持多种系统状态监控、AI 编码会话管理、媒体控制和自动化功能",
-        "提供触控控制功能，如应用和 URL 快捷方式、键盘组合和宏命令"
+        "基于安卓应用和桌面代理的配合工作",
+        "浏览器可视化编辑器构建面板",
+        "支持163种组件和34种模板",
+        "通过USB调试或Wi-Fi配对连接设备",
+        "使用.NET 10技术栈开发",
+        "支持多种自动化协议如Webhook、MQTT和Home Assistant",
+        "内置AI编码会话管理功能"
       ],
       "scenarios": [
-        "开发者用于监控电脑状态和进行 AI 编码会话",
-        "普通用户用于媒体播放和系统控制",
-        "自动化爱好者用于创建自动化工作流和响应电脑活动",
-        "IT 专业人员用于远程控制和系统管理"
+        "IT专业人员用于远程监控和管理电脑系统状态",
+        "开发者用于在桌面上集成AI编码辅助工具",
+        "家庭用户用于创建个性化的电脑控制面板",
+        "自动化爱好者用于构建智能家居控制界面"
       ],
       "readmeCN": ""
     },
@@ -120,7 +123,7 @@
       "repo": "pengchujin/aerial-tv",
       "lang": "Kotlin",
       "desc": "给国产电视的一块干净桌面：参照 tvOS 设计的开源 Android TV 桌面，没有广告，开机自动接管。A tvOS-style launcher for Xiaomi, TCL and other China-market TVs.",
-      "stars": 14819,
+      "stars": 14820,
       "today": "",
       "forks": 1288,
       "created": "2026-10-20",
@@ -128,20 +131,20 @@
       "topics": [],
       "homepage": "https://aerial.qust.me",
       "url": "https://github.com/pengchujin/aerial-tv",
-      "summary": "Aerial 是一个参照 tvOS 设计的开源 Android TV 桌面，适用于小米、TCL 等国产电视。它提供了一个干净、无广告的界面，用户可以在首页看到常用应用，并通过长按 OK 键进行整理、隐藏、卸载等操作。它还支持通过手机进行远程整理，并提供个性化设置，如壁纸、屏保、布局等。",
-      "judgment": "如果你希望为国产电视打造一个简洁无广告的桌面，Aerial 是一个值得尝试的选择。",
+      "summary": "Aerial 是一个参照 tvOS 设计的开源 Android TV 桌面，适用于小米、TCL 等国产电视。它提供干净无广告的桌面体验，用户可以自定义首页布局、图标、壁纸和屏保，并通过手机远程管理桌面设置。安装后可自动接管电视开机桌面，且待机时不会被清理。",
+      "judgment": "如果你对国产电视自带桌面不满意，且具备一定的技术能力，值得尝试使用 Aerial 来打造干净的自定义桌面。",
       "mechanics": [
-        "参照 tvOS 设计的界面和交互逻辑",
-        "通过 ADB 调试进行安装和配置，无需 Root 或修改系统应用",
-        "支持手机远程控制桌面整理和个性化设置",
-        "使用磁贴图和自定义图标库美化应用展示",
-        "提供个性化屏保和壁纸选择",
-        "支持多排布局和时钟位置自定义"
+        "基于 Android TV 平台的桌面启动器开发",
+        "通过 ADB 调试进行安装和配置，无需 Root 权限",
+        "支持手机远程控制桌面图标排序、命名和分类",
+        "采用 Kotlin 语言开发，提供高度可定制的界面和功能",
+        "内置航拍屏保和个性化壁纸功能",
+        "通过权限管理确保应用正常运行和开机自启"
       ],
       "scenarios": [
-        "适用于希望摆脱国产电视自带广告和推荐流的用户",
-        "适合喜欢简洁、高效桌面体验的 Android TV 用户",
-        "适合拥有小米、TCL 等国产电视的用户，以及电视盒子或投影仪用户"
+        "适用于希望摆脱国产电视内置广告和推荐流量的用户",
+        "适合需要远程管理电视桌面设置的电视盒子或投影仪用户",
+        "适合对电视桌面美观度和功能性有较高要求的用户"
       ],
       "readmeCN": ""
     },
@@ -149,7 +152,7 @@
       "repo": "Minireel/HGhub",
       "lang": "Rust",
       "desc": "Plug-in media player",
-      "stars": 14235,
+      "stars": 14237,
       "today": "",
       "forks": 9802,
       "created": "2026-11-03",
@@ -165,18 +168,18 @@
       "homepage": "https://minireel.github.io/HGhub/",
       "url": "https://github.com/Minireel/HGhub",
       "summary": "HGhub 是一款通用视频播放器，通过导入 JavaScript 插件接入不同内容来源，提供统一的界面进行浏览、搜索、播放和管理。它不内置内容源，依赖插件实现功能，支持桌面和移动端使用。",
-      "judgment": "适合追求高度自定义和跨平台播放体验的非商业用户，但需注意插件生态和许可限制",
+      "judgment": "适合需要高度自定义内容源的爱好者或开发者，但需接受项目早期的不完善和商业限制",
       "mechanics": [
         "基于 HPP 插件协议实现内容扩展，插件负责提供内容源和解码能力",
         "使用 Tauri 2 框架构建跨平台桌面和移动客户端，集成 React 和 TypeScript",
         "支持 HLS 和普通视频播放，可切换线路、清晰度和解析器",
         "本地存储搜索历史和片库，支持追更和云端列表导入",
-        "插件动态导入和更新机制，失败时自动回滚到上一版本"
+        "通过插件中心导入内容源，支持文件、网址和列表网址等多种方式"
       ],
       "scenarios": [
         "需要统一管理多个视频平台内容的用户，如影视爱好者、播客听众",
         "开发者希望快速构建自定义内容源或解析器的开发者",
-        "追求高度可定制化播放体验的 Linux 和 Android 用户"
+        "对开源项目感兴趣并愿意参与贡献的开发者或社区成员"
       ],
       "readmeCN": ""
     },
@@ -199,22 +202,20 @@
       ],
       "homepage": "https://getartcraft.com/apps/vectorcraft",
       "url": "https://github.com/storytold/vectorcraft",
-      "summary": "VectorCraft 是一款开源的矢量艺术工具，使用纯 Rust 语言编写。它提供了一个快速、现代的矢量插画工作流程，支持在 macOS、Windows、Linux、FreeBSD 以及通过 WebAssembly 在浏览器中运行。用户可以通过命令 API 创建和编辑矢量图形，并支持多种功能如 3D 旋转、透视网格、动态渐变等。",
-      "judgment": "适合需要高性能跨平台矢量图形编辑和自动化能力的用户，但需要一定的技术背景。",
+      "summary": "VectorCraft 是一款开源的矢量艺术工具，使用纯 Rust 语言编写。它提供了丰富的矢量绘图功能，包括路径编辑、渐变网格、3D 旋转、透视网格等。用户可以通过命令 API 创建和编辑矢量图形，并支持在 macOS、Windows、Linux、FreeBSD 以及浏览器中运行。",
+      "judgment": "适合对 Rust 和矢量图形感兴趣的开发者或艺术家尝试，但需注意项目成熟度",
       "mechanics": [
-        "纯 Rust 语言编写，提供高性能和跨平台支持",
-        "基于命令 API 的图形编辑，支持脚本和自动化",
-        "WebAssembly 支持，可在浏览器中运行",
-        "MCP 服务器用于控制代理和自动化任务",
-        "支持多种矢量图形技术，如 3D 旋转、透视网格、动态渐变等",
-        "内置多种矢量工具，如贝塞尔曲线编辑、直接选择工具等",
-        "支持多层艺术板和丰富的图层管理"
+        "纯 Rust 语言编写，性能高效",
+        "支持多平台运行，包括桌面和 WebAssembly",
+        "命令 API 用于图形创建和编辑，可被外部代理调用",
+        "内置多种矢量绘图工具，如路径编辑、渐变网格、3D 旋转等",
+        "支持透视网格，方便绘制透视场景",
+        "MCP 服务器用于代理交互，实现自动化绘图"
       ],
       "scenarios": [
-        "艺术家和设计师用于创作和编辑矢量图形",
-        "开发者用于创建自定义的矢量图形编辑工具和插件",
-        "教育机构用于教授矢量图形设计和编程",
-        "需要跨平台矢量图形编辑工具的个人或团队"
+        "艺术家和设计师用于创作矢量图形",
+        "开发者用于构建矢量图形编辑工具或集成到其他应用中",
+        "教育机构用于教学和实验矢量绘图技术"
       ],
       "readmeCN": ""
     },
@@ -222,9 +223,9 @@
       "repo": "KKKKhazix/AIHOT",
       "lang": "TypeScript",
       "desc": "一个自己找热点、自己写日报的网站框架。把信源和精选标准换成你的，它就是你的行业热点站。",
-      "stars": 12194,
+      "stars": 12197,
       "today": "",
-      "forks": 2795,
+      "forks": 2796,
       "created": "2026-09-28",
       "license": "MIT",
       "topics": [
@@ -239,23 +240,23 @@
       ],
       "homepage": "https://aihot.news",
       "url": "https://github.com/KKKKhazix/AIHOT",
-      "summary": "AIHOT 是一个 AI 驱动的热点网站框架，能自动从信源抓取资料，用大模型筛选、评分、生成中文标题和摘要，并将同事件聚合，按热度排序，每日生成行业热点日报。框架内含所有提示词和入选门槛，用户只需替换信源和精选标准即可定制行业热点站。",
-      "judgment": "适合有行业KnowHow、能投入精力配置信源和提示词的用户，值得尝试定制行业热点站。",
+      "summary": "AIHOT 是一个 AI 驱动的热点网站框架，能自动从信源抓取资料，用大模型筛选、评分、写作，生成中文标题和摘要，并将同事件聚合，按热度排序，每日输出日报。框架内含所有提示词和入选门槛，用户只需替换信源和精选标准即可定制行业热点站。",
+      "judgment": "适合需要快速搭建行业热点站并定制内容筛选标准的用户，但需投入时间配置信源和评分标准。",
       "mechanics": [
-        "多源采集：支持 RSS、网页列表、JSON 接口、X 账号等多种信源格式，并按级别设置不同入选门槛。",
-        "AI 精选：通过预筛和两次独立评分，结合信源级别和重复检测，筛选出高质量内容进入精选。",
-        "中文写作：使用大模型生成中文标题、摘要和推荐理由，并抽取分类、标签和事实，防止模型捏造。",
+        "多源采集：支持 RSS、网页列表、JSON 接口、X 账号等多种信源格式，并按级别设置入选门槛。",
+        "AI 精选：通过预筛和两次独立评分，结合信源级别门槛，筛选出高质量内容，避免重复。",
+        "智能写作：使用大模型生成中文标题、摘要和推荐理由，并抽取分类、标签和事实，防止模型捏造。",
         "事件聚簇：基于向量相似度和模型判断，将不同来源的同一事件聚合，形成事件页，展示时间线。",
-        "热度计算：按事件而非单篇文章计算热度，考虑来源独立性和时间衰减，突出广泛讨论的热点。",
-        "日报生成：每日自动生成日报，按规则汇编当日要闻，模型仅用于生成总述和栏目导读，不调模型。",
-        "Agent 支持：提供 RSS、API、MCP 等多种接口，支持 Agent 读取内容，同一份内容供人和 Agent 使用。",
-        "模块化架构：采用模块化设计，用户可添加自定义模块，通过修改配置和提示词定制行业需求。"
+        "热度计算：按事件而非文章计算热度，考虑来源和时间衰减，突出多人讨论的热点。",
+        "日报生成：每日自动生成日报，按规则汇编当天要闻，模型仅用于总述和导读。",
+        "多模型支持：可通过配置文件切换每一步使用的模型，如预筛、评分、写作等。",
+        "Agent 集成：提供 RSS、API、MCP 等多种接口，方便 Agent 获取内容，支持多种模型和推理方式。"
       ],
       "scenarios": [
-        "行业媒体：为法律、金融、人力资源等行业创建专属热点追踪网站，快速发现行业动态。",
-        "研究机构：搭建领域热点追踪平台，自动聚合分析研究领域的最新进展和重要事件。",
-        "企业情报部门：构建内部热点监测系统，实时了解行业趋势和竞争对手动态。",
-        "个人分析师：利用框架搭建个性化热点站，聚焦特定领域，生成每日行业摘要。"
+        "行业媒体：为法律、金融、人力资源等行业创建专属热点站，快速获取行业动态。",
+        "研究机构：搭建领域热点追踪平台，自动聚合和分析关键信息。",
+        "个人开发者：快速搭建个性化热点站，替换信源和评分标准，满足特定需求。",
+        "内容运营：利用 AI 自动生成日报和周报，提高内容产出效率。"
       ],
       "readmeCN": ""
     },
@@ -263,9 +264,9 @@
       "repo": "microsoft/FreeHand",
       "lang": "Python",
       "desc": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
-      "stars": 12061,
+      "stars": 12077,
       "today": "",
-      "forks": 962,
+      "forks": 964,
       "created": "2026-11-17",
       "license": "MIT",
       "topics": [
@@ -280,7 +281,7 @@
       "homepage": "https://microsoft.github.io/FreeHand/",
       "url": "https://github.com/microsoft/FreeHand",
       "summary": "FreeHand 是一个开源的智能体框架，它通过提供一个简短的运行时描述、一个 bash 工具以及让模型管理自己的上下文来简化智能体的决策过程。用户可以通过终端或桌面应用程序与模型交互，执行任务并查看模型的推理过程。",
-      "judgment": "如果你使用的是前沿模型并且希望模型自主决策，FreeHand 是一个值得尝试的工具。",
+      "judgment": "如果你使用的是前沿模型并且希望模型能够自主决策，FreeHand 是一个值得尝试的工具。",
       "mechanics": [
         "模型自主决策：FreeHand 将决策权交给模型，模型可以根据自己的理解和能力来完成任务。",
         "上下文管理：模型可以自行管理其上下文信息，从而更有效地处理复杂任务。",
@@ -289,9 +290,9 @@
         "交互式会话：用户可以通过终端或桌面应用程序与模型进行交互，启动、继续或监控会话。"
       ],
       "scenarios": [
-        "前沿模型：FreeHand 特别适用于前沿模型，因为这些模型有能力自主做出高质量的决策。",
-        "研发人员：研发人员可以使用 FreeHand 来测试和优化智能体的决策过程。",
-        "研究人员：研究人员可以使用 FreeHand 来研究模型自主决策的机制和效果。"
+        "前沿模型：FreeHand 适用于能够自主做出良好决策的前沿模型，尤其是在处理复杂任务时。",
+        "研发人员：研发人员可以使用 FreeHand 来测试和优化模型的决策能力，提高模型的性能。",
+        "研究人员：研究人员可以使用 FreeHand 来探索模型自主决策的潜力和局限性。"
       ],
       "readmeCN": ""
     },
@@ -299,7 +300,7 @@
       "repo": "Lee-xeo/Claude-Cage",
       "lang": "Go",
       "desc": "Cage：为 Claude 特化的轻量化虚拟机，彻底杜绝网络泄露。多平台适配，支持多账号管理、远程部署、移动端操控。",
-      "stars": 11734,
+      "stars": 11736,
       "today": "",
       "forks": 1358,
       "created": "2026-10-31",
@@ -307,24 +308,21 @@
       "topics": [],
       "homepage": "https://lee-xeo.github.io/Claude-Cage/",
       "url": "https://github.com/Lee-xeo/Claude-Cage",
-      "summary": "Claude Cage 是一个为 Claude AI 应用设计的轻量化虚拟机，它通过在本地创建隔离环境来彻底杜绝网络泄露，支持多平台适配，并允许用户管理多个 Claude 账号、进行远程部署以及通过移动端操控。用户可以通过终端命令与 Cage 交互，执行 Claude Code，并在一个窗口内完成工作流程，同时通过插件市场扩展功能。",
-      "judgment": "如果你需要安全、合规且轻量化的本地 Claude AI 环境，并且希望有丰富的功能扩展，值得尝试。",
+      "summary": "Claude Cage 是一个为 Claude AI 应用设计的轻量化虚拟机，它能在本地创建一个隔离环境来运行 Claude 相关程序，防止网络泄露。用户可以通过终端命令与 Cage 交互，管理 Claude 账号，运行 Claude Code，并通过插件安全地调用本机能力，如桌面控制、文件操作等。它支持多平台（macOS、Windows、Linux）适配，允许远程部署，并能通过手机端进行操控。",
+      "judgment": "如果你需要安全、合规且轻量化地使用 Claude AI，Claude Cage 是一个值得考虑的工具。",
       "mechanics": [
-        "为 Claude 打造轻量化本地隔离环境，确保网络流量和操作不泄露到外部网络。",
-        "通过标准 MCP 插件机制，让隔离环境内的 Claude 安全、受控地调用本机能力。",
-        "支持多平台（macOS、Windows、Linux）的统一环境部署，简化跨平台操作。",
-        "内置网络与隔离检查机制，确保环境安全合规，并在检测失败时自动暂停外网访问。",
-        "插件市场（cage-plugins）提供社区驱动的功能扩展，包括桌面控制、文档处理等工具集成。",
-        "支持多账号管理，允许用户查看额度、切换账号，并在授权后接续历史任务。",
-        "通过代理管理支持导入订阅、选择节点，并检查出口 IP，确保网络连接的私密性。",
-        "提供移动端支持，允许用户通过手机接续电脑上的 Claude 对话和任务操作。",
-        "支持将环境部署到自建服务器或远程 VPS，实现云端协同工作而不依赖云端成本。"
+        "为 Claude 打造轻量化本地隔离环境，实现网络和指纹的隔离",
+        "通过标准 MCP 插件，让隔离环境内的 Claude 安全、受控地使用本机能力",
+        "内置网络与隔离检查机制，确保关键检查通过后才允许外网访问",
+        "支持多账号管理，允许用户切换和管理不同的 Claude Code 订阅",
+        "通过插件市场实现与开源社区的解耦协作，扩展 Cage 功能",
+        "支持远程部署和移动端操控，方便用户随时随地使用"
       ],
       "scenarios": [
-        "开发者和研究人员需要在本地安全地使用 Claude AI 进行代码生成、文档处理等任务。",
-        "需要多账号管理的用户，如需要在不同 Claude 订阅间切换以优化成本或功能。",
-        "对网络隐私和安全有高要求的用户，如需要避免网络指纹检测和账号封禁风险。",
-        "需要远程部署 Claude 环境的用户，如希望通过自建服务器或 VPS 进行集中管理。"
+        "需要安全、合规地使用 Claude AI 能力的开发者或研究人员",
+        "希望避免网络泄露和平台限制的 Claude 用户",
+        "需要远程部署和管理 Claude 环境的系统管理员",
+        "希望在多平台间无缝切换和使用 Claude 的用户"
       ],
       "readmeCN": ""
     },
@@ -349,20 +347,20 @@
       ],
       "homepage": "https://mikaphone.com",
       "url": "https://github.com/wangzan101/Mika",
-      "summary": "Mika 是一款运行在安卓设备上的 AI 助手，可以在后台操作应用程序和浏览网页，通过语音指令完成各种任务，如比较商家、下单、生成图表、制作海报、接打电话、管理手机数据等，用户无需打开新界面即可继续使用手机。",
-      "judgment": "适合追求高效便捷安卓使用体验的用户，但需接受其局限性",
+      "summary": "Mika 是一款运行在 Android 设备上的 AI 代理，可以在后台操作应用程序和浏览网页，通过语音指令完成各种任务，如订外卖、比较商品、生成图表、制作海报等，用户无需打开特定应用或连接服务器，可以在使用手机的同时让 Mika 在后台工作。",
+      "judgment": "适合需要高效完成日常任务且注重隐私的 Android 用户，但需注意其功能限制和设置复杂度。",
       "mechanics": [
         "基于语音指令的交互机制，通过自然语言处理理解用户意图",
-        "屏幕识别与模拟操作技术，无需特定应用集成即可控制任意应用",
-        "后台持续运行的 AI 引擎，独立于用户当前操作界面",
-        "本地数据处理与计算能力，支持运行 Python 等脚本进行数据分析",
-        "任务自动化与记忆功能，可学习用户偏好并创建自动化任务",
-        "集成多种 AI 模型，用于文本生成、图像生成、代码执行等"
+        "屏幕识别和模拟人类操作技术，无需特定应用集成即可控制任意应用",
+        "集成多种 AI 模型，包括文本生成、图像生成、代码执行等，以完成不同任务",
+        "本地数据处理和存储，无需连接服务器，保护用户隐私",
+        "任务自动化和技能学习机制，能够记忆用户偏好并优化任务执行效率"
       ],
       "scenarios": [
-        "需要高效处理日常任务的安卓用户，如快速下单、信息整理、数据分析等",
-        "希望提升手机使用效率的科技爱好者，对 AI 辅助操作感兴趣的用户",
-        "需要进行自动化工作的开发者或研究人员，可设置定时任务处理重复性工作"
+        "需要高效处理日常任务的 Android 用户，如订餐、购物、安排日程等",
+        "需要进行信息收集和分析的用户，如比较商品、整理数据等",
+        "希望自动化重复性工作的用户，如每日数据汇总、任务提醒等",
+        "注重隐私保护的用户，因为所有数据处理都在本地完成，无需上传云端"
       ],
       "readmeCN": ""
     },
@@ -370,9 +368,9 @@
       "repo": "gelenmedya/rustyfiles",
       "lang": "Rust",
       "desc": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
-      "stars": 11114,
+      "stars": 11157,
       "today": "",
-      "forks": 655,
+      "forks": 660,
       "created": "2026-11-07",
       "license": "MIT",
       "topics": [
@@ -388,19 +386,20 @@
       "homepage": "https://rustyfiles.com",
       "url": "https://github.com/gelenmedya/rustyfiles",
       "summary": "RustyFiles 是一款为 Windows 和 macOS 开发的快速文件管理器，它通过使用 Rust 语言编写，确保了其运行时不会因为磁盘操作而冻结。它提供了标签页、双面板、压缩文件作为文件夹、类似 Quick Look 的预览等功能，旨在替代传统的文件资源管理器（如 Windows 的 File Explorer 和 macOS 的 Finder）。用户可以通过界面进行文件浏览、搜索、复制、重命名等操作，并利用其高效的文件处理引擎提升工作效率。",
-      "judgment": "如果你在寻找一款快速、稳定且功能丰富的替代文件管理器，RustyFiles 是一个值得尝试的选择。",
+      "judgment": "如果你需要一个快速、稳定且功能丰富的文件管理器，并且不介意它还处于测试阶段，那么 RustyFiles 值得尝试。",
       "mechanics": [
         "使用 Rust 语言进行开发，保证了应用程序的响应速度和稳定性。",
         "采用多线程设计，将文件列表、图标、缩略图生成、上下文菜单和文件复制等操作在非主线程中执行，避免磁盘操作导致界面冻结。",
         "内置高效的文件索引系统，支持快速搜索和批量重命名。",
-        "集成了自定义的压缩文件处理引擎，能够以比官方解压工具快得多的速度处理 RAR 文件。",
-        "支持标签页和双面板操作，提升多任务文件管理的效率。",
-        "提供类似 Quick Look 的文件预览功能，方便用户快速查看文件内容。"
+        "自定义的文件复制引擎，在处理小文件时比系统自带引擎快 17 倍。",
+        "支持压缩文件作为文件夹进行管理，无需解压即可访问文件内容。",
+        "提供类似 Quick Look 的预览功能，用户可以通过按空格键快速预览文件内容。",
+        "采用 MIT 开源许可证，用户可以自由使用、修改和分发代码。"
       ],
       "scenarios": [
-        "适用于需要高效文件管理功能的 Windows 和 macOS 用户，特别是那些对传统文件管理器性能不满的用户。",
-        "适合需要频繁处理大量文件或压缩文件的开发者、系统管理员和普通用户。",
-        "对于追求简洁、无广告、无账户需求的用户，RustyFiles 提供了一个 MIT 许可的开源选择。"
+        "适用于需要高效文件管理功能的个人用户，特别是那些经常需要处理大量文件或进行文件复制的用户。",
+        "适合开发者和系统管理员，他们需要快速、稳定且功能丰富的文件管理工具来提高工作效率。",
+        "对于喜欢尝试新软件并愿意支持独立开发的用户来说，RustyFiles 是一个不错的选择。"
       ],
       "readmeCN": ""
     }
@@ -408,165 +407,143 @@
   "modelReleases": [],
   "hfTrendingModels": [
     {
-      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "vendor": "deepseek-ai",
-      "pipelineTag": "image-text-to-text",
-      "intro": "DeepSeek-V4.1-Flash-1214 是一个升级版本，在 DeepSeek-V4.1-Flash 和 DeepSeek-V4.1-Flash-1017 的基础上虽然进行了系统性的改进，解决了早期版本的关键限制。在基准测试中，DeepSeek-V4.1-Flash-1214 在整个性能上与开源模型相当，它仍然落后于领先的模型。",
-      "results": "在 Terminal-Bench 4.1、Terminal-Bench Science 0.1、SWE-sweep、OSWorld V2.1 和 THU-ResearchMath 等基准测试中取得了优异的成绩，例如在 Terminal-Bench 4.1 中达到 61.1，在 OSWorld V2.1 中达到 83.3，在 THU-ResearchMath 中达到 65.7。与 DeepSeek-V4.1-Flash-1017 相比，DeepSeek-V4.1-Flash-1214 在保持总输出长度相当的同时，使用并行工具调用显著减少了工具调用往返次数和等待时间，大大缩短了端到端任务完成时间。",
-      "improvement": "与 DeepSeek-V4.1-Flash-1017 相比，DeepSeek-V4.1-Flash-1214 在保持总输出长度相当的同时，使用并行工具调用显著减少了工具调用往返次数和等待时间，大大缩短了端到端任务完成时间。在性能-墙钟时间帕累托前沿上实现了实质性改进。",
-      "previousModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "model": "ideogram-ai/Ideogram-4.6-dev",
+      "vendor": "ideogram-ai",
+      "pipelineTag": "image-to-image",
+      "intro": "Ideogram 4.6 dev 是来自 Ideogram修改开源权重图像编辑和生成模型，专为精确编辑和构建。从图像开始，描述一个变化：重新着色对象、交换材质、重新设计产品、文字或重新想象整个场景。因此该模型是你要求的内容，保持其余改变部分不变，你可以将每个结果开始下一次编辑的来源，并不断细化相同图像。它需要一到多个参考图像与提示一起使用，因此编辑也可以结合来自几个图像的主题、产品或风格。如果没有参考图像，该模型从文字生成图像。尝试该模型的最简单方法是在线于表意文字.ai。",
+      "results": "在 Rapidata 的多步图像编辑排行榜上排名第一，在 WildSongBench 和 ACE Song Bench 上具有最高歌曲质量和提示遵循得分。可以生成精确编辑的图像，例如重新着色对象、交换材质、重新设计产品、修改文字或重新想象整个场景。",
+      "improvement": "官方未公布 Ideogram-4.6-dev 与前代的直接对比",
+      "previousModel": "",
       "speed": "官方未公布",
-      "quality": "官方定性效果为在基准测试中取得优异的成绩，例如在Terminal-Bench 4.1中达到61.1，在OSWorld V2.1中达到83.3，在THU-ResearchMath中达到65.7。与DeepSeek-V4.1-Flash-1017相比，DeepSeek-V4.1-Flash-1214在保持总产出长度相当的同时，使用刀具工具调用显着减少了工具调用往返次数和等待时间，大部分达到了最终任务完成时间。在性能-墙钟时间帕累托上实现了一点改进。",
-      "replacementAssessment": "适用于需要完成高性能、低延迟、端到端任务时间的场景，例如需要快速处理复杂图像的视觉任务。",
+      "quality": "能够修改精确生成编辑的图像，例如重新着色对象、交换材质、重新设计产品、文字或重新想象场景。",
+      "replacementAssessment": "适用于需要进行精确图像编辑的场景，例如重新着色、材质交换、产品重新设计等。",
       "faster": null,
       "betterQuality": null,
-      "evidence": "官方定性效果为在基准测试中取得优异的成绩，例如在 Terminal-Bench 4.1 中达到 61.1，在 OSWorld V2.1 中达到 83.3，在 THU-ResearchMath 中达到 65.7。与 DeepSeek-V4.1-Flash-1017 相比，DeepSeek-V4.1-Flash-1214 在保持总输出长度相当的同时，使用并行工具调用显著减少了工具调用往返次数和等待时间，大大缩短了端到端任务完成时间。在性能-墙钟时间帕累托前沿上实现了实质性改进。",
-      "sourceRepo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "openSourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "releasedAt": "2026-12-12",
+      "evidence": "",
+      "sourceRepo": "ideogram-ai/Ideogram-4.6-dev",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "officialUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "openSourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "releasedAt": "2026-12-01",
       "canReplaceMultimodal": null,
       "openSource": true,
-      "license": "mit",
+      "license": "ideogram-4-6-non-commercial",
       "mergedRepos": [
-        "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "unsloth/DeepSeek-V4.1-Flash-1214-GGUF"
+        "ideogram-ai/Ideogram-4.6-dev",
+        "ideogram-ai/Ideogram-4.6-dev-Comfy"
       ],
       "sectionTitle": "HF 今日热门 · 开放模型"
     },
     {
-      "model": "google/magenta-realtime-3",
-      "vendor": "google",
-      "pipelineTag": "audio-to-audio",
-      "intro": "Magenta RealTime 3 是一个开源的音乐生成模型，用于实时、设备上的音乐音频伴奏。它能够根据实时音频输入生成同步、响应的音乐伴奏。Magenta RealTime 3 的重点是生成与实时输入同步的、响应的音乐伴奏。",
-      "results": "Magenta RealTime 3 能够根据实时音频输入生成同步、响应的音乐伴奏。它由 SpectroStream、MusicCoCa 和一个编码器-解码器 LLM 组成。SpectroStream 编码输入音轨并解码生成的音轨回立体 48 kHz 音频。MusicCoCa 将文本或音频风格提示嵌入到联合嵌入空间中。LLM 是一个 2.3B 参数的流式编码器-解码模型，用于生成伴奏标记。",
-      "improvement": "Magenta RealTime 3 的 LLM 是一个 2.3B 参数的流式编码器-解码模型，能够根据实时音频输入生成同步、响应的音乐伴奏。",
-      "previousModel": "google/magenta-realtime-2",
-      "speed": "官方未公布",
-      "quality": "Magenta RealTime 3 能够根据实时音频输入生成同步、响应的音乐伴奏。它由 SpectroStream、MusicCoCa 和一个编码器-解码器 LLM 组成。SpectroStream 编码输入音轨并解码生成的音轨回立体 48 kHz 音频。MusicCoCa 将文本或音频风格提示嵌入到联合嵌入空间中。LLM 是一个 2.3B 参数的流式编码器-解码模型，用于生成伴奏标记。",
-      "replacementAssessment": "适用于需要实时生成音乐伴奏的场景，例如音乐表演、艺术装置等。",
-      "faster": null,
-      "betterQuality": null,
-      "evidence": "Magenta RealTime 3 能够根据实时音频输入生成同步、响应的音乐伴奏。它由 SpectroStream、MusicCoCa 和一个编码器-解码器 LLM 组成。SpectroStream 编码输入音轨并解码生成的音轨回立体 48 kHz 音频。MusicCoCa 将文本或音频风格提示嵌入到联合嵌入空间中。LLM 是一个 2.3B 参数的流式编码器-解码模型，用于生成伴奏标记。",
-      "sourceRepo": "google/magenta-realtime-3",
-      "url": "https://huggingface.co/google/magenta-realtime-3",
-      "officialUrl": "https://huggingface.co/google/magenta-realtime-3",
-      "openSourceUrl": "https://huggingface.co/google/magenta-realtime-3",
-      "releasedAt": "2026-12-07",
-      "canReplaceMultimodal": null,
-      "openSource": true,
-      "license": "cc-by-4.0",
-      "mergedRepos": [
-        "google/magenta-realtime-3"
-      ],
-      "sectionTitle": "HF 今日热门 · 开放模型"
-    },
-    {
-      "model": "thinkingmachines/Inkling-2-Mini-Base",
-      "vendor": "thinking-machines",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "vendor": "Qwen",
       "pipelineTag": "image-text-to-text",
-      "intro": "Inkling 2 Mini Base 是一个预训练的多模态基础模型（文本和图像输入，文本输出），于训练后发布。它实验旨在作为研究和使用者的检查点，例如用于角色和助手个性训练、控制、可解释性研究和直接基础模型探索。它不适合直接用于端用户或生产配置的聊天机器人或助手；对于生产使用，建议使用 Inkling 2 Mini。",
-      "results": "官方定性效果为作为一个研究和微调的检查点，例如用于角色和助手个性训练、控制实验、可解释性研究和直接基础模型探索。它不适用于直接用于端用户或生产部署的聊天机器人或助手；对于生产使用，建议使用 Inkling 2 Mini。",
-      "improvement": "官方未公布与上一代的直接对比",
-      "previousModel": "thinkingmachines/Inkling-2-Mini",
+      "intro": "Qwen4-35B-A3B 是一个因果语言模型，具有视觉编码器，用于图像文本到文本的转换。它基于 Qwen4 架构，高效的推理能力，并支持长序列。Qwen4 架构结合了线性拓扑和稀疏拓扑，在长序列场景中表现出色，具有快速的推理速度和拓扑的拓扑，支持 1,000,000 个令牌的上下文窗口。Qwen4还具有显着增强的长期代理能力，能够在需要持续、长期任务交付的场景中实现可靠的端到端问题解决。",
+      "results": "在多个基准测试中表现出色，包括 Terminal Bench 4.1、DeepSWE、SkillsBench、Toolathlon-verified、Claw-Eval、AutomationBench、EnterpriseOps-Gym、ALE-CLI v1.1、DeepPlanning 和 YC-Bench。支持图像文本到文本的转换，并具有强大的长期代理能力。",
+      "improvement": "在多个基准测试中优于所有 ≤4B 基线，包括编码、工具使用、专业办公工作、深入研究、推理和跨不同代理 harness 的泛化能力。具有更快的推理速度和更低的缓存占用，支持原生 1,000,000 个 token 的上下文窗口。",
+      "previousModel": "",
       "speed": "官方未公布",
-      "quality": "官方定性效果作为一个研究和操纵的检查点，例如用于角色和助手个性训练、控制实验、可解释性研究和直接基础模型探索。它不适合直接用于端用户或生产部署的聊天机器人或助手；对于生产使用，建议使用 Inkling 2 Mini。",
-      "replacementAssessment": "适用于需要研究和扮演的多模态模型，例如用于角色和助手个性训练、控制实验、可解释性研究和直接基础模型探索的场景。不适用于直接用于用户端或生产部署的聊天机器人或助手；对于生产使用，建议使用 Inkling 2 Mini。",
+      "quality": "在多个基准测试中表现出色，包括编码、工具使用、专业办公工作、深入研究、推理和跨不同代理利用的泛化能力。",
+      "replacementAssessment": "适用于需要进行图像文本到文本转换的场景，例如图像描述生成、问答系统等。",
       "faster": null,
       "betterQuality": null,
-      "evidence": "官方定性效果为作为一个研究和微调的检查点，例如用于角色和助手个性训练、控制实验、可解释性研究和直接基础模型探索。它不适用于直接用于端用户或生产部署的聊天机器人或助手；对于生产使用，建议使用 Inkling 2 Mini。",
-      "sourceRepo": "thinkingmachines/Inkling-2-Mini-Base",
-      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
-      "officialUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
-      "openSourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
-      "releasedAt": "2026-12-09",
+      "evidence": "",
+      "sourceRepo": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "officialUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "openSourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "releasedAt": "2026-12-03",
       "canReplaceMultimodal": null,
       "openSource": true,
       "license": "apache-2.0",
       "mergedRepos": [
-        "thinkingmachines/Inkling-2-Mini-Base"
+        "Qwen/Qwen4-35B-A3B",
+        "unsloth/Qwen4-35B-A3B-GGUF",
+        "Qwen/Qwen4-35B-A3B-FP8",
+        "QUASAR-QAT/Qwen4-35B-A3B-GGUF"
       ],
       "sectionTitle": "HF 今日热门 · 开放模型"
     },
     {
-      "model": "SteelmanLabs/Dexter-1-0.8B",
-      "vendor": "steelman-labs",
-      "pipelineTag": "robotics",
-      "intro": "Dexter-1 是一个视觉语言动作模型，用于计算机使用。它能够采集屏幕视频作为，并通过直接控制对话框来执行点击、拖动、滚动等鼠标操作。Dexter-1 旨在作为 LLM 规划器的操作器，但也可以单独使用。",
-      "results": "在 HardBench 和 ComponentBench 基准测试中取得了优异的成绩，例如在 HardBench 中在 gpt-6.2-sol + Dexter-1 0.8B 下达到 92.1% 的准确率，在 ComponentBench 中在 gpt-6.2-sol + Dexter-1 0.8B 下达到 98.9% 的通过率。",
-      "improvement": "在 HardBench 和 ComponentBench 基准测试中取得了优异的成绩，例如在 HardBench 中在 gpt-6.2-sol + Dexter-1 0.8B 下达到 92.1% 的准确率，在 ComponentBench 中在 gpt-6.2-sol + Dexter-1 0.8B 下达到 98.9% 的通过率。",
-      "previousModel": "Hcompany/Holo-3.1-0.8B",
-      "speed": "官方未公布",
-      "quality": "官方公布在 HardBench 和 ComponentBench 基准测试中取得了优异的成绩，例如在 HardBench 中在 gpt-6.2-sol + Dexter-1 0.8B 下达到 92.1% 的准确率，在 ComponentBench 中在 gpt-6.2-sol + Dexter-1 0.8B 下达到 98.9% 的通过率。",
-      "replacementAssessment": "适用于需要视觉语言操作能力的场景，例如计算机使用、浏览器使用、GUI代理等。",
-      "faster": null,
-      "betterQuality": null,
-      "evidence": "官方公布在 HardBench 和 ComponentBench 基准测试中取得了优异的成绩，例如在 HardBench 中在 gpt-6.2-sol + Dexter-1 0.8B 下达到 92.1% 的准确率，在 ComponentBench 中在 gpt-6.2-sol + Dexter-1 0.8B 下达到 98.9% 的通过率。",
-      "sourceRepo": "SteelmanLabs/Dexter-1-0.8B",
-      "url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
-      "officialUrl": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
-      "openSourceUrl": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
-      "releasedAt": "2026-12-10",
+      "model": "ACE-Music/ACE-Music-V1-Flash",
+      "vendor": "ACE-Music",
+      "pipelineTag": "text-to-audio",
+      "intro": "ACE Music V1 Flash是一个基于文本到音频的模型，用于生成音乐。它结合了快速推理和最高的歌曲质量得分。基于Qwen3.5 2B模型修改为循环转换器，可以在自己的机器上比歌曲播放更快速地流式传输整首歌曲。",
+      "results": "在 WildSongBench 上具有最快的首次音频和最高的整体指数。在 SongBench 和 Q3O 上具有最高的歌曲得分和提示遵循得分。可以生成长达 10 分钟的 48 kHz 立体声音频，支持 30 种语言或乐器，并可以编辑生成的乐谱。",
+      "improvement": "官方未公布 ACE-Music-V1-Flash 与前代的直接对比",
+      "previousModel": "",
+      "speed": "在RTX 5090上4.4秒内生成首次音频，在M5 Max上10.7秒内生成首次音频；一曲3分钟40秒的歌曲在55秒内完成。",
+      "quality": "在WildSongBench上具有最快的首次和最高的音频的整体指数。在SongBench和Q3O上具有最高的歌曲得分和提示跟随得分。可以生成长达10分钟的48kHz音频，支持30种语言或乐器，并可以编辑生成的乐谱。",
+      "replacementAssessment": "适用于需要生成音乐的场景，例如音乐创作、音乐编辑、音乐合成等。",
+      "faster": true,
+      "betterQuality": true,
+      "evidence": "在 RTX 5090 上 4.4 秒内生成首次音频，在 M5 Max 上 10.7 秒内生成首次音频；一首 3 分钟 40 秒的歌曲在 55 秒内完成。在 SongBench 和 Q3O 上具有最高的歌曲得分和提示遵循得分。可以生成长达 10 分钟的 48 kHz 立体声音频，支持 30 种语言或乐器，并可以编辑生成的乐谱。",
+      "sourceRepo": "ACE-Music/ACE-Music-V1-Flash",
+      "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "officialUrl": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "openSourceUrl": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "releasedAt": "2026-12-11",
       "canReplaceMultimodal": null,
       "openSource": true,
-      "license": "apache-2.0",
+      "license": "ace-music-v1-flash-community-license",
       "mergedRepos": [
-        "SteelmanLabs/Dexter-1-0.8B"
+        "ACE-Music/ACE-Music-V1-Flash",
+        "Comfy-Org/ACE-Music-V1-Flash"
       ],
       "sectionTitle": "HF 今日热门 · 开放模型"
     },
     {
-      "model": "Cloudflare/clef-2",
-      "vendor": "cloudflare",
-      "pipelineTag": "image-text-to-text",
-      "intro": "Clef-2 是一个多模态决策模型。它接受一个状态（文本、JSON、图像或视频）和一个类型化的查询模式，然后在一个向提交中返回选项的概率。Clef-2 使用与 Clef 相同的 Python 和 Jev/SystemOne 接口。",
-      "results": "在 Decision Index 内部基准测试中取得了优异的成绩，例如在 BFCL (case exact accuracy) 中达到 99.4，在 API-Bank (accuracy) 中达到 94.9，在 BANKING77 (macro-F1) 中达到 96.0。在 Workflow evals 中，在 Invoice processing (Exact actions) 中达到 72.2，在 Customer service (Exact actions) 中达到 74.5，在 Security incidents (Exact actions) 中达到 71.7。",
-      "improvement": "官方未公布与上一代的直接对比",
-      "previousModel": "Qwen/Qwen4-35B-A3B",
+      "model": "Nanbeige/Nanbeige4.3-3B",
+      "vendor": "Nanbeige",
+      "pipelineTag": "text-generation",
+      "intro": "Nanbeige4.3-3B 是一个结构紧凑的代理模型，基于 Nanbeige4.2-3B 构建，具有循环转换器架构，只有 3B 个非嵌入参数。内部编码、工具使用、专业办公工作、深入研究、推理，并在所有 41 个基准测试中近似≤4B，总体领先于更大的 9B 和 15B模型。具有快速、强大的非思考模式，在低延迟交互中仍优于≤4B基线。",
+      "results": "官方未公布 Nanbeige4.3-3B 的公开评测数据",
+      "improvement": "官方未公布 Nanbeige4.3-3B 与前代的直接对比",
+      "previousModel": "Nanbeige/Nanbeige4.2-3B",
       "speed": "官方未公布",
-      "quality": "官方公布在决策指数内部基准测试中取得了优异的成绩，例如在BFCL（案例精确准确性）中达到99.4，在API-Bank（准确性）中达到94.9，在BANKING77（宏观-F1）中达到96.0。在工作流程评估中，在发票处理（精确行动）中达到72.2，在客户服务（精确行动）中达到72.2 74.5，在安全事件（精确行动）中达到71.7。",
-      "replacementAssessment": "适用于需要决策支持的场景，例如金融、医疗、客服等。",
+      "quality": "在所有41个基准测试中，覆盖所有≤4B核心，涵盖编码、工具使用、专业办公工作、深入研究、推理。具有快速、强大的非思考模式，在低延迟交互中仍然覆盖≤4B核心。",
+      "replacementAssessment": "适用于需要进行文本生成的场景，例如代码生成、文本摘要、问答系统等。",
       "faster": null,
       "betterQuality": null,
-      "evidence": "官方公布在 Decision Index 内部基准测试中取得了优异的成绩，例如在 BFCL (case exact accuracy) 中达到 99.4，在 API-Bank (accuracy) 中达到 94.9，在 BANKING77 (macro-F1) 中达到 96.0。在 Workflow evals 中，在 Invoice processing (Exact actions) 中达到 72.2，在 Customer service (Exact actions) 中达到 74.5，在 Security incidents (Exact actions) 中达到 71.7。",
-      "sourceRepo": "Cloudflare/clef-2",
-      "url": "https://huggingface.co/Cloudflare/clef-2",
-      "officialUrl": "https://huggingface.co/Cloudflare/clef-2",
-      "openSourceUrl": "https://huggingface.co/Cloudflare/clef-2",
+      "evidence": "在所有 41 个基准测试中优于所有 ≤4B 基线，涵盖编码、工具使用、专业办公工作、深入研究、推理。具有快速、强大的非思考模式，在低延迟交互中仍然优于 ≤4B 基线。",
+      "sourceRepo": "Nanbeige/Nanbeige4.3-3B",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "officialUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "openSourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
       "releasedAt": "2026-12-08",
       "canReplaceMultimodal": null,
       "openSource": true,
       "license": "apache-2.0",
       "mergedRepos": [
-        "Cloudflare/clef-2"
+        "Nanbeige/Nanbeige4.3-3B",
+        "Nanbeige/Nanbeige4.3-3B-GGUF"
       ],
       "sectionTitle": "HF 今日热门 · 开放模型"
     },
     {
-      "model": "baidu/Unlimited-SVG",
-      "vendor": "baidu",
-      "pipelineTag": "image-text-to-text",
-      "intro": "Unlimited SVG Works 是一个多模态模型，能够将任何图像重新均匀地进行格式化、可编辑的 SVG，只需 0.5B 激活参数。它基于 DeepSeek-OCR 构建，从输入和输出端点打破了生成复杂 SVG 的瓶颈。在输入侧，DeepEncoder 整个 2048 × 2048 图像压缩成最多 1024个视觉标记，同时保留细小、细笔画和精确的空间坐标等细节。在解码侧，其 MoE 架构每个标记仅激活约 0.5B 参数。最小化与稀疏动态计算相结合：无限 SVG 能够转换文本在超过 10,000 个标记的下保持实时生成，使情况长时程、复杂的 SVG 在实际可部署的平滑模型上变得实用，而不是依赖于 GPT-6.2 Astra 和 Claude Fable 5.2等重型前沿API。",
-      "results": "官方未公布",
-      "improvement": "官方未公布与上一代的直接对比",
-      "previousModel": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "model": "CohereLabs/cohere-transcribe-2.0",
+      "vendor": "CohereLabs",
+      "pipelineTag": "automatic-speech-recognition",
+      "intro": "Cohere Transcribe 2 是一个开源权重2B参数语音识别（ASR）模型，支持14种语言，是cohere-transcribe-03-2026 的继任者。它可以添加单词级别时间，检测口语语言，并可以生成逐字（如口语所述）或清晰的文本。它也是一个强制对齐器。",
+      "results": "支持 14 种语言的语音识别，可以添加单词级时间戳，检测口语语言，并可以生成逐字（如口语所说）或干净的文本。",
+      "improvement": "官方未公布 cohere-transcribe-2.0 与前代的直接对比",
+      "previousModel": "CohereLabs/cohere-transcribe-03-2026",
       "speed": "官方未公布",
-      "quality": "官方定性效果为能够将任何图像重新成形、可编辑的SVG，仅需0.5B激活参数。它基于DeepSeek-OCR构建，从输入和终端输出打破了生成复杂SVG的障碍。在输入侧，DeepEncoder将整个2048×2048图像压缩成仅1024个视觉标记，同时保留细小文本、细笔画和精确的空间坐标等细节。在解码侧，其MoE架构每个标记仅激活约 0.5B 参数。 最小的窗口接近与稀疏主动计算相结合：无限的 SVG 能够在超过 10,000 个标记的情况下保持实时生成，使长时程、复杂的 SVG 转换在实际可部署的紧凑模型上变得实用，而不是依赖于 GPT-6.2 Astra 和 Claude Fable 5.2 等重型前沿 API。",
-      "replacementAssessment": "适用于需要将图像转换为SVG的场景，例如网页设计、图形设计等。",
+      "quality": "支持14种语言的语音识别，可以添加单词级别时间，检测口语语言，并可以生成逐字（如口语所说）或干净的文本。",
+      "replacementAssessment": "适用于需要进行语音识别的场景，例如会议记录、语音转文本、实时语音识别等。",
       "faster": null,
       "betterQuality": null,
-      "evidence": "官方定性效果为能够将任何图像重新绘制为结构化、可编辑的 SVG，只需 0.5B 激活参数。它基于 DeepSeek-OCR 构建，从输入和输出两端打破了生成复杂 SVG 的瓶颈。在输入侧，DeepEncoder 将整个 2048 × 2048 图像压缩成仅 1024 个视觉标记，同时保留细小文本、细笔画和精确的空间坐标等细节。在解码侧，其 MoE 架构每个标记仅激活约 0.5B 参数。最小视觉前缀与稀疏主动计算相结合：Unlimited SVG 能够在超过 10,000 个标记的情况下保持实时生成，使长时程、复杂的 SVG 转换在实际可部署的紧凑模型上变得实用，而不是依赖于 GPT-6.2 Astra 和 Claude Fable 5.2 等重型前沿 API。",
-      "sourceRepo": "baidu/Unlimited-SVG",
-      "url": "https://huggingface.co/baidu/Unlimited-SVG",
-      "officialUrl": "https://huggingface.co/baidu/Unlimited-SVG",
-      "openSourceUrl": "https://huggingface.co/baidu/Unlimited-SVG",
-      "releasedAt": "2026-11-25",
+      "evidence": "支持 14 种语言的语音识别，可以添加单词级时间戳，检测口语语言，并可以生成逐字（如口语所说）或干净的文本。",
+      "sourceRepo": "CohereLabs/cohere-transcribe-2.0",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "officialUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "openSourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "releasedAt": "2026-12-04",
       "canReplaceMultimodal": null,
       "openSource": true,
-      "license": "mit",
+      "license": "apache-2.0",
       "mergedRepos": [
-        "baidu/Unlimited-SVG"
+        "CohereLabs/cohere-transcribe-2.0"
       ],
       "sectionTitle": "HF 今日热门 · 开放模型"
     }
@@ -576,9 +553,9 @@
       "repo": "walidboulanouar/freefall",
       "lang": "Python",
       "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "stars": 1781,
+      "stars": 2142,
       "today": "0",
-      "forks": 300,
+      "forks": 358,
       "created": "2026-12-15",
       "license": "MIT",
       "topics": [
@@ -594,22 +571,23 @@
       "homepage": "",
       "url": "https://github.com/walidboulanouar/freefall",
       "featured": true,
-      "summary": "Freefall 是一个 macOS 平台的语音和屏幕代理工具，可以与任何大型语言模型（如 OpenAI、Anthropic、Google Gemini 等）配合使用。用户可以通过语音指令控制屏幕上的操作，例如搜索、点击、输入文字等，工具会实时地将语音转换为文本并执行相应的操作。它支持多种输入模式，包括干运行、后台模式、驾驶模式和引导模式，并且可以在用户说话的同时开始执行任务。",
-      "judgment": "如果你需要一款功能强大且灵活的语音控制屏幕代理工具，Freefall 是一个值得尝试的选择。",
+      "summary": "Freefall 是一个 macOS 平台的语音和屏幕代理工具，可以与任何大型语言模型（如 OpenAI、Anthropic、Google Gemini 等）配合使用。用户可以通过语音指令控制屏幕上的操作，例如搜索、点击、输入文字等，工具会实时将语音转换为文本并执行相应的操作。它支持多种输入模式，包括干运行、后台模式、驾驶模式和引导模式，并且可以实时语音反馈操作结果。",
+      "judgment": "如果你需要语音控制 macOS 屏幕操作，并且希望与多种大型语言模型配合使用，Freefall 是一个值得尝试的工具。",
       "mechanics": [
-        "屏幕流和语音流输入：实时捕捉屏幕变化和语音输入，并将数据传递给规划模型。",
-        "规划模型：将语音指令转换为一系列命令，每条命令对应一个屏幕操作。",
-        "快速决策模型：对即时问题进行判断，如操作是否安全、是否完成等。",
-        "安全门：对每条命令进行安全检查，确保操作不会带来风险。",
-        "执行器：将经过安全检查的命令转换为鼠标和键盘操作，并在屏幕上执行。",
-        "实时反馈：执行操作后，将屏幕的新帧实时流回，形成闭环控制。",
-        "本地模型支持：允许用户使用本地运行的语言模型进行规划和决策。",
-        "多模式操作：支持干运行、后台、驾驶和引导等多种操作模式，满足不同使用场景的需求。"
+        "屏幕流和语音流输入：实时捕捉屏幕变化和语音输入，并进行时间戳标记。",
+        "规划模型：将语音指令转换为一系列命令，每条命令独立执行。",
+        "快速决策模型：对即时问题（如是否为我、是否完成、是否风险、是否过时）进行快速判断。",
+        "安全门：对每条命令进行规则、风险和确认检查，确保操作安全。",
+        "执行器：将安全通过的门控命令转换为鼠标和键盘操作，执行在用户 Mac 上。",
+        "实时反馈：操作结果实时反馈到屏幕和语音输出。",
+        "支持多种模型：兼容 OpenAI、Anthropic、Google Gemini 等多种模型，无需特定厂商 SDK。",
+        "本地语音回复：所有回复在本地语音输出，无需 API 密钥和网络连接。"
       ],
       "scenarios": [
-        "开发者：用于自动化测试、UI 设计辅助等场景，提高开发效率。",
-        "研究人员：用于探索人机交互的新方式，研究语音控制屏幕操作的可行性。",
-        "普通用户：用于简化日常操作，例如快速搜索、文件管理、网页浏览等，提高使用便利性。"
+        "开发者测试和调试应用程序时，需要语音控制屏幕操作。",
+        "需要进行复杂多步骤操作时，通过语音指令提高效率。",
+        "需要实时语音反馈操作结果的场景，如远程协助或教学。",
+        "需要与多种大型语言模型配合使用的场景，如研究或测试不同模型的性能。"
       ],
       "readmeCN": ""
     },
@@ -619,7 +597,7 @@
       "desc": "The IDE you know, rebuilt in Rust. IntelliJ IDEA–style keymap, tool windows and search-everywhere in a fast native app: editor, code insight, debugger, Git, terminal, database and HTTP clients for 60+ languages.",
       "today": "",
       "url": "https://github.com/l0ng-ai/openidea",
-      "stars": 14882,
+      "stars": 14885,
       "forks": 1445,
       "created": "2026-10-21",
       "license": "Apache-2.0",
@@ -636,7 +614,7 @@
       "homepage": "https://openidea.sh",
       "description": "The IDE you know, rebuilt in Rust. IntelliJ IDEA–style keymap, tool windows and search-everywhere in a fast native app: editor, code insight, debugger, Git, terminal, database and HTTP clients for 60+ languages.",
       "summary": "OpenIDEA 是一个使用 Rust 语言重写的 IntelliJ IDEA 风格的集成开发环境，提供了熟悉的键位映射、工具窗口和全局搜索功能，支持编辑器、代码洞察、调试器、Git、终端、数据库和 HTTP 客户端，适用于 60 多种语言，可在 macOS、Windows 和 Linux 上运行。",
-      "judgment": "如果你需要类似 IntelliJ IDEA 的体验但追求更高性能和原生应用体验，值得尝试 OpenIDEA。",
+      "judgment": "如果你需要一个高性能、跨平台的 IntelliJ IDEA 风格的集成开发环境，并且不介意插件系统仍处于开发阶段，那么 OpenIDEA 值得尝试。",
       "mechanics": [
         "使用 Rust 语言构建的底层架构，提供高性能和原生应用体验",
         "基于 IntelliJ IDEA 的键位映射和工具窗口设计，保持熟悉的工作流程",
@@ -644,13 +622,13 @@
         "内置代码洞察、调试器、Git、终端、数据库和 HTTP 客户端等开发工具",
         "支持 60 多种语言，提供跨语言的开发支持",
         "插件系统基于 WebAssembly 组件，支持自定义扩展功能",
-        "采用 Apache 2.0 许可证，允许自由使用和修改"
+        "使用 Apache 2.0 许可证，允许自由使用和修改"
       ],
       "scenarios": [
-        "Java 和 Kotlin 开发者，希望获得类似 IntelliJ IDEA 的体验但追求更高性能",
-        "跨语言开发者，需要在单个环境中管理多种编程语言的开发任务",
-        "追求轻量级和高性能开发环境的开发者，希望减少资源占用和启动时间",
-        "需要原生应用体验的开发者，希望在 macOS、Windows 和 Linux 上获得一致的界面和性能"
+        "Java 和 Kotlin 开发者，希望获得类似 IntelliJ IDEA 的体验但需要更快的启动速度和更低的资源占用",
+        "Python、JavaScript 和其他语言的开发者，需要一个轻量级且高效的集成开发环境",
+        "需要跨平台开发环境的开发者，支持 macOS、Windows 和 Linux",
+        "希望使用 Rust 语言构建或扩展开发工具的开发者"
       ],
       "readmeCN": ""
     },
@@ -660,8 +638,8 @@
       "desc": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
       "today": "",
       "url": "https://github.com/Koimsurai/Arke",
-      "stars": 14580,
-      "forks": 604,
+      "stars": 14617,
+      "forks": 615,
       "created": "2026-11-08",
       "license": "AGPL-3.0",
       "topics": [
@@ -674,23 +652,19 @@
       ],
       "homepage": "",
       "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
-      "summary": "Arke 是一款为 Windows 平台设计的快速文件浏览器，它利用 GPU 渲染和 Rust 语言编写，确保在文件操作、预览、搜索等任务中保持流畅，不会卡顿。用户可以通过拖拽调整界面布局，支持多种文件预览方式，如照片视图和快速预览，并能同时浏览两个文件夹内容。它还提供高级搜索功能，支持在文件夹或整个计算机中搜索，并能根据文件类型、大小和日期进行筛选。",
-      "judgment": "如果你在 Windows 上寻找一款快速、流畅且功能丰富的文件浏览器，Arke 是一个值得尝试的选择。",
+      "summary": "Arke 是一款为 Windows 平台设计的快速文件浏览器，它利用 GPU 渲染和 Rust 语言编写，确保在浏览、排序、缩略图生成、搜索和文件操作时始终保持响应，不会卡顿。用户可以通过拖拽调整界面布局，支持多种视图模式，并能快速预览图片、文档等文件类型，同时提供文件批量重命名、快速搜索等功能。",
+      "judgment": "如果你在 Windows 上寻求一款高性能、无广告且高度可定制的文件浏览器，Arke 值得尝试。",
       "mechanics": [
-        "GPU 渲染：利用 GPU 进行界面渲染，提升响应速度和流畅度。",
-        "Rust 语言：使用 Rust 编写，保证程序的高性能和稳定性。",
-        "文件索引：在启动时创建文件名索引，实现快速搜索功能。",
-        "多标签页：支持在垂直侧边栏中打开多个标签页，方便切换和管理文件夹。",
-        "分屏视图：允许在一个标签页中并排显示两个文件夹，实现同步浏览或内容比较。",
-        "快速预览：支持预览图片、PDF、Office 文档、代码、音频和视频等多种文件格式。",
-        "自定义布局：用户可以拖拽工具栏按钮和侧边栏部分来自定义界面布局。",
-        "安全设计：不更改系统设置，除非用户明确请求，且与其他程序的 Shell 扩展隔离运行。"
+        "GPU 渲染技术，将界面渲染任务卸载到 GPU，减轻 CPU 负载，提升响应速度",
+        "Rust 语言开发，保证内存安全和高性能，减少系统资源占用",
+        "实时文件索引机制，快速定位本地驱动器中的文件",
+        "多标签页和分屏浏览，支持同步浏览或比较两个文件夹内容",
+        "可自定义的界面布局，用户可拖拽调整工具栏和侧边栏组件"
       ],
       "scenarios": [
-        "Windows 用户：特别适合需要处理大量文件或进行复杂文件管理的 Windows 用户。",
-        "开发者：开发者可以使用 Arke 进行代码文件管理和快速预览。",
-        "设计师：设计师可以利用 Arke 的照片视图和快速预览功能高效管理图片素材。",
-        "普通用户：对于需要快速、流畅文件浏览体验的普通用户也是一个不错的选择。"
+        "需要高效文件管理且对系统资源占用敏感的用户",
+        "经常处理大量文件或需要快速预览文件内容的开发者或设计师",
+        "追求简洁、快速、无广告的文件浏览体验的 Windows 用户"
       ],
       "readmeCN": ""
     },
@@ -700,8 +674,8 @@
       "desc": "中小学 11 学科知识图谱数据集（JSON）：4,234 知识点、6,671 条先修关系、17,104 道题；对齐国家课程标准与人教版/统编版教材，含沪教版等版本映射。CC BY-NC 4.0。",
       "today": "",
       "url": "https://github.com/xiaoyang111222/cn-math-taxonomy",
-      "stars": 11097,
-      "forks": 3010,
+      "stars": 11098,
+      "forks": 3011,
       "created": "2026-10-18",
       "license": "NOASSERTION",
       "topics": [
@@ -716,22 +690,22 @@
       ],
       "homepage": "https://math.pansgo.com/",
       "description": "中小学 11 学科知识图谱数据集（JSON）：4,234 知识点、6,671 条先修关系、17,104 道题；对齐国家课程标准与人教版/统编版教材，含沪教版等版本映射。CC BY-NC 4.0。",
-      "summary": "这是一个中小学数学知识图谱数据集，包含4,422个知识点、7,077条先修关系和17,856道题。用户可以通过提供的JSON文件和Python脚本查询知识点的先修知识点，例如查找某个知识点的所有前置知识点。数据对齐国家课程标准与人教版教材，并包含沪教版等版本映射。使用时需要加载JSON文件，通过脚本进行数据查询和分析。",
-      "judgment": "适合用于开发中小学数学学习工具和知识图谱应用，但需注意数据准确性和许可限制。",
+      "summary": "这是一个中小学数学知识图谱数据集，包含4,422个知识点、7,077条先修关系和17,856道题，对齐国家课程标准和人教版教材。用户可以通过提供的JSON文件和Python脚本查询知识点的先修知识点、查看题库和课程标准条目。数据集还包含教材版本映射，支持沪教版等版本的知识点对应关系。",
+      "judgment": "值得教育工作者和研究者参考，但需注意数据准确性和使用许可限制。",
       "mechanics": [
-        "知识点与先修关系的JSON数据结构存储",
-        "基于JSON文件的Python脚本进行数据查询",
-        "支持按知识点ID查询其先修知识点",
-        "数据包含知识点名称、学科、学段、章节、掌握标准等信息",
-        "先修关系包含硬性（hard）和软性（soft）两种类型",
-        "题库按学科拆分存储，可进行扩展",
-        "教材版本映射数据支持不同版本教材的对齐"
+        "知识点与先修关系的图谱结构，通过`topics.json`和`dependencies.json`文件存储",
+        "知识点包含名称、学科、学段、章节、掌握标准、课标引用等详细信息",
+        "先修关系包含`prerequisiteId`、`topicId`和关系类型（hard/soft）",
+        "题库按学科拆分存储，支持查询特定知识点的相关题目",
+        "课程标准条目与知识点关联，支持对齐课标要求",
+        "教材版本映射支持不同出版社教材的知识点对应关系",
+        "Python脚本提供数据查询功能，如查找特定知识点的先修知识点"
       ],
       "scenarios": [
-        "中小学数学教师用于备课和教学设计，查找知识点的先修知识点",
-        "学生用于学习路径规划和知识掌握的评估",
-        "教育技术研究人员用于开发自适应学习系统和知识图谱应用",
-        "在线教育平台用于构建个性化学习推荐系统"
+        "中小学数学教师用于备课、制作教学计划、设计学习路径",
+        "学生用于自主学习和诊断，了解知识点的先修要求和查漏补缺",
+        "教育研究者用于分析知识点的关联关系和课程标准的覆盖情况",
+        "在线教育平台用于开发自适应学习系统和智能题库"
       ],
       "readmeCN": ""
     },
@@ -748,19 +722,19 @@
       "topics": [],
       "homepage": "",
       "description": "VERY experimental Nintendo Switch 2 emulator",
-      "summary": "Lichii 是一个基于 C++ 编写的实验性 Nintendo Switch 和 Switch 2 模拟器，它基于 Eglantine、Eden、yuzu 和 Sudachi 项目进行开发，专注于提升游戏兼容性和渲染修复。用户可以通过下载安装包启动模拟器，加载已拥有的游戏文件和系统文件进行游玩，并使用其独立的配置文件管理游戏存档和设置。",
-      "judgment": "适合对 Switch 模拟器有深入了解并愿意接受实验性功能的用户尝试，但需谨慎对待兼容性和稳定性问题",
+      "summary": "Lichii 是一个基于 C++ 编写的实验性 Nintendo Switch 和 Switch 2 模拟器，它基于 Eglantine、Eden、yuzu 和 Sudachi 项目发展而来，专注于提升游戏兼容性和渲染修复。用户可以通过下载安装包启动模拟器，加载自己的游戏文件和系统文件，并使用独立的配置文件进行游戏。它提供了一个图形界面用于导入其他模拟器的配置和保存数据，并支持提交游戏兼容性报告。",
+      "judgment": "适合对 Switch 模拟器开发感兴趣，并愿意尝试解决兼容性问题的用户，但需注意其实验性质和潜在风险。",
       "mechanics": [
-        "基于 Eglantine、Eden、yuzu 和 Sudachi 的代码基础进行游戏兼容性和渲染修复",
-        "使用独立的配置文件管理系统和游戏存档，与其它模拟器兼容性不同",
-        "通过社区兼容性报告网站收集和分享游戏兼容性数据",
-        "支持通过图形界面导入其它模拟器的配置文件，并可选择保留或覆盖原有数据",
-        "提供游戏兼容性报告提交功能，需特定版本支持"
+        "基于 Eglantine、Eden、yuzu 和 Sudachi 的代码基础进行开发",
+        "使用独立的配置文件管理系统和保存数据",
+        "支持通过图形界面导入其他模拟器的配置和保存数据",
+        "提供游戏兼容性报告提交功能，包括设备、游戏、设置等信息",
+        "采用 C++ 进行开发，利用现有项目的优化和修复"
       ],
       "scenarios": [
-        "Switch 游戏爱好者用于测试和体验 Switch 2 游戏的兼容性",
-        "开发者用于测试基于 Switch 平台的游戏或应用",
-        "模拟器社区成员用于贡献和测试游戏兼容性改进"
+        "游戏开发者或测试人员用于测试 Switch 游戏的兼容性",
+        "模拟器爱好者用于体验 Switch 游戏并报告兼容性问题",
+        "学术研究机构用于分析 Switch 系统和游戏运行机制"
       ],
       "readmeCN": ""
     }
