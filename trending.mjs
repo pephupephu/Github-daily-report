@@ -473,14 +473,23 @@ function normalizeModelFields(models) {
     const impBefore = splitModelSentences(dedupeModelSentences(m.improvement));
     // “相比前代”的句子归进步：results 里混入的删掉，让两栏不再重复
     resSents = resSents.filter((s) => !(isDelta(s) && impBefore.some((i) => nearDupModelSent(s, i))));
-    resSents = resSents.filter((s) => !introSents.some((r) => nearDupModelSent(s, r) || modelCoverage(s, r) >= 0.65) && !(modelSimText(s).length >= 14 && modelCoverage(s, origIntro) >= 0.82));
+    resSents = resSents.filter((s) => {
+      const dupIntro = introSents.some((r) => nearDupModelSent(s, r)
+        || modelCoverage(s, r) >= 0.54
+        || (!/\d/.test(s) && modelSimText(s).length >= 10 && modelCoverage(s, r) >= 0.40));
+      return !dupIntro && !(modelSimText(s).length >= 14 && modelCoverage(s, origIntro) >= 0.82);
+    });
     let results = resSents.join("");
     const baseRefs = [...introSents, ...splitModelSentences(results)];
     const impSents = impBefore.filter((s) => !baseRefs.some((r) => nearDupModelSent(s, r)) && !(modelSimText(s).length >= 14 && modelCoverage(s, `${origIntro} ${results}`) >= 0.82));
     let improvement = impSents.join("");
+    const prevShort = String(m.previousModel || "").split("/").pop().trim();
+    const noCompareLine = prevShort && prevShort.toLowerCase() !== shortName.toLowerCase()
+      ? `官方未公布 ${shortName} 与前代 ${prevShort} 的直接对比`
+      : `官方未公布 ${shortName} 与前代的直接对比`;
     // 清洗后为空或只有通用“未公布”套话：写成带本模型名的句子，避免多个模型出现一模一样的文案
     if (!results.trim() || /^官方未公布[。.!！]?\s*$/.test(results.trim())) results = `官方未公布 ${shortName} 的公开评测数据`;
-    if (!improvement.trim() || (/官方未公布/.test(improvement) && /(上一代|前代|之前版本|对比)/.test(improvement) && !improvement.includes(shortName))) improvement = `官方未公布 ${shortName} 与前代的直接对比`;
+    if (!improvement.trim() || (/官方未公布/.test(improvement) && /(上一代|前代|之前版本|对比)/.test(improvement) && !improvement.includes(shortName))) improvement = noCompareLine;
     // 跨模型去重：别的模型已经说过的句子，本模型不再复述
     const stripAcross = (text) => splitModelSentences(text).filter((s) => {
       const ns = modelSimText(s);
@@ -489,7 +498,7 @@ function normalizeModelFields(models) {
     }).join("");
     const intro = stripAcross(origIntro) || origIntro;
     results = stripAcross(results) || `官方未公布 ${shortName} 的公开评测数据`;
-    improvement = stripAcross(improvement) || `官方未公布 ${shortName} 与前代的直接对比`;
+    improvement = stripAcross(improvement) || noCompareLine;
     for (const field of [intro, results, improvement]) for (const s of splitModelSentences(field)) seenAcross.push(s);
     m.intro = intro; m.results = results; m.improvement = improvement;
   }
@@ -646,7 +655,7 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
     "intro=模型介绍（只讲本模型是什么、做什么、核心机制，不写评测分数，不写相比前代提升）；" +
     "results=仅写本模型官方公布的评测/效果/样例（不要抄 intro，不要写“相比前代”的句子）；" +
     "improvement=仅写本模型 README 明确给出的相比 previousModel 或之前核心版本的具体提升（能力/速度/上下文/模态/评测数字），不要抄 intro 或 results；没有官方对比就写“官方未公布<模型名>与前代的直接对比”，不要写“显著提升”这类空话；" +
-    "每个模型的 intro/results/improvement 必须只基于该模型自己的 README，不同模型之间禁止出现相同句子或相同套话；previousModel 只有 README 明确提到同系列前代名称时才填，否则留空，禁止拿其它候选模型或不相关模型充当前代；" +
+    "每个模型的 intro/results/improvement 必须只基于该模型自己的 README，严禁把其它候选模型的 benchmark、分数、能力写进本模型结果，不同模型之间禁止出现相同句子或相同套话；previousModel 只有 README 明确提到同系列前代名称时才填，否则留空，禁止拿其它候选模型或不相关模型充当前代；" +
     "speed=有无官方速度/latency/throughput 证据，没有则明确说未公布；quality=对官方效果的简短定性评价，不要整段照抄 results；open source/weights + license 保留。" +
     "replacementAssessment=是否能替换用户当前的多模态模型：指出适用场景；faster/betterQuality 只有与指定前代或当前 baseline 有官方证据才 true，否则 null；" +
     "不能断言比用户当前模型更快/更好；除非 model card 有证据。精准把握每个模型核心差异。" +
