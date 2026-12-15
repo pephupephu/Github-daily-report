@@ -461,16 +461,83 @@ function dedupeModelSentences(text, minBoth = 0.72) {
   }
   return kept.join("");
 }
+const MODEL_TOKEN_STOP = new Set(["that","this","with","from","using","based","into","over","than","more","less","supports","support","overview","introduction","model","models","benchmark","benchmarks","leaderboard","leaderboards","result","results","score","scores","performance","evaluation","evaluations","license","source","open","weights","parameters","params","context","token","tokens","input","output","language","languages","english","chinese","python","github","huggingface","https","http","www","json","yaml","text","image","images","video","audio","code","api","apis","llm","llms","json","sdk","cli","url","pdf","png","jpg","jpeg","mp4","gpu","cpu","ram","vram","sota","state","art","moe","rag","asr","tts","ocr","vlm","mllm","data","dataset","datasets","leaderboard","etc","and","the","for"]);
+const normModelReadme = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+const modelUrlKey = (u) => String(u || "").toLowerCase().replace(/[?#].*$/, "").replace(/[)\].>,，。；;]+$/g, "").replace(/\/+$/, "");
+function modelDistinctiveTokens(text) {
+  const toks = String(text || "").match(/[A-Za-z][A-Za-z0-9]*(?:[-_.][A-Za-z0-9]+)*/g) || [];
+  return [...new Set(toks.map((t) => t.trim()).filter((t) => {
+    if (t.length < 4) return false;
+    const low = t.toLowerCase();
+    if (MODEL_TOKEN_STOP.has(low) || /^v?\d+(\.\d+)*$/.test(low)) return false;
+    return /[A-Z0-9]|[-_.]/.test(t);
+  }))];
+}
+function sanitizeModelSentence(sentence, ownReadmeLower, ownNorm, ownNameNorm) {
+  const m = sentence.match(/^([\s\S]*?)([。！？!?；;]*)$/);
+  let body = m ? m[1] : sentence, end = m ? (m[2] || "") : "";
+  const hasOwnUrl = (u) => {
+    const key = modelUrlKey(u);
+    if (key.length < 8) return false;
+    return ownReadmeLower.includes(key) || ownNorm.includes(normModelReadme(key.replace(/^https?:\/\//, "")));
+  };
+  const parts = body.split(/([，,；;])/);
+  const kept = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    let c = parts[i]; if (!c || !c.trim()) continue;
+    c = c.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, (all, label, url) => hasOwnUrl(url) ? all : label)
+      .replace(/https?:\/\/[^\s)\]）>，。；;]+/g, (u) => hasOwnUrl(u) ? u : "");
+    // 子句里出现本模型 README 没有的英文专名/benchmark/链接：多半是串了别的模型，整句不要
+    const bad = modelDistinctiveTokens(c).some((t) => {
+      const key = t.toLowerCase().replace(/[^a-z0-9]+/g, "");
+      return !ownNorm.includes(key) && !ownNameNorm.includes(key);
+    });
+    if (bad) continue;
+    const clean = c.replace(/\s+/g, " ").trim();
+    if (clean) kept.push(clean);
+  }
+  if (!kept.length) return "";
+  return kept.join("，") + end;
+}
 function normalizeModelFields(models) {
   const seenAcross = [];
   const isDelta = (s) => /相比|对比|提升|改进|增强|优化|降低|减少|缩短|提高|优于|超过|快于|compared|improve|outperform|faster|better|reduce/i.test(s);
+  const isNoData = (s) => {
+    const t = String(s || "").trim().replace(/[。.!！?？；;]+$/, "");
+    return /^(?:官方)?未(?:公布|公开|提供)/.test(t) && !/[，,；;。]/.test(t);
+  };
+  const looksLikeResult = (s) => /排名|排行榜|第一|领先|优于|超过|得分|准确率|通过率|基准测试|评测|leaderboard|benchmark|SOTA|state-of-the-art/i.test(s)
+    || (/(达到|表现优异|取得了|最高)/.test(s) && /\d/.test(s));
+  const endSentence = (s) => { const t = String(s || "").trim(); return !t || /[。！？!?；;]$/.test(t) ? t : `${t}。`; };
+  const joinSentenceList = (arr) => arr.map(endSentence).join("");
+  const dropNoDataIfSubstantive = (sents) => {
+    const good = sents.filter((s) => !isNoData(s));
+    return good.length ? good : sents;
+  };
   for (const m of models) {
     if (!m || typeof m !== "object") continue;
     const shortName = String(m.model || "").split("/").pop() || "该模型";
+    // LLM 一次分析多个模型时可能把别的模型的 benchmark/链接抄进来：用各自 README 校验，剪掉不属于本模型的子句
+    const ownReadme = String(m._readme || "");
+    if (ownReadme.length > 200) {
+      const ownLower = ownReadme.toLowerCase(), ownNorm = normModelReadme(ownReadme);
+      const ownNameNorm = normModelReadme([m.model, m.previousModel, m.sourceRepo].join(" "));
+      for (const k of ["intro", "results", "improvement"]) {
+        m[k] = splitModelSentences(m[k]).map((s) => sanitizeModelSentence(s, ownLower, ownNorm, ownNameNorm)).join("").trim();
+      }
+    }
     let origIntro = dedupeModelSentences(m.intro, 0.45);
-    const introSents = splitModelSentences(origIntro);
-    let resSents = splitModelSentences(dedupeModelSentences(m.results));
-    const impBefore = splitModelSentences(dedupeModelSentences(m.improvement));
+    let introSents = splitModelSentences(origIntro);
+    let resSents = dropNoDataIfSubstantive(splitModelSentences(dedupeModelSentences(m.results)));
+    let impBefore = dropNoDataIfSubstantive(splitModelSentences(dedupeModelSentences(m.improvement)));
+    // 介绍里混进来的评测句（排行榜/得分/基准测试）挪到效果栏，介绍只留是什么、怎么工作
+    const introFacts = introSents.filter((s) => !looksLikeResult(s));
+    const introResults = introSents.filter(looksLikeResult);
+    if (introResults.length && introFacts.length) {
+      origIntro = introFacts.join("");
+      introSents = introFacts;
+      resSents = dropNoDataIfSubstantive(splitModelSentences(dedupeModelSentences(joinSentenceList([...resSents, ...introResults]))));
+    }
     // “相比前代”的句子归进步：results 里混入的删掉，让两栏不再重复
     resSents = resSents.filter((s) => !(isDelta(s) && impBefore.some((i) => nearDupModelSent(s, i))));
     resSents = resSents.filter((s) => {
@@ -479,12 +546,12 @@ function normalizeModelFields(models) {
         || (!/\d/.test(s) && modelSimText(s).length >= 10 && modelCoverage(s, r) >= 0.40));
       return !dupIntro && !(modelSimText(s).length >= 14 && modelCoverage(s, origIntro) >= 0.82);
     });
-    let results = resSents.join("");
-    const baseRefs = [...introSents, ...splitModelSentences(results)];
+    let results = joinSentenceList(resSents);
+    const baseRefs = [...introSents, ...splitModelSentences(results).filter((s) => !isNoData(s))];
     const impSents = impBefore.filter((s) => !baseRefs.some((r) => nearDupModelSent(s, r)) && !(modelSimText(s).length >= 14 && modelCoverage(s, `${origIntro} ${results}`) >= 0.82));
-    let improvement = impSents.join("");
+    let improvement = joinSentenceList(impSents);
     // 介绍里如果又写了一遍“相比前代/改进”的效果句，删掉，避免和效果/进步栏重复
-    const baseFacts = [...splitModelSentences(improvement), ...splitModelSentences(results)];
+    const baseFacts = [...splitModelSentences(improvement), ...splitModelSentences(results)].filter((s) => !isNoData(s));
     const introTrimmed = introSents.filter((s) => !baseFacts.some((r) => {
       if (nearDupModelSent(s, r)) return true;
       const a = modelCoverage(s, r), b = modelCoverage(r, s);
@@ -504,13 +571,13 @@ function normalizeModelFields(models) {
       m.previousModel = "";
     }
     const noCompareLine = prevShort && prevShort.toLowerCase() !== shortName.toLowerCase()
-      ? `官方未公布 ${shortName} 与前代 ${prevShort} 的直接对比`
-      : `官方未公布 ${shortName} 与前代的直接对比`;
+      ? `官方未公布 ${shortName} 与前代 ${prevShort} 的直接对比。`
+      : `官方未公布 ${shortName} 与前代的直接对比。`;
     // 去掉“具体分数请参考官方文档”这类跨模型重复的模板尾巴
     results = results.replace(/[，,；;]?\s*(?:具体|详细)?(?:分数|性能|评测|数据|结果|内容)[^。！？；;!?]*请参考官方[^。！？；;!?]*/g, "")
       .replace(/[，,；;]\s*(?=[。！？])/g, "").trim();
     // 清洗后为空或只有通用“未公布”套话：写成带本模型名的句子，避免多个模型出现一模一样的文案
-    if (!results.trim() || !/[\p{L}\p{N}]/u.test(results) || /^官方未公布[。.!！]?\s*$/.test(results.trim())) results = `官方未公布 ${shortName} 的公开评测数据`;
+    if (!results.trim() || !/[\p{L}\p{N}]/u.test(results) || /^官方未公布[。.!！]?\s*$/.test(results.trim())) results = `官方未公布 ${shortName} 的公开评测数据。`;
     if (!improvement.trim() || /^官方未公布[。.!！]?\s*$/.test(improvement.trim()) || (/官方未公布/.test(improvement) && /(上一代|前代|之前版本|对比)/.test(improvement) && !improvement.includes(shortName))) improvement = noCompareLine;
     // 跨模型去重：别的模型已经说过的句子，本模型不再复述
     const stripAcross = (text) => splitModelSentences(text).filter((s) => {
@@ -519,7 +586,7 @@ function normalizeModelFields(models) {
       return !seenAcross.some((p) => nearDupModelSent(s, p));
     }).join("");
     const intro = stripAcross(origIntro) || origIntro;
-    results = stripAcross(results) || `官方未公布 ${shortName} 的公开评测数据`;
+    results = stripAcross(results) || `官方未公布 ${shortName} 的公开评测数据。`;
     improvement = stripAcross(improvement) || noCompareLine;
     for (const field of [intro, results, improvement]) for (const s of splitModelSentences(field)) seenAcross.push(s);
     m.intro = intro; m.results = results; m.improvement = improvement;
@@ -715,7 +782,7 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
     let out = await translateModelReleaseFields({ ...m, model: name, previousModel });   // results + improvement
     const keep = [name, m.vendor, previousModel, repo].filter(Boolean);
     const intro = await translateCNKeepNames(String(m.intro || "").trim(), keep); const speed = await translateCNKeepNames(String(m.speed || "未公布").trim(), keep); const quality = await translateCNKeepNames(String(m.quality || "").trim(), keep); const replacementAssessment = await translateCNKeepNames(String(m.replacementAssessment || "").trim(), keep);
-    translated.push({
+    const item = {
       ...m, ...out, model: name, previousModel, vendor: m.vendor || repo.split("/")[0] || "Hugging Face", sourceRepo: repo, url, officialUrl: url, openSourceUrl: url,
       intro: intro || String(m.intro || name), speed: speed || "未公布", quality, replacementAssessment,
       releasedAt: group?.created || String(group?.rep?.createdAt || "").slice(0, 10),
@@ -723,7 +790,10 @@ async function scanHFTrendingModels(limit = 8, prevKeys = new Set()) {
       faster: typeof m.faster === "boolean" ? m.faster : null, betterQuality: typeof m.betterQuality === "boolean" ? m.betterQuality : null,
       openSource: true, license: group?.license || m.license || "", mergedRepos: group?.mergedRepos || m.mergedRepos || (repo ? [repo] : []), pipelineTag: m.pipelineTag || group?.rep?.pipeline_tag || "",
       sectionTitle: "HF 今日热门 · 开放模型",
-    });
+    };
+    // 只给同进程去重校验用，不写进 reports/latest.json
+    Object.defineProperty(item, "_readme", { value: String(group.readme || ""), enumerable: false });
+    translated.push(item);
   }
   return translated;
 }
