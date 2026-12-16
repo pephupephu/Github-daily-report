@@ -969,6 +969,12 @@ try {
   prev = j.day === today ? [] : [...(j.repos || []), ...(j.featured || [])].map((r) => r.repo).filter(Boolean);
   prevModelEntries = [...(j.modelReleases || []), ...(j.hfTrendingModels || [])];
 } catch {}
+// 模型推荐过的永久不再推荐（跨天累计，避免隔几天又推同一批模型）
+let seenModels = [];
+try {
+  const a = JSON.parse(readFileSync(join(REPORTS, "models-seen.json"), "utf8"));
+  if (Array.isArray(a)) seenModels = a.map(String).filter(Boolean);
+} catch {}
 const MONTH_MS = 15 * 864e5;   // 最近 15 天已推过的不重复
 const monthAgo = Date.now() - MONTH_MS;
 try {
@@ -1051,6 +1057,10 @@ for (const m of prevModelEntries) {
   const base = hfBaseKey({ id: m?.sourceRepo || m?.openSourceUrl || m?.url || m?.model });
   if (base) prevModelKeys.add(base);
 }
+for (const s of seenModels) {
+  const k = normName(s); if (k) prevModelKeys.add(k);
+  const base = hfBaseKey({ id: s }); if (base) prevModelKeys.add(base);
+}
 const isPrevModel = (m) => [m?.model, m?.sourceRepo, m?.openSourceUrl, m?.url].some((s) => prevModelKeys.has(normName(s)));
 const modelReleases = (await scanModelReleases(utcDay).catch((e) => { process.stderr.write(`[大模型发布] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; }))
   .filter((m) => !prevModelKeys.has(normName(m.model)));
@@ -1058,6 +1068,15 @@ const coreModelKeys = new Set(modelReleases.map((m) => normName(m.model)));
 const hfTrendingModels = (await scanHFTrendingModels(8, prevModelKeys).catch((e) => { process.stderr.write(`[HF热门模型] 扫描失败：${String(e.message || e).slice(0, 80)} → 跳过\n`); return []; }))
   .filter((m) => !isPrevModel(m) && !coreModelKeys.has(normName(m.model)));
 normalizeModelFields([...modelReleases, ...hfTrendingModels]);
+try {
+  const seenSet = new Set(seenModels);
+  let changed = false;
+  for (const m of [...modelReleases, ...hfTrendingModels]) for (const s of [m?.model, m?.sourceRepo]) {
+    const name = String(s || "").trim();
+    if (name && !seenSet.has(name)) { seenSet.add(name); changed = true; }
+  }
+  if (changed) writeFileSync(join(REPORTS, "models-seen.json"), JSON.stringify([...seenSet].sort(), null, 2) + "\n");
+} catch {}
 const num = (r) => +(String(r.today ?? "").replace(/,/g, "")) || 0;
 const total = repos.reduce((s, r) => s + num(r), 0);
 const maxed = repos.filter((r) => num(r) >= 2000);
