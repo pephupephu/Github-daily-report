@@ -3,7 +3,7 @@
 // 用法: node trending.mjs [daily|weekly|monthly]
 // 可选: GITHUB_TOKEN 提高 API 限额; OPENAI_API_KEY + OPENAI_MODEL 自动生成中文点评
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, appendFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, appendFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -958,38 +958,33 @@ repos = repos.filter((r) => hasToday(r) || !r.created || new Date(r.created).get
 // 老仓库直接不收：创建超过 180 天的不进主榜，避免每天都是同一批常青树
 repos = repos.filter((r) => !r.created || new Date(r.created).getTime() >= Date.now() - OLD_MS);
 
-// 历史仓库（最近 15 天推过的主榜+黑马）：latest.json + 过去 15 天 daily-*.md 合并，保证不重复
-// 但当天自己的报告不算历史——否则白天重跑一次，可推荐的仓库被自己挤掉，只剩两三个
+// 历史仓库（最近 15 天推过的主榜+黑马）持久化在 repos-seen.json：
+// 同日重跑会覆盖 daily-*.md/latest.json，daily-*.md 又不含 featured，只扫文件会漏掉已推荐过的仓库
 const REPORTS = join(ROOT, "reports");
-const today = cnDay();
-let prev = [];
+const REPO_RECENT_DAYS = 15;   // 最近 15 天已推过的不重复（含当天重跑）
+let seenRepos = {};
+try {
+  const a = JSON.parse(readFileSync(join(REPORTS, "repos-seen.json"), "utf8"));
+  if (a && typeof a === "object" && !Array.isArray(a)) seenRepos = a;
+} catch {}
 let prevModelEntries = [];
 try {
   const j = JSON.parse(readFileSync(join(REPORTS, "latest.json"), "utf8"));
-  prev = j.day === today ? [] : [...(j.repos || []), ...(j.featured || [])].map((r) => r.repo).filter(Boolean);
   prevModelEntries = [...(j.modelReleases || []), ...(j.hfTrendingModels || [])];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(j.day || "")) for (const r of [...(j.repos || []), ...(j.featured || [])]) {
+    const repo = r?.repo;
+    if (repo && (!seenRepos[repo] || seenRepos[repo] < j.day)) seenRepos[repo] = j.day;
+  }
 } catch {}
+const repoCutoff = cnDay(new Date(Date.now() - REPO_RECENT_DAYS * 864e5));
+const prev = Object.entries(seenRepos).filter(([, d]) => d >= repoCutoff).map(([repo]) => repo);
+const prevSet = new Set(prev);
 // 模型推荐过的永久不再推荐（跨天累计，避免隔几天又推同一批模型）
 let seenModels = [];
 try {
   const a = JSON.parse(readFileSync(join(REPORTS, "models-seen.json"), "utf8"));
   if (Array.isArray(a)) seenModels = a.map(String).filter(Boolean);
 } catch {}
-const MONTH_MS = 15 * 864e5;   // 最近 15 天已推过的不重复
-const monthAgo = Date.now() - MONTH_MS;
-try {
-  const files = existsSync(REPORTS) ? readdirSync(REPORTS) : [];
-  for (const f of files) {
-    const m = f.match(/^daily-(\d{4}-\d{2}-\d{2})\.md$/);
-    if (!m || m[1] === today) continue;
-    const t = new Date(m[1]).getTime();
-    if (isNaN(t) || t < monthAgo) continue;   // 只看最近 15 天
-    const txt = readFileSync(join(REPORTS, f), "utf8");
-    for (const hit of txt.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)/g)) prev.push(hit[1]);
-  }
-} catch {}
-prev = [...new Set(prev.filter(Boolean))];
-const prevSet = new Set(prev);
 
 repos = await dedupeAndFill(repos, prevSet, targetCount);
 for (const r of repos) Object.assign(r, await meta(r.repo).catch(() => ({})));
@@ -1076,6 +1071,17 @@ try {
     if (name && !seenSet.has(name)) { seenSet.add(name); changed = true; }
   }
   if (changed) writeFileSync(join(REPORTS, "models-seen.json"), JSON.stringify([...seenSet].sort(), null, 2) + "\n");
+} catch {}
+try {
+  let changed = false;
+  for (const r of [...repos, ...featured]) {
+    const name = r?.repo;
+    if (name && (!seenRepos[name] || seenRepos[name] < day)) { seenRepos[name] = day; changed = true; }
+  }
+  if (changed) {
+    const sorted = Object.fromEntries(Object.entries(seenRepos).sort(([a], [b]) => a.localeCompare(b)));
+    writeFileSync(join(REPORTS, "repos-seen.json"), JSON.stringify(sorted, null, 2) + "\n");
+  }
 } catch {}
 const num = (r) => +(String(r.today ?? "").replace(/,/g, "")) || 0;
 const total = repos.reduce((s, r) => s + num(r), 0);
