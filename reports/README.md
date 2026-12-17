@@ -127,3 +127,4 @@
 - [daily-2026-12-15](./daily-2026-12-15.md) — 榜首 KnifeLemon/Filee (+)
 - [daily-2026-12-16](./daily-2026-12-16.md) — 榜首 rokartur/rscode (+)
 - [daily-2026-12-16](./daily-2026-12-16.md) — 榜首 Zaneris/passenger (+521)
+- [daily-2026-12-17](./daily-2026-12-17.md) — 榜首 danieldaeschle/rusty-teams (+825)
