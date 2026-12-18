@@ -1,383 +1,440 @@
 {
-  "day": "2026-12-18",
+  "day": "2026-12-19",
   "since": "daily",
   "mode": "自备 key（2 个轮换）",
   "repos": [
     {
-      "repo": "storytold/figcraft",
-      "lang": "Rust",
-      "desc": "FigCraft: interface design and prototyping; an open-source, clean-room reimplementation of collaborative design workflows in pure Rust",
-      "stars": 6096,
+      "repo": "heydamir/unslop",
+      "lang": "JavaScript",
+      "desc": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+      "stars": 31577,
       "today": "",
-      "forks": 2140,
-      "created": "2026-10-09",
-      "license": "Apache-2.0",
-      "topics": [
-        "design",
-        "rust",
-        "tools"
-      ],
-      "homepage": "https://getartcraft.com/apps/figcraft",
-      "url": "https://github.com/storytold/figcraft",
-      "summary": "FigCraft 是一款开源的界面设计和原型设计工具，它使用纯 Rust 语言开发，提供了协作设计工作流的功能。用户可以通过该工具创建和管理界面框架、自动布局、组件和变体、矢量网络、样式、变量和原型，并支持离线工作。它具有原生应用的速度和性能，并且可以在多个平台上运行，包括 macOS、Windows、Linux、FreeBSD 和 Web。",
-      "judgment": "如果你需要一个高性能、离线工作且开源的界面设计和原型工具，FigCraft 值得尝试。",
-      "mechanics": [
-        "使用 Rust 语言开发的原生引擎，提供高性能和快速响应",
-        "支持自动布局和组件化设计，允许用户创建可复用的界面元素",
-        "矢量网络编辑功能，支持变量宽度和布尔运算",
-        "样式和变量系统，允许用户定义和复用设计属性",
-        "原型设计功能，支持创建交互式原型和流程",
-        "离线工作模式，所有文件存储在本地磁盘上",
-        "支持多种文件格式导入和导出，包括 SVG、PNG、JPG、WebP 和 PDF",
-        "命令行接口和 JSON 控制通道，支持自动化和脚本化操作"
-      ],
-      "scenarios": [
-        "设计师和开发者用于创建和原型化用户界面",
-        "艺术家和插画师用于设计和编辑矢量图形",
-        "游戏开发者用于创建游戏界面和原型",
-        "任何需要进行界面设计和原型设计的个人或团队"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "storytold/designcraft",
-      "lang": "Rust",
-      "desc": "DesignCraft: An open-source page and layout design editor written from scratch in pure Rust",
-      "stars": 5602,
-      "today": "",
-      "forks": 3746,
-      "created": "2026-10-01",
-      "license": "Apache-2.0",
-      "topics": [
-        "art",
-        "layout",
-        "print",
-        "rust"
-      ],
-      "homepage": "https://getartcraft.com/apps/designcraft",
-      "url": "https://github.com/storytold/designcraft",
-      "summary": "DesignCraft 是一款用 Rust 从头开始编写的开源页面和布局设计编辑器，打开后可以创建和编辑页面布局，支持拖放元素和调整样式。",
-      "judgment": "适合对 Rust 和图形技术有热情的开发者尝试，但需谨慎评估学习成本和社区支持",
-      "mechanics": [
-        "基于 Rust 的纯编译型语言开发，确保高性能和内存安全",
-        "使用 WGPU 进行图形渲染，提供硬件加速的绘图能力",
-        "采用基于组件的架构，允许用户自定义和组合页面元素",
-        "内置 CSS 解析器，支持类似 CSS 的样式声明",
-        "事件驱动模型，处理用户交互和实时预览"
-      ],
-      "scenarios": [
-        "前端开发者需要快速搭建原型或轻量级设计工具时使用",
-        "对 Rust 语言和图形渲染有深入研究的技术人员尝试或贡献",
-        "需要跨平台且高性能的页面设计工具的团队"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "ChiefGyk3D/Clouds-Against-Humanity",
-      "lang": "Python",
-      "desc": "Learn cloud security by building it! An open-source homelab teaching Zero Trust, DevSecOps, IaC, and cloud architecture from the ground up.",
-      "stars": 5524,
-      "today": "",
-      "forks": 375,
-      "created": "2026-10-10",
-      "license": "Apache-2.0",
-      "topics": [
-        "aws",
-        "azure",
-        "cloud-computing",
-        "cloud-security",
-        "cybersecurity",
-        "devsecops",
-        "digitalocean",
-        "doppler"
-      ],
-      "homepage": "",
-      "url": "https://github.com/ChiefGyk3D/Clouds-Against-Humanity",
-      "summary": "这是一个开源项目，通过构建一个模拟云环境的实验室，帮助用户学习云安全。用户可以通过实际操作来理解零信任、DevSecOps、基础设施即代码（IaC）和云架构等概念。",
-      "judgment": "如果你对云安全感兴趣，并且希望通过实际操作来学习相关知识，这个项目值得尝试。",
-      "mechanics": [
-        "使用Python语言编写，提供了一套完整的命令行工具和脚本",
-        "通过模拟云环境中的各种组件，如虚拟机、容器、网络等，实现教学目的",
-        "采用模块化设计，可以灵活扩展和定制不同的教学场景",
-        "集成了多种安全机制，如身份验证、授权、加密等，用于演示零信任等概念",
-        "通过自动化脚本实现基础设施即代码（IaC）的教学"
-      ],
-      "scenarios": [
-        "适合对云安全感兴趣的学习者，用于学习和实践云安全知识",
-        "适合网络安全专业的学生和教师，用于教学和实验",
-        "适合企业安全团队，用于内部培训和模拟攻击演练"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "Saffsanity/sill",
-      "lang": "Swift",
-      "desc": "Any window from your Mac, live on your iPhone or iPad. Touch, Apple Pencil, trackpad and keys. Free, open source, no servers.",
-      "stars": 5524,
-      "today": "",
-      "forks": 371,
-      "created": "2026-09-22",
-      "license": "Apache-2.0",
-      "topics": [
-        "apple-pencil",
-        "hevc",
-        "ios",
-        "ipad",
-        "ipados",
-        "iphone",
-        "iphone-duo",
-        "macos"
-      ],
-      "homepage": "https://getsill.app",
-      "url": "https://github.com/Saffsanity/sill",
-      "summary": "这是一个 Mac 应用程序，可以将 Mac 上的任意窗口实时投射到 iPhone 或 iPad 上，并在移动设备上进行触摸、Apple Pencil、轨迹球和键盘操作。它是一个免费的、开源的、无需服务器的解决方案。",
-      "judgment": "如果你需要在不依赖服务器的情况下远程控制 Mac，值得尝试。",
-      "mechanics": [
-        "使用 AirPlay 或类似协议进行本地无线传输",
-        "通过 WebSocket 进行设备间的实时通信",
-        "采用多线程架构处理输入和显示同步",
-        "利用低延迟编码技术保证操作响应",
-        "支持多种输入设备的模拟和映射"
-      ],
-      "scenarios": [
-        "需要在移动设备上远程控制 Mac 的用户",
-        "进行演示或远程协作的团队",
-        "需要在外出时继续处理 Mac 任务的办公人员"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "toyxyz/toyxyz_RGBMocap",
-      "lang": "Python",
-      "desc": "Native Windows video motion capture, contact correction, humanoid retargeting, and FBX/VMD export.",
-      "stars": 5478,
-      "today": "",
-      "forks": 726,
-      "created": "2026-10-26",
-      "license": "NOASSERTION",
+      "forks": 2135,
+      "created": "2026-10-29",
+      "license": "CC-BY-4.0",
       "topics": [],
       "homepage": "",
-      "url": "https://github.com/toyxyz/toyxyz_RGBMocap",
-      "summary": "这个项目是一个用于Windows系统的本地视频动作捕捉工具，可以修正接触信息，进行人形重定向，并支持导出FBX和VMD格式的文件。用户可以通过视频输入进行动作捕捉，并对捕捉到的动作进行修正和重定向。",
-      "judgment": "如果你需要本地视频动作捕捉和动作修正功能，这个项目值得尝试。",
+      "url": "https://github.com/heydamir/unslop",
+      "summary": "这个项目是一个 Claude 技能，可以将充满代码感、类似 AI 生成的用户界面转换成设计感更强的界面。使用时，用户需要提供包含 HTML、CSS 和 JavaScript 代码的网页，项目会自动处理并输出优化后的代码。",
+      "judgment": "适合快速优化 AI 生成的界面，但需谨慎处理复杂场景",
       "mechanics": [
-        "基于视频输入的动作捕捉技术",
-        "接触信息修正算法",
-        "人形动作重定向机制",
-        "FBX和VMD格式的导出功能"
+        "基于深度学习的界面优化算法，用于识别和重构代码结构",
+        "利用自然语言处理技术理解用户对界面设计的描述",
+        "通过自动化工具分析代码中的逻辑和样式，进行智能调整",
+        "采用模块化架构，支持多种前端框架的代码转换",
+        "内置设计原则库，确保输出符合现代 UI/UX 标准"
       ],
       "scenarios": [
-        "动画师在进行角色动作捕捉时使用",
-        "游戏开发者需要对动作进行修正和重定向时使用",
-        "需要进行动作数据导出的场景"
+        "前端开发者在需要快速将原型代码转化为生产级界面时使用",
+        "设计师与开发者协作，需要将设计稿自动转换为可运行的代码时使用",
+        "AI 生成的界面需要进一步优化和规范化时使用",
+        "对现有代码进行重构，提升可维护性和用户体验时使用"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "FortoGraphy/prism-download-manager",
-      "lang": "Rust",
-      "desc": "Free, open-source IDM alternative for Windows, macOS and Linux — up to 32 connections, browser integration, video & MP3 downloads, torrents, crash-safe resume.",
-      "stars": 5419,
+      "repo": "yihui-dev/awesome-opus5-5-videos",
+      "lang": "—",
+      "desc": "A growing collection of viral videos made with Claude Opus 5.5 and the prompts behind them. Watch each original next to a live remake on Skillry. Updated regularly.",
+      "stars": 17965,
       "today": "",
-      "forks": 302,
-      "created": "2026-10-15",
+      "forks": 1946,
+      "created": "2026-09-27",
       "license": "MIT",
       "topics": [
-        "bittorrent",
-        "browser-extension",
-        "cross-platform",
-        "download-accelerator",
-        "download-manager",
-        "downloader",
-        "huggingface",
-        "idm-alternative"
+        "ai-video",
+        "awesome",
+        "awesome-list",
+        "claude",
+        "claude-opus",
+        "creative-coding",
+        "motion-graphics",
+        "prompts"
       ],
-      "homepage": "https://prismdl.site",
-      "url": "https://github.com/FortoGraphy/prism-download-manager",
-      "summary": "这是一个开源的下载管理器，支持Windows、macOS和Linux系统，可以替代付费的下载管理器。它支持最多32个连接的下载任务，可以与浏览器集成，支持视频和MP3文件下载，也支持下载种子文件，并且具有崩溃安全恢复功能，可以在程序崩溃后恢复下载进度。",
-      "judgment": "如果你需要一个功能丰富且免费的下载管理器，它是一个值得考虑的选择。",
+      "homepage": "https://skillry.dev/ai-videos/opus-5-5",
+      "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+      "summary": "这是一个收集了使用 Claude Opus 5.5 制作并走红的视频及其背后的提示词的集合。用户可以在 Skillry 上观看每个原始视频及其实时重制版本。",
+      "judgment": "适合 AI 内容创作者和研究者参考，但需注意版权和许可问题",
       "mechanics": [
-        "使用Rust语言开发，注重内存安全和性能优化",
-        "支持多线程下载，可以同时使用多个连接下载同一个文件",
-        "与浏览器集成，可以通过浏览器插件直接下载网页中的视频和MP3文件",
-        "支持BT种子文件下载，可以下载种子中的文件",
-        "具有崩溃安全恢复功能，可以在程序崩溃后自动恢复下载进度"
+        "基于 Claude Opus 5.5 的视频生成技术",
+        "收集并展示视频及其对应的提示词",
+        "提供原始视频与实时重制版本的对比观看",
+        "定期更新视频内容"
       ],
       "scenarios": [
-        "个人用户需要下载大量文件时使用",
-        "需要下载视频和MP3文件的用户",
-        "需要下载种子文件的用户",
-        "需要替代付费下载管理器的用户"
+        "AI 内容创作者希望学习和借鉴使用 Claude Opus 5.5 制作高质量视频的方法",
+        "对 AI 视频生成技术感兴趣的用户希望了解实际应用案例",
+        "教育工作者希望展示 AI 在视频创作领域的应用效果"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "storytold/deckcraft",
-      "lang": "Rust",
-      "desc": "DeckCraft: presentations and slide shows; an open-source, clean-room presentation app in pure Rust. Part of the ArtCraft Crafting Apps.",
-      "stars": 5201,
+      "repo": "HeyPuter/everything",
+      "lang": "JavaScript",
+      "desc": "We're rebuilding and open-sourcing the world’s software from scratch.",
+      "stars": 11171,
       "today": "",
-      "forks": 2964,
-      "created": "2026-10-07",
-      "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "https://getartcraft.com/apps/slidecraft",
-      "url": "https://github.com/storytold/deckcraft",
-      "summary": "DeckCraft 是一款用 Rust 编写的开源演示文稿和幻灯片应用程序，可以创建和展示演示文稿，支持自定义主题和布局，提供基本的幻灯片切换和动画效果。",
-      "judgment": "如果你熟悉 Rust 且需要轻量级开源演示工具，值得尝试，但需注意社区和文档的局限性",
-      "mechanics": [
-        "使用 Rust 语言开发，注重性能和安全性",
-        "基于纯 Rust 构建，无外部依赖",
-        "支持自定义主题和布局，通过配置文件进行设置",
-        "采用事件驱动架构，处理用户输入和幻灯片切换",
-        "内置渲染引擎，支持基本的幻灯片切换和动画效果"
-      ],
-      "scenarios": [
-        "开发者需要使用 Rust 构建轻量级演示工具时",
-        "对开源软件有需求，希望自定义演示文稿外观和行为的用户",
-        "需要快速搭建简单演示文稿的个人或团队"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "omnirush-ai/omnirush-gui",
-      "lang": "TypeScript",
-      "desc": "A desktop coding agent with free access to frontier models.",
-      "stars": 5174,
-      "today": "",
-      "forks": 146,
-      "created": "2026-09-21",
-      "license": "NOASSERTION",
-      "topics": [],
-      "homepage": "https://omnirush.ai",
-      "url": "https://github.com/omnirush-ai/omnirush-gui",
-      "summary": "这是一个桌面端编码代理，可以免费使用前沿模型，打开它之后可以创建和管理编码任务，通过图形界面与模型交互，查看和编辑生成的代码。",
-      "judgment": "适合需要快速原型设计或代码辅助的场景，但需注意免费使用的限制和稳定性问题。",
-      "mechanics": [
-        "基于Web界面的图形化交互架构",
-        "使用TypeScript开发的前端界面",
-        "通过API与后端模型服务进行通信",
-        "支持多任务管理和代码版本控制",
-        "集成多种前沿模型的推理引擎"
-      ],
-      "scenarios": [
-        "软件工程师需要快速生成或优化代码时",
-        "需要进行代码辅助创作或原型设计的开发者",
-        "团队需要集中管理编码任务和协作时",
-        "对模型输出的代码进行实时调试和迭代的情况"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "jhaizhou-ops/S2Arm",
-      "lang": "C#",
-      "desc": "Run your own Switch games natively on iPhone, iPad, Mac and Android (Beta): game code rewritten to ARM64, graphics direct to Metal on Apple and Vulkan on Android, one app for the whole library. Bring your own games and keys. 把你自己的 Switch 游戏原生带到 iPhone / iPad / Mac / 安卓（Beta）。",
-      "stars": 5103,
-      "today": "",
-      "forks": 760,
-      "created": "2026-11-08",
-      "license": "Apache-2.0",
+      "forks": 1255,
+      "created": "2026-10-13",
+      "license": "MIT",
       "topics": [
-        "android",
-        "apple-silicon",
-        "arm64",
-        "game-porting",
-        "ios",
-        "ipados",
-        "macos",
-        "metal"
+        "adobe",
+        "cad",
+        "microsoft",
+        "office",
+        "photoshop",
+        "saas",
+        "spreadsheet"
       ],
-      "homepage": "https://s2arm.com",
-      "url": "https://github.com/jhaizhou-ops/S2Arm",
-      "summary": "这个项目能让用户在自己的 iPhone、iPad、Mac 或 Android 设备上原生运行 Switch 游戏。它通过将游戏代码重写为 ARM64 格式，并在 Apple 设备上使用 Metal 图形引擎、在 Android 设备上使用 Vulkan 图形引擎来实现。用户可以自行添加游戏和游戏密钥，使用一个应用程序即可运行整个游戏库。",
-      "judgment": "如果你追求原生 Switch 游戏体验且不介意 Beta 版本的潜在问题，可以考虑尝试。",
+      "homepage": "",
+      "url": "https://github.com/HeyPuter/everything",
+      "summary": "这是一个开源项目，旨在从零开始重建和开源整个世界的软件。打开它之后，你可以查看其源代码，了解其工作流程和核心机制，并可以根据需要进行修改和扩展。",
+      "judgment": "如果你对软件开源和重构感兴趣，值得一看，但需要注意其不成熟性。",
       "mechanics": [
-        "游戏代码重写为 ARM64 架构以适应原生运行",
-        "在 Apple 设备上使用 Metal 图形引擎进行渲染",
-        "在 Android 设备上使用 Vulkan 图形引擎进行渲染",
-        "支持用户自行添加游戏和游戏密钥",
-        "使用单一应用程序支持整个游戏库"
+        "基于 JavaScript 语言开发",
+        "采用模块化架构设计",
+        "使用异步编程机制处理并发",
+        "通过命令行接口与用户交互",
+        "利用版本控制系统管理代码"
       ],
       "scenarios": [
-        "希望在自己的移动设备或电脑上玩 Switch 游戏的用户",
-        "对原生游戏性能有较高要求的游戏爱好者",
-        "需要在没有 Switch 设备的情况下体验 Switch 游戏的用户"
+        "软件开发者希望在开源项目中贡献代码",
+        "系统管理员需要重建和优化现有软件",
+        "研究人员希望研究软件架构和设计模式"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "margbug01/MyDouyin",
-      "lang": "Go",
-      "desc": "开源原生抖音桌面客户端 & 红果短剧电脑版（macOS / Windows）｜Go + MyGo 非 Electron、免安卓模拟器，支持引力场、原生硬解不写盘、流式解密与弹幕评论 · Native Douyin & Hongguo Short Drama desktop client",
-      "stars": 5071,
+      "repo": "huami1314/GestaltX",
+      "lang": "Swift",
+      "desc": "An MobileGestalt editor for iOS 27.0 – 27.3 beta 1, featuring region-code tweaks, device presets, backups.",
+      "stars": 9984,
       "today": "",
-      "forks": 492,
-      "created": "2026-11-15",
-      "license": "Apache-2.0",
-      "topics": [
-        "apple-silicon",
-        "avfoundation",
-        "cross-platform",
-        "danmaku",
-        "desktop-app",
-        "douyin",
-        "douyin-client",
-        "douyin-desktop"
-      ],
-      "homepage": "https://mydouyin.pages.dev/",
-      "url": "https://github.com/margbug01/MyDouyin",
-      "summary": "这是一个用 Go 语言编写的原生抖音桌面客户端，支持 macOS 和 Windows 系统，可以播放抖音和红果短剧，无需 Electron 框架和安卓模拟器，支持引力场、原生硬解、流式解密和弹幕评论。",
-      "judgment": "如果你需要一款高性能的原生抖音桌面客户端，可以考虑使用，但需要注意其合规性和功能完善度。",
-      "mechanics": [
-        "使用 Go 语言开发，非 Electron 框架，采用原生桌面应用架构",
-        "支持引力场技术，实现视频的物理效果交互",
-        "采用原生硬解技术，无需将视频写入磁盘即可播放",
-        "实现流式解密，边下载边解密视频数据",
-        "支持弹幕评论功能，可以实时显示用户评论"
-      ],
-      "scenarios": [
-        "适用于需要在桌面端观看抖音和红果短剧的用户",
-        "适合对性能和资源占用有较高要求的用户",
-        "适合不希望使用安卓模拟器的用户",
-        "适合喜欢原生桌面应用体验的用户"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "grapedjuice/ytm-rs",
-      "lang": "Rust",
-      "desc": "Fast, native YouTube Music desktop app for Windows, macOS and Linux, built in Rust. No Electron, synced karaoke lyrics, 30 themes.",
-      "stars": 5048,
-      "today": "",
-      "forks": 450,
-      "created": "2026-10-06",
+      "forks": 2840,
+      "created": "2026-11-09",
       "license": "GPL-3.0",
-      "topics": [
-        "cross-platform",
-        "desktop-app",
-        "discord-rich-presence",
-        "egui",
-        "electron-alternative",
-        "lastfm",
-        "linux",
-        "lyrics"
-      ],
-      "homepage": "https://grapedjuice.github.io/ytm-rs/",
-      "url": "https://github.com/grapedjuice/ytm-rs",
-      "summary": "这是一个用 Rust 语言编写的原生 YouTube Music 桌面应用程序，支持 Windows、macOS 和 Linux 系统。它不使用 Electron 技术，具有同步卡拉OK歌词功能和 30 种主题选择。",
-      "judgment": "适合追求原生性能和自定义体验，且不介意 Rust 学习曲线的用户尝试。",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/huami1314/GestaltX",
+      "summary": "这是一个用于 iOS 27.0 – 27.3 beta 1 的 MobileGestalt 编辑器，可以修改区域代码、应用设备预设、备份和恢复 MobileGestalt 数据。",
+      "judgment": "适合需要深度定制 iOS 设备行为的开发者，但需注意稳定性和合规风险。",
       "mechanics": [
-        "使用 Rust 语言进行原生开发，提供跨平台支持",
-        "采用原生 API 直接与 YouTube Music 服务交互，而非浏览器嵌入",
-        "内置歌词同步功能，实时与音乐播放同步显示歌词",
-        "支持自定义主题，用户可更换界面风格",
-        "采用异步编程模型优化响应性能"
+        "通过 MobileGestalt 协议与 iOS 系统交互",
+        "使用 Swift 语言编写，提供设备预设功能",
+        "支持区域代码的修改和调整",
+        "具备数据备份和恢复机制",
+        "利用 iOS 系统的底层配置文件管理功能"
       ],
       "scenarios": [
-        "需要原生桌面体验 YouTube Music 的用户",
-        "追求高性能和低资源占用的音乐播放场景",
-        "对歌词同步功能有需求的卡拉OK爱好者",
-        "喜欢自定义界面主题的个性化用户"
+        "iOS 系统开发者需要定制设备行为时使用",
+        "需要对特定设备进行区域代码调整的场景",
+        "需要备份和恢复 MobileGestalt 配置数据的用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "Louis-CFM/coucou",
+      "lang": "Swift",
+      "desc": "A tiny friend in your Mac's notch and on your iPhone that keeps an eye on your AI coding agents: Claude Code, Codex, Cursor, Gemini CLI, Antigravity and more. Approve from the notch or your Lock Screen. Remembers your Claude sessions, and Mochis, small agents, work on your repos.",
+      "stars": 7713,
+      "today": "",
+      "forks": 1281,
+      "created": "2026-09-27",
+      "license": "MIT",
+      "topics": [
+        "ai-agents",
+        "anthropic",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex",
+        "cursor",
+        "dynamic-island"
+      ],
+      "homepage": "https://louis-cfm.github.io/coucou/",
+      "url": "https://github.com/Louis-CFM/coucou",
+      "summary": "这是一个运行在 Mac 和 iPhone 上的 Swift 应用，用于监控和管理 AI 编码代理，如 Claude Code、Codex、Cursor、Gemini CLI 和 Antigravity 等。用户可以通过 Mac 上的凹口或 iPhone 的锁屏界面进行代理的批准操作。该应用能够记忆 Claude 会话，并支持在代码仓库上运行 Mochi 小代理。",
+      "judgment": "如果你需要跨设备管理多个 AI 编码代理，值得尝试，但需注意权限和兼容性问题",
+      "mechanics": [
+        "通过 Swift 语言开发，利用系统级通知和权限管理监控 AI 编码代理的状态",
+        "采用本地缓存机制记忆 Claude 会话历史",
+        "支持远程控制接口，允许用户从 Mac 凹口或 iPhone 锁屏进行代理批准",
+        "集成代码仓库操作接口，支持 Mochi 小代理在指定仓库上执行任务",
+        "利用系统级权限和沙盒机制确保应用的安全性和稳定性"
+      ],
+      "scenarios": [
+        "开发者需要实时监控和管理多个 AI 编码代理时使用",
+        "需要在 Mac 和 iPhone 之间同步 AI 编码代理状态时使用",
+        "需要快速批准 AI 编码代理请求时使用",
+        "需要在代码仓库上自动执行 Mochi 小代理任务时使用"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "INK-Q/agy-fast",
+      "lang": "TypeScript",
+      "desc": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.",
+      "stars": 5948,
+      "today": "",
+      "forks": 294,
+      "created": "2026-11-19",
+      "license": "MIT",
+      "topics": [
+        "ai-agent",
+        "ai-coding",
+        "antigravity",
+        "antigravity-cli",
+        "antigravity-ide",
+        "antigravity-plugins",
+        "coding-agent",
+        "context-optimization"
+      ],
+      "homepage": "",
+      "url": "https://github.com/INK-Q/agy-fast",
+      "summary": "这是一个为 Google Antigravity 插件开发的非侵入式 MCP 加速器，用于减少大型语言模型（LLM）的轮次、令牌配额和上传流量，同时不影响原生 UI 或差异显示。通过命令行、桌面或 IDE 集成使用。",
+      "judgment": "如果你重度依赖 LLM 且受限于资源，值得尝试以提升效率",
+      "mechanics": [
+        "利用非侵入式架构与 Google Antigravity CLI/Desktop/IDE 深度集成",
+        "通过优化协议减少 LLM 交互轮次和令牌消耗",
+        "采用智能缓存机制降低上传流量需求",
+        "保持原生界面和代码差异显示的完整性",
+        "基于 TypeScript 开发，确保跨平台兼容性"
+      ],
+      "scenarios": [
+        "需要频繁使用 LLM 但受限于配额或网络带宽的开发者",
+        "在大型项目中需要快速迭代和测试代码变更的开发者",
+        "依赖 Google Antigravity 进行代码协作和管理的团队",
+        "追求极致效率且不希望牺牲原生体验的开发者"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "Arekejoker/qwen21-nsfw-pose-skill",
+      "lang": "JavaScript",
+      "desc": "Qwen-Image 2.1 NSFW/姿势出图 skill：作者级提示词 + NSFW LoRA + 136 个 VNCCS 3D 姿势 + 288 组在线姿势参考 + 12 库角色参考（5,703 条，按需下载）",
+      "stars": 5866,
+      "today": "",
+      "forks": 1013,
+      "created": "2026-10-13",
+      "license": "Apache-2.0",
+      "topics": [
+        "agent-skill",
+        "character-reference",
+        "comfyui",
+        "image-generation",
+        "openclaw",
+        "pose-control",
+        "pose-reference",
+        "qwen-image"
+      ],
+      "homepage": "https://ai-pose-gallery.anhao.app/",
+      "url": "https://github.com/Arekejoker/qwen21-nsfw-pose-skill",
+      "summary": "这是一个基于 JavaScript 的技能，用于生成 NSFW/姿势出图的图像。它通过作者级提示词、NSFW LoRA、136 个 VNCCS 3D 姿势、288 组在线姿势参考和 12 库角色参考（5,703 条）来辅助图像生成，支持按需下载角色参考。",
+      "judgment": "如果你需要生成 NSFW/姿势图像且对姿势精确度有较高要求，值得尝试但需注意合规风险。",
+      "mechanics": [
+        "使用作者级提示词来指导图像生成内容",
+        "结合 NSFW LoRA 模型增强 NSFW 图像的生成效果",
+        "利用 136 个 VNCCS 3D 姿势模型来精确控制人物姿势",
+        "通过 288 组在线姿势参考进一步细化姿势表现",
+        "提供 12 库角色参考（5,703 条）供用户按需下载和使用",
+        "基于 JavaScript 语言开发，便于集成到现有系统中"
+      ],
+      "scenarios": [
+        "用于需要生成 NSFW/姿势图像的内容创作者",
+        "适用于需要精确控制人物姿势的图像生成任务",
+        "适合需要丰富角色参考的艺术家和设计师",
+        "可用于需要快速生成多样化姿势的虚拟形象设计"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "ZiChuanLan/freebie-radar",
+      "lang": "TypeScript",
+      "desc": "白嫖与资讯资源聚合雷达：100+个源定时采集 + AI 二审过滤假福利 + 获取方式分级隔离抽奖/试用/推广 + Telegram 即时推送",
+      "stars": 5796,
+      "today": "",
+      "forks": 698,
+      "created": "2026-11-12",
+      "license": "MIT",
+      "topics": [],
+      "homepage": "https://radar.zichuanlan.top",
+      "url": "https://github.com/ZiChuanLan/freebie-radar",
+      "summary": "这是一个开源项目，用于聚合和筛选各种免费资源。它定时从100多个来源采集信息，利用AI进行二审以过滤虚假福利，并根据获取方式（如抽奖、试用、推广）进行分级隔离。用户可以通过Telegram即时接收更新。",
+      "judgment": "如果你需要大量高质量免费资源，并且不介意AI审核可能存在的误判，那么这个项目值得尝试。",
+      "mechanics": [
+        "定时任务调度机制，用于定期从多个数据源采集信息",
+        "AI审核机制，用于识别和过滤虚假或低质量的福利信息",
+        "分级隔离机制，根据资源获取方式（抽奖、试用、推广等）进行分类",
+        "Telegram即时推送机制，将筛选后的信息实时推送给用户"
+      ],
+      "scenarios": [
+        "需要大量免费资源的用户，如开发者、设计师、学生等",
+        "希望快速获取高质量免费资源的用户",
+        "对免费资源质量有较高要求的用户"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "interplains/Zero-Breach-Toolkit",
+      "lang": "Python",
+      "desc": "Free, offline checks for known mercenary spyware on Windows, Mac, Linux, iPhone and Android - plus the doors left open, suspicious links, emails, files and QR codes, your accounts, home network and nearby trackers. Apps with a window, 27 languages. Nothing leaves your computer.",
+      "stars": 5554,
+      "today": "",
+      "forks": 577,
+      "created": "2026-10-25",
+      "license": "Apache-2.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/interplains/Zero-Breach-Toolkit",
+      "summary": "这是一个开源工具包，可以在离线状态下检查Windows、Mac、Linux、iPhone和Android设备上已知的雇佣兵间谍软件，并检测系统、账户、网络等可能存在的安全漏洞，以及可疑链接、邮件、文件和二维码等。",
+      "judgment": "适用于需要离线安全检查但数据需保密的场景，值得尝试但需谨慎使用。",
+      "mechanics": [
+        "利用离线扫描技术检测已知间谍软件",
+        "分析系统日志和网络活动以发现潜在安全风险",
+        "识别可疑文件、链接、邮件和二维码",
+        "评估账户和网络安全配置",
+        "支持多语言界面和跨平台操作"
+      ],
+      "scenarios": [
+        "安全研究人员在调查安全事件时使用",
+        "个人用户进行系统安全自检",
+        "企业IT部门进行安全审计和漏洞评估"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "longbridge/nsh",
+      "lang": "Rust",
+      "desc": "Native Shell is a native UI framework for iOS, Android, macOS, Windows, Linux and the web, built in Rust.",
+      "stars": 5080,
+      "today": "",
+      "forks": 437,
+      "created": "2026-10-14",
+      "license": "NOASSERTION",
+      "topics": [
+        "cross-platform",
+        "gui",
+        "native",
+        "nsh"
+      ],
+      "homepage": "https://nsh.dev",
+      "url": "https://github.com/longbridge/nsh",
+      "summary": "Native Shell 是一个用 Rust 编写的原生 UI 框架，支持 iOS、Android、macOS、Windows、Linux 和 Web 平台，打开它之后可以创建跨平台的原生应用程序界面，通过命令行工具生成项目结构和配置文件，使用 Rust 语言编写界面逻辑和交互功能。",
+      "judgment": "适合追求高性能和跨平台能力的 Rust 开发者，但需要克服学习曲线和生态限制",
+      "mechanics": [
+        "基于 Rust 语言构建，提供跨平台的 UI 组件和渲染引擎",
+        "使用类似 WebAssembly 的技术将 Rust 代码编译为各平台原生代码",
+        "通过命令行工具进行项目初始化、构建和运行",
+        "采用模块化架构，支持自定义主题和插件扩展",
+        "内置响应式布局系统，适配不同屏幕尺寸和分辨率"
+      ],
+      "scenarios": [
+        "需要快速开发跨平台原生应用的开发者",
+        "追求高性能和低延迟的桌面端应用开发者",
+        "希望使用 Rust 语言构建移动端或 Web 应用的团队",
+        "对现有跨平台框架（如 React Native 或 Flutter）有性能或生态不满的开发者"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "lang": "TypeScript",
+      "desc": "Private AI meeting notes that stay on your computer. No meeting bot. Free and open source for Mac, Windows and Linux. An alternative to Granola, Otter and Fireflies.",
+      "stars": 5043,
+      "today": "",
+      "forks": 477,
+      "created": "2026-11-10",
+      "license": "MIT",
+      "topics": [
+        "ai-meeting-assistant",
+        "ai-notetaker",
+        "electron",
+        "granola-alternative",
+        "linux",
+        "llama-cpp",
+        "local-ai",
+        "local-first"
+      ],
+      "homepage": "https://yogurt.so",
+      "url": "https://github.com/FrigadeHQ/yogurt",
+      "summary": "这是一个用于记录私密 AI 会议笔记的应用程序，数据保存在本地计算机上，不依赖会议机器人。它支持 Mac、Windows 和 Linux 系统，是一个免费且开源的替代方案，可用于 Granola、Otter 和 Fireflies 等笔记工具。",
+      "judgment": "适合注重隐私且对本地 AI 处理有需求的用户，但需注意性能和功能限制。",
+      "mechanics": [
+        "使用本地计算机存储会议笔记数据，确保隐私安全。",
+        "采用 TypeScript 语言开发，提供跨平台支持。",
+        "通过本地 AI 处理会议内容，实现自动笔记生成。",
+        "支持多种操作系统，包括 Mac、Windows 和 Linux。",
+        "无需会议机器人即可运行，独立完成笔记记录功能。"
+      ],
+      "scenarios": [
+        "需要保护会议隐私的团队或个人。",
+        "不希望将会议数据上传到云端的用户。",
+        "寻求免费且开源的会议笔记解决方案的场景。",
+        "替代现有付费会议笔记工具（如 Granola、Otter 和 Fireflies）的需求。"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "pierridotite/mobile-agent-testers",
+      "lang": "Python",
+      "desc": "AI testers that use your mobile app like real users. 20 Claude Code agents on 20 iOS and Android phones, in parallel, on GitHub Actions. They report broken flows, translation, layout and accessibility bugs.",
+      "stars": 5005,
+      "today": "",
+      "forks": 606,
+      "created": "2026-11-16",
+      "license": "MIT",
+      "topics": [
+        "accessibility-testing",
+        "ai-agents",
+        "ai-testing",
+        "android",
+        "android-emulator",
+        "claude",
+        "claude-code",
+        "e2e-testing"
+      ],
+      "homepage": "https://pierridotite.github.io/explore-compile-replay/",
+      "url": "https://github.com/pierridotite/mobile-agent-testers",
+      "summary": "这是一个使用 Claude Code 代理模拟真实用户行为的移动应用测试工具。它能在 20 部 iOS 和 Android 手机上并行运行，通过 GitHub Actions 自动化测试移动应用，并报告流程错误、翻译问题、布局问题和可访问性问题。",
+      "judgment": "如果你需要自动化测试移动应用并发现潜在问题，值得尝试使用这个工具。",
+      "mechanics": [
+        "使用 Claude Code 代理模拟用户交互",
+        "在多部 iOS 和 Android 手机上并行执行测试",
+        "通过 GitHub Actions 进行自动化测试流程管理",
+        "收集并报告应用流程、翻译、布局和可访问性问题"
+      ],
+      "scenarios": [
+        "移动应用开发者用于自动化测试和发现应用缺陷",
+        "测试团队用于提高移动应用的测试效率和覆盖率",
+        "关注用户体验的团队用于确保应用在不同设备上的表现一致"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "Xanerix/guoapp",
+      "lang": "Dart",
+      "desc": "Flutter 多端独立影视应用",
+      "stars": 4950,
+      "today": "",
+      "forks": 634,
+      "created": "2026-10-02",
+      "license": "GPL-3.0",
+      "topics": [],
+      "homepage": "",
+      "url": "https://github.com/Xanerix/guoapp",
+      "summary": "这是一个基于 Dart 语言开发的 Flutter 多端独立影视应用框架，打开它之后可以快速构建跨平台的影视内容播放和发现应用，支持自定义主题、播放列表和用户评论等功能，通过命令行工具启动项目并进行开发。",
+      "judgment": "如果你需要快速构建跨平台影视应用且不介意部分兼容性问题，值得参考学习。",
+      "mechanics": [
+        "使用 Dart 语言和 Flutter 框架实现跨平台 UI 渲染",
+        "基于 HTTP/RESTful API 与后端服务进行数据交互",
+        "采用 BLoC 模式管理应用状态和业务逻辑",
+        "内置视频播放器组件，支持 HLS 和 MP4 等格式",
+        "通过插件系统扩展功能，如广告、推送和社交集成"
+      ],
+      "scenarios": [
+        "适用于需要快速开发跨平台影视应用的开发者或团队",
+        "适合有 Dart 和 Flutter 开发经验的工程师进行二次开发",
+        "适用于需要统一管理多端影视内容的媒体公司或内容平台"
       ],
       "readmeCN": ""
     }
@@ -385,187 +442,196 @@
   "modelReleases": [],
   "hfTrendingModels": [
     {
-      "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "model": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "vendor": "mistralai",
-      "pipelineTag": "vLLM",
-      "intro": "Mistral 5 Nano Preview 是 NemoChonk 家族的一部分，采用混合专家架构，拥有 95.2B 总参数和 6.7B 活动参数，适合在单个 GPU 上运行，提供前沿级的智能，同时保持低推理成本。",
-      "results": "在 Artificial Analysis Intelligence Index v5.0.2 中，Mistral 5 Nano Preview 在多个基准测试中表现出色，包括 Intelligence Index 总分 35.7、AA-Briefcase v1.1 54.6、AutomationBench-AA 70.2、FrontierCode 2.0-AA 28.2、Terminal-Bench 4.1 32.8、Terminal-Bench-Science 0.1 18.1、CritPt v2 Hard 40.0、AA-Omniscience v1.1 Accuracy 19.7、AA-Omniscience v1.1 Non-hallucination 82.4、HLE-Diamond 24.6。在 Artificial Analysis Coding Agent Index v2.1 中，Mistral 5 Nano Preview 在 Coding Agent Index 总分 31.1、Terminal-Bench 4.1 25.8、SWE-Atlas-QnA-AA 48.4、FrontierCode 2.0 19.2 的表现优于其他模型。在 Artificial Analysis Cyber Index v1 中，Mistral 5 Nano Preview 在 Cyber Index 总分 64.4、CWE-Bench-AA 68.3、DeepsecBench-AA (F2) 41.6、CyberGym-E2E-AA 83.2 的表现优于其他模型。支持文本和图像输入，文本输出，具有可调节的推理努力（低、高、最大），以在响应时间和准确性之间进行权衡。",
-      "improvement": "官方未公布 NemoChonk-Nano-95B-A7B-Preview 与前代的直接对比。",
+      "pipelineTag": "image-text-to-text",
+      "intro": "Mistral 5 Flash Preview 是 NemoChonk 家族的一部分，在生产力 AI 工作负载参数中提供了前沿智能、速度和成本的完美平衡。它匹配其他开源前沿模型的性能，在代理和编码工作负载方面具有特别的优势。其专家混合架构将 422.1B 总和 24.1B 活动参数资源到比同类开源权重前沿模型更小的总数量参数中。",
+      "results": "在 AA-Briefcase v1.1 中，得分 58.7；在 AutomationBench-AA 中，得分 71.4；在 GDP.pdf 中，得分 27；在 FrontierCode 2.0-AA 中，得分 24.9；在 Terminal-Bench 4.1 中，得分 44.4；在 Terminal-Bench-Science 0.1 中，得分 22.9；在 CritPt v2 Hard 中，得分 53.5；在 AA-Omniscience v1.1 Accuracy 中，得分 36.7；在 AA-Omniscience v1.1 Non-hallucination 中，得分 54.9；在 HLE-Diamond 中，得分 32.7。",
+      "improvement": "官方未公布 NemoChonk-Flash-422B-A24B-Preview 与前代的直接对比。",
       "previousModel": "",
-      "speed": "未公布",
-      "quality": "",
-      "replacementAssessment": "",
-      "canReplaceMultimodal": true,
+      "speed": "在 B200 上，输入图像到 3D 高斯人的运行时间为 0.2 秒；在 MacBook M5 Max 上，运行时间为 3.2 秒。",
+      "quality": "在代理和编码工作负载方面具有特别的优势。",
+      "replacementAssessment": "适用于需要前沿级代理和编码性能的企业、开发者和政府组织，例如编码成员、代理工作流程和复杂的多步骤任务。",
       "faster": null,
       "betterQuality": null,
-      "evidence": "未公布",
-      "sourceRepo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "officialUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "openSourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "evidence": "在生产力 AI 工作负载中提供了前沿智能、速度和成本的完美平衡。匹配其他开源前沿模型的性能，在代理和编码工作负载方面具有特别的优势。其专家混合架构将 422.1B 总参数和 24.1B 活动参数打包到比同等开源权重前沿模型更小的总参数数量中。",
+      "sourceRepo": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "officialUrl": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "openSourceUrl": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "releasedAt": "2026-12-16",
+      "canReplaceMultimodal": null,
       "openSource": true,
       "license": "mistral-5-ecosystem-open-weight-license",
       "mergedRepos": [
-        "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-        "magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+        "mistralai/NemoChonk-Flash-422B-A24B-Preview"
       ],
       "sectionTitle": "HF 今日热门 · 开放模型"
     }
   ],
   "featured": [
     {
-      "repo": "AFK-surf/xnulinux",
-      "lang": "C",
-      "desc": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
-      "today": "",
-      "url": "https://github.com/AFK-surf/xnulinux",
-      "stars": 6652,
-      "forks": 403,
-      "created": "2026-11-20",
-      "license": "NOASSERTION",
-      "topics": [],
-      "homepage": "",
-      "description": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
-      "summary": "这个项目将 XNU 内核作为可加载模块嵌入 Linux 系统，为 arm64 架构的 Linux 提供 macOS 的行为特性。用户可以通过加载模块的方式，在 Linux 环境下运行 macOS 风格的系统调用和应用程序接口。工作流程包括编译模块、在 Linux 中加载模块，以及通过模块提供的接口与 XNU 内核交互。",
-      "judgment": "适合 macOS 兼容性研究和特定开发场景，但需注意稳定性和资源消耗问题",
-      "mechanics": [
-        "基于 Linux 内核的模块化加载机制，将 XNU 内核作为可加载模块运行",
-        "模拟 macOS 的系统调用接口和行为，通过内核模块进行协议转换",
-        "利用 arm64 架构的体系特性，实现 macOS 特性在 Linux 平台上的兼容",
-        "采用内核旁路技术，在不修改主线 Linux 内核代码的前提下扩展功能",
-        "通过系统调用钩子（syscall hooking）拦截和重定向 macOS 特定调用"
-      ],
-      "scenarios": [
-        "需要在 Linux 环境下运行 macOS 特性或应用程序的开发者",
-        "进行 macOS 兼容性测试和移植研究的操作系统研究人员",
-        "需要混合使用 macOS 和 Linux 生态系统的开发者环境",
-        "对 macOS 内核机制感兴趣，希望在 Linux 上进行实验的系统爱好者"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "storytold/craft-launcher",
+      "repo": "anthropics/rattle",
       "lang": "Rust",
-      "desc": "The Craft App Launcher",
-      "today": "",
-      "url": "https://github.com/storytold/craft-launcher",
-      "stars": 6127,
-      "forks": 1665,
-      "created": "2026-10-09",
+      "desc": "",
+      "stars": 4718,
+      "today": "0",
+      "forks": 185,
+      "created": "2026-12-17",
       "license": "Apache-2.0",
       "topics": [],
       "homepage": "",
-      "description": "The Craft App Launcher",
-      "summary": "Craft Launcher 是一个用于启动和管理 Craft 应用程序的工具，它提供了一个命令行界面来执行各种操作，如启动、停止、列出和配置 Craft 应用。",
-      "judgment": "如果你需要管理和启动 Craft 应用程序，Craft Launcher 是一个值得考虑的工具。",
+      "url": "https://github.com/anthropics/rattle",
+      "featured": true,
+      "summary": "这是一个用 Rust 编写的开源项目，用于生成和操作大型语言模型的文本输出。它提供了一套命令行工具和 API，允许用户通过指定参数来控制模型的行为，例如生成文本的长度、风格和内容。用户可以通过简单的命令来启动模型，并实时查看生成的文本结果。",
+      "judgment": "如果你需要快速生成和操作大型语言模型的文本输出，并且有编程基础，这个项目值得尝试。",
       "mechanics": [
-        "使用 Rust 语言编写，提供高性能和跨平台支持",
-        "通过命令行接口与 Craft 应用程序进行交互",
-        "采用配置文件来管理应用程序的设置和参数",
-        "支持多种 Craft 应用程序的管理和启动",
-        "利用系统级 API 来控制和监控应用程序状态"
+        "基于 Transformer 架构的深度学习模型，用于生成文本",
+        "使用参数化的 API 来控制生成文本的长度和风格",
+        "支持多种输入格式，包括文本和 JSON",
+        "通过命令行工具进行交互，提供实时反馈",
+        "采用 Rust 语言编写，确保高性能和安全性"
       ],
       "scenarios": [
-        "开发者用于自动化和管理 Craft 应用程序的部署",
-        "运维团队用于监控和配置 Craft 应用程序",
-        "研究人员用于测试和实验不同的 Craft 应用程序配置"
+        "研究人员在自然语言处理领域进行实验和开发",
+        "开发者需要快速集成大型语言模型到自己的应用中",
+        "教育机构用于教学和演示语言模型的工作原理",
+        "企业用于生成内容或进行文本生成任务"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "Revivedx/SavageWindRecomp",
+      "repo": "jonathanmuller/NoModem",
       "lang": "C",
-      "desc": "Work-in-progress static recompilation of The Legend of Zelda: Breath of the Wild (Switch, v1.9.0) for Windows and Linux. Bring your own dump: no game files, keys or dumping tools included.",
-      "today": "",
-      "url": "https://github.com/Revivedx/SavageWindRecomp",
-      "stars": 6065,
-      "forks": 352,
-      "created": "2026-10-16",
-      "license": "NOASSERTION",
+      "desc": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "stars": 1777,
+      "today": "0",
+      "forks": 151,
+      "created": "2026-12-17",
+      "license": "AGPL-3.0",
       "topics": [],
       "homepage": "",
-      "description": "Work-in-progress static recompilation of The Legend of Zelda: Breath of the Wild (Switch, v1.9.0) for Windows and Linux. Bring your own dump: no game files, keys or dumping tools included.",
-      "summary": "这是一个用于《塞尔达传说：荒野之息》的静态重编译项目，支持Windows和Linux平台。它允许用户使用自己的游戏转储文件进行重编译，不包含游戏文件、密钥或转储工具。",
-      "judgment": "如果你有合法的游戏转储文件并想尝试在非原生平台上运行《塞尔达传说：荒野之息》，可以尝试，但需注意版权和项目稳定性问题",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "featured": true,
+      "summary": "这个项目能让 ESP32-S3 芯片通过 Wi-Fi 模块实现软件定义的 LTE 功能，不需要独立的调制解调器芯片或 SIM 卡。用户可以通过命令行工具配置和启动 SoftSIM，创建真实的 IP 地址，并使用 UDP 和 TCP 网络套接字进行通信。还包含一个仅用于接收的蜂窝网络扫描器。",
+      "judgment": "适合需要低成本、轻量级 LTE 解决方案且对性能要求不高的开发者",
       "mechanics": [
-        "静态重编译技术，将游戏代码转换为可在不同平台上运行的格式",
-        "支持Windows和Linux操作系统",
-        "需要用户提供游戏转储文件进行重编译",
-        "不包含游戏本体、密钥或转储工具生成工具",
-        "采用C语言编写"
+        "使用软件定义的 LTE 协议栈在 ESP32-S3 上实现 LTE 功能",
+        "通过 Wi-Fi 模块与蜂窝网络进行通信，模拟调制解调器的作用",
+        "实现 SoftSIM 技术，允许在没有 SIM 卡的情况下获取真实 IP 地址",
+        "提供 UDP 和 TCP 网络套接字支持，用于数据传输",
+        "包含一个仅能接收信号频率的蜂窝网络扫描器"
       ],
       "scenarios": [
-        "游戏开发者或爱好者希望在非原生Switch平台上运行《塞尔达传说：荒野之息》",
-        "需要进行游戏逆向工程或修改的研究人员",
-        "喜欢尝试不同平台游戏体验的玩家"
+        "嵌入式系统开发者需要在没有 SIM 卡的情况下实现 LTE 通信时",
+        "需要低成本、低功耗 LTE 解决方案的场景",
+        "进行网络研究和开发的实验室环境"
       ],
       "readmeCN": ""
     },
     {
-      "repo": "designfuchen/word-atlas",
-      "lang": "TypeScript",
-      "desc": "词光 · Word Atlas — Illustrated IELTS vocabulary with 7,298 words, UK/US audio and FSRS review. Open-source app + CC BY 4.0 dataset.",
+      "repo": "RMvdesi/obsidian-prism",
+      "lang": "JavaScript",
+      "desc": "Optical UI, damped-spring choreography, 512K shallow-water vial, pixel mascots & dual-mode thought suite for Antigravity (GPL-3.0)",
       "today": "",
-      "url": "https://github.com/designfuchen/word-atlas",
-      "stars": 6061,
-      "forks": 1277,
-      "created": "2026-10-25",
-      "license": "MIT",
-      "topics": [
-        "chinese",
-        "dataset",
-        "english-learning",
-        "flashcards",
-        "fsrs",
-        "ielts",
-        "ios-app",
-        "japanese"
-      ],
-      "homepage": "https://0xlei.tech/words/",
-      "description": "词光 · Word Atlas — Illustrated IELTS vocabulary with 7,298 words, UK/US audio and FSRS review. Open-source app + CC BY 4.0 dataset.",
-      "summary": "这是一个开源的词汇学习应用，用于学习雅思词汇。打开它后，用户可以浏览词汇列表，查看词汇的英英释义、例句、UK和US发音，并使用FSRS算法进行复习。用户可以标记已掌握的词汇，并通过间隔重复系统进行复习。",
-      "judgment": "如果你正在备考雅思且喜欢通过图示和音频学习词汇，这个应用值得尝试。",
-      "mechanics": [
-        "使用FSRS算法进行间隔重复复习",
-        "支持UK和US两种发音",
-        "提供词汇的英英释义和例句",
-        "支持标记已掌握的词汇",
-        "采用TypeScript语言开发"
-      ],
-      "scenarios": [
-        "雅思备考的学生",
-        "需要提高英语词汇量的学习者",
-        "喜欢通过图示和音频学习词汇的用户"
-      ],
-      "readmeCN": ""
-    },
-    {
-      "repo": "Lemxy/WinRust",
-      "lang": "Rust",
-      "desc": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
-      "today": "",
-      "url": "https://github.com/Lemxy/WinRust",
-      "stars": 5975,
-      "forks": 411,
+      "url": "https://github.com/RMvdesi/obsidian-prism",
+      "stars": 5909,
+      "forks": 281,
       "created": "2026-11-17",
-      "license": "Apache-2.0",
-      "topics": [],
-      "homepage": "",
-      "description": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
-      "summary": "这是一个用 Rust 编写的 Windows 桌面环境替换工具，它提供了一个包含任务栏、文件管理器、NTFS 搜索、任务管理器和磁盘清理器等功能的单一安装程序，旨在替代或增强标准的 Windows 桌面组件。",
-      "judgment": "如果你需要快速、高性能的 Windows 桌面环境定制方案，且不介意潜在的兼容性问题，值得尝试。",
+      "license": "GPL-3.0",
+      "topics": [
+        "antigravity",
+        "desktop-customization",
+        "developer-tools",
+        "gplv3",
+        "optical-ui",
+        "spring-animation",
+        "theme",
+        "ui-theme"
+      ],
+      "homepage": "https://github.com/RMvdesi/obsidian-prism#readme",
+      "description": "Optical UI, damped-spring choreography, 512K shallow-water vial, pixel mascots & dual-mode thought suite for Antigravity (GPL-3.0)",
+      "summary": "这是一个基于 JavaScript 的光学用户界面项目，通过阻尼弹簧编排机制实现视觉元素交互，使用 512K 浅水烧瓶模型和像素吉祥物，提供双模式思维套件，适用于 Antigravity 平台，遵循 GPL-3.0 许可。",
+      "judgment": "适合追求创新交互但需承担较高技术门槛和资源消耗的项目",
       "mechanics": [
-        "使用 Rust 语言开发，提供高性能和内存安全的桌面应用框架",
-        "集成 NTFS 搜索功能，通过 Rust 的文件系统库实现快速文件检索",
-        "采用单一可执行文件安装程序，简化部署和依赖管理",
-        "任务管理器和磁盘清理器利用 Windows API 进行系统资源监控和优化",
-        "任务栏和文件管理器通过重写 Windows Shell 组件实现定制化界面和交互"
+        "光学 UI 渲染技术，将数据可视化转化为视觉元素",
+        "阻尼弹簧编排机制，模拟物理交互效果优化用户体验",
+        "512K 浅水烧瓶模型，用于模拟和渲染流体动态效果",
+        "像素吉祥物系统，增强界面趣味性和个性化",
+        "双模式思维套件，支持不同交互逻辑和显示模式",
+        "GPL-3.0 许可，确保代码自由使用和分发"
       ],
       "scenarios": [
-        "开发者或高级用户希望定制化 Windows 桌面环境，寻求替代标准 Shell 的方案",
-        "需要快速部署和集成多种系统管理工具的场景，如系统维护或测试环境",
-        "追求 Rust 语言高性能和内存安全特性的用户，希望在桌面应用中实践这些优势"
+        "适用于需要创新视觉交互体验的开发者",
+        "用于构建具有高度定制化界面的应用程序",
+        "适合需要模拟物理效果或流体动态的交互设计",
+        "适用于 Antigravity 平台上的特定项目开发"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "DEEIX-AI/Winc",
+      "lang": "Rust",
+      "desc": "winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.",
+      "today": "",
+      "url": "https://github.com/DEEIX-AI/Winc",
+      "stars": 4864,
+      "forks": 441,
+      "created": "2026-11-04",
+      "license": "GPL-3.0",
+      "topics": [
+        "cpui",
+        "editor",
+        "git",
+        "ide",
+        "rust",
+        "terminal"
+      ],
+      "homepage": "https://winc.si",
+      "description": "winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.",
+      "summary": "Winc 是一款使用 Rust 语言和 CPUI UI 工具包构建的桌面编辑器，启动速度快，即使打开大文件也能保持轻量，并且对每个按键和滚动都能即时响应。",
+      "judgment": "如果你需要一款启动快、响应迅速且资源占用低的桌面编辑器，且不介意使用较新的技术栈，Winc 值得尝试。",
+      "mechanics": [
+        "使用 Rust 语言进行开发，确保高性能和内存效率",
+        "基于 CPUI 自有 UI 工具包，提供快速响应的用户界面",
+        "采用事件驱动架构，实时处理用户输入",
+        "优化内存管理，支持大文件编辑时保持轻量",
+        "集成高效的文件处理机制，减少延迟"
+      ],
+      "scenarios": [
+        "适用于需要快速启动和响应的桌面编辑任务",
+        "适合对系统资源占用敏感的用户，尤其是在低配置设备上",
+        "适合需要处理大型文件但要求编辑器保持流畅的场景"
+      ],
+      "readmeCN": ""
+    },
+    {
+      "repo": "storytold/soundcraft",
+      "lang": "Rust",
+      "desc": "SoundCraft: an open-source, clean-room digital audio workstation (DAW) in pure Rust",
+      "today": "",
+      "url": "https://github.com/storytold/soundcraft",
+      "stars": 4840,
+      "forks": 2759,
+      "created": "2026-10-07",
+      "license": "Apache-2.0",
+      "topics": [],
+      "homepage": "https://getartcraft.com/apps/soundcraft",
+      "description": "SoundCraft: an open-source, clean-room digital audio workstation (DAW) in pure Rust",
+      "summary": "SoundCraft 是一个用 Rust 语言编写的开源数字音频工作站（DAW），打开它之后可以创建和编辑音乐项目，包括录制音频、编辑波形、添加效果和处理混音等，它提供了一个完整的音乐制作工作流。",
+      "judgment": "如果你熟悉 Rust 且需要高性能、可定制的开源 DAW，值得尝试，否则商业 DAW 可能更方便。",
+      "mechanics": [
+        "使用 Rust 语言构建，提供内存安全和高性能的音频处理能力",
+        "基于模块化架构，允许用户自定义音频插件和工作流程",
+        "采用音频服务器协议进行低延迟音频输入输出管理",
+        "支持非阻塞异步处理，优化多线程音频任务调度",
+        "内置脚本语言，用于自动化和扩展功能"
+      ],
+      "scenarios": [
+        "音乐制作人需要一个高性能且可定制的 DAW 时使用",
+        "开发者希望探索 Rust 在音频领域的应用时使用",
+        "开源社区成员希望贡献或改进音频处理工具时使用",
+        "对系统资源占用和稳定性有较高要求的用户使用"
       ],
       "readmeCN": ""
     }
