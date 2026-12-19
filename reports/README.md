@@ -131,3 +131,4 @@
 - [daily-2026-12-17](./daily-2026-12-17.md) — 榜首 pithings/unkernel (+)
 - [daily-2026-12-18](./daily-2026-12-18.md) — 榜首 storytold/figcraft (+)
 - [daily-2026-12-19](./daily-2026-12-19.md) — 榜首 heydamir/unslop (+)
+- [daily-2026-12-20](./daily-2026-12-20.md) — 榜首 anhao/ai-pose-gallery-zh (+)
