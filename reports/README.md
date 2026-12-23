@@ -134,3 +134,4 @@
 - [daily-2026-12-20](./daily-2026-12-20.md) — 榜首 anhao/ai-pose-gallery-zh (+)
 - [daily-2026-12-21](./daily-2026-12-21.md) — 榜首 ZigZagBoi1/V14.00-v14.23-Research (+42)
 - [daily-2026-12-22](./daily-2026-12-22.md) — 榜首 Niko1221/Strata (+)
+- [daily-2026-12-23](./daily-2026-12-23.md) — 榜首 google-research/harness2 (+510)
