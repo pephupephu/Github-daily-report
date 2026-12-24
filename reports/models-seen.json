@@ -5,6 +5,7 @@
   "Amazon-FMR/Ergo",
   "Cloudflare/clef-2",
   "CohereLabs/cohere-transcribe-2.0",
+  "CorEvilMorty/stable-diffusion-v1-5",
   "Falcon-40B",
   "Falcon-7B",
   "Falcon-7B-Instruct",
@@ -41,9 +42,11 @@
   "Qwen/Qwen4-35B-A3B",
   "Sandflow/dust-research-v1-9b",
   "SteelmanLabs/Dexter-1-0.8B",
+  "TelegramMessenger/TinyASR",
   "Yi-6B",
   "Yi-7B",
   "Zyphra/ZAYA1.5-8B-Diffusion",
+  "Zyphra/ZONOS3-Small",
   "apple/FLiTo",
   "baidu/Unlimited-SVG",
   "deepseek-ai/DeepSeek-V4.1-Flash-1214",
@@ -63,6 +66,7 @@
   "mistralai/NemoChonk-Nano-95B-A7B-Preview",
   "mrfakename/overtone",
   "naklecha/caramel-2",
+  "neuphonic/neutts-mini-1",
   "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
   "perplexity-ai/hydra-1-flash",
   "speridlabs/iris-360",
@@ -73,5 +77,6 @@
   "weightspacelabs/theta-3B",
   "wertz6969/MOSSFET",
   "wushuang98/Direct3D-V3",
-  "xiazaishuo/claws-kungfumaster"
+  "xiazaishuo/claws-kungfumaster",
+  "zai-org/GLM-5.4"
 ]
