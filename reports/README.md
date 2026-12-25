@@ -136,3 +136,4 @@
 - [daily-2026-12-22](./daily-2026-12-22.md) — 榜首 Niko1221/Strata (+)
 - [daily-2026-12-23](./daily-2026-12-23.md) — 榜首 google-research/harness2 (+510)
 - [daily-2026-12-24](./daily-2026-12-24.md) — 榜首 wrong-nebula/sculta (+)
+- [daily-2026-12-25](./daily-2026-12-25.md) — 榜首 nanaism/yomiyasu (+)
