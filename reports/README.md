@@ -137,3 +137,4 @@
 - [daily-2026-12-23](./daily-2026-12-23.md) — 榜首 google-research/harness2 (+510)
 - [daily-2026-12-24](./daily-2026-12-24.md) — 榜首 wrong-nebula/sculta (+)
 - [daily-2026-12-25](./daily-2026-12-25.md) — 榜首 nanaism/yomiyasu (+)
+- [daily-2026-12-26](./daily-2026-12-26.md) — 榜首 sai2fast/zword (+)
