@@ -138,3 +138,4 @@
 - [daily-2026-12-24](./daily-2026-12-24.md) — 榜首 wrong-nebula/sculta (+)
 - [daily-2026-12-25](./daily-2026-12-25.md) — 榜首 nanaism/yomiyasu (+)
 - [daily-2026-12-26](./daily-2026-12-26.md) — 榜首 sai2fast/zword (+)
+- [daily-2026-12-27](./daily-2026-12-27.md) — 榜首 tiann/iDroid (+)
