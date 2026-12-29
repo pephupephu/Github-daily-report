@@ -141,3 +141,4 @@
 - [daily-2026-12-27](./daily-2026-12-27.md) — 榜首 tiann/iDroid (+)
 - [daily-2026-12-28](./daily-2026-12-28.md) — 榜首 lusor-ai/lusor (+46)
 - [daily-2026-12-29](./daily-2026-12-29.md) — 榜首 anefzaoui/misterdownloadmanager (+)
+- [daily-2026-12-30](./daily-2026-12-30.md) — 榜首 ccch1mneyyy/dsh-Go (+)
